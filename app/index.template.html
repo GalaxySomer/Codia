@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codia</title>
+<!--@STYLES-->
+</head>
+<body>
+<header id="bar">
+  <span id="hub-switcher"></span>
+  <span class="logo"><img src="core/assets/codia.svg" alt="">Codia</span>
+  <button class="folder-chip" id="btnFolder" title="Ordner wechseln"><span class="fc-ic">📁</span><span id="folderName">Kein Ordner</span></button>
+  <span class="spacer"></span>
+  <div class="runbar">
+    <button class="rb run" id="btnRun" title="Programm ausführen (F5)"><svg viewBox="0 0 16 16"><path d="M4 2.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L5.2 2.1a.8.8 0 0 0-1.2.7z"/></svg><span>Ausführen</span></button>
+    <button class="rb sim" id="btnSim" data-feature="simulation" title="Programm Schritt für Schritt mit Ablaufdiagramm verfolgen (F6)"><svg viewBox="0 0 16 16"><circle cx="3.5" cy="3.5" r="2"/><circle cx="12.5" cy="8" r="2"/><circle cx="3.5" cy="12.5" r="2"/><path d="M5.3 4.4l5.4 2.7M10.7 8.9l-5.4 2.7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span>Simulieren</span></button>
+    <button class="rb stop" id="btnStop" title="Anhalten (Umschalt+F5)" disabled><svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.6"/></svg></button>
+  </div>
+  <span class="spacer"></span>
+  <button class="env-chip" id="envChip" title="Python-Umgebung"><span class="dot"></span><span id="envText">Python …</span></button>
+  <button class="btn" id="btnPkgs" data-feature="pakete" title="Bibliotheken installieren und verwalten">📦 Pakete</button>
+  <div class="dd">
+    <button class="ib" id="btnMore" aria-haspopup="menu" title="Mehr">⋯</button>
+    <div class="drop right" id="moreMenu" role="menu">
+      <button data-m="new"><span>＋</span>Neue Datei<small>Strg+N</small></button>
+      <button data-m="save"><span>💾</span>Speichern<small>Strg+S</small></button>
+      <button data-m="saveas"><span>⇩</span>Als Datei im Ordner speichern …</button>
+      <hr>
+      <button data-m="examples"><span>✨</span>Beispiele für den Einstieg</button>
+      <button data-m="theme"><span>◐</span>Dunkles Design ein/aus</button>
+      <button data-m="font"><span>A</span>Schrift größer/kleiner<small>Strg+± </small></button>
+      <hr>
+      <button data-m="reveal"><span>📂</span>Ordner im Explorer zeigen</button>
+      <button data-m="folder"><span>📁</span>Anderen Ordner wählen …</button>
+    </div>
+  </div>
+</header>
+
+<aside id="side">
+  <div class="side-head"><span>Dateien</span><span class="spacer"></span>
+    <button class="ib sm" id="btnNewFile" title="Neue Python-Datei">＋</button>
+    <button class="ib sm" id="btnNewDir" title="Neuer Ordner">🗀</button>
+    <button class="ib sm" id="btnRefresh" title="Neu einlesen">↻</button></div>
+  <div id="tree"></div>
+  <div class="side-head" id="linkHead" hidden><span>Aus Skriva</span><span class="live-dot" title="Live verbunden"></span></div>
+  <div id="linkList" hidden></div>
+</aside>
+
+<main id="main">
+  <div id="tabs"></div>
+  <div id="editorHost"></div>
+  <div id="welcome" hidden>
+    <div class="wl">
+      <h1>Was möchtest du programmieren?</h1>
+      <p class="wl-sub">Codia führt Python direkt auf deinem PC aus – ohne Internet, mit allen Bibliotheken.</p>
+      <div id="envCard" hidden></div>
+      <div class="wl-acts">
+        <button class="wl-card" id="wlNew"><b>＋</b><span><strong>Neue Datei</strong><small>Leere Python-Datei im Ordner</small></span></button>
+        <button class="wl-card" id="wlExamples"><b>✨</b><span><strong>Beispiel öffnen</strong><small>Kleine Programme zum Ausprobieren und Simulieren</small></span></button>
+        <button class="wl-card" id="wlPkgs" data-feature="pakete"><b>📦</b><span><strong>Bibliotheken</strong><small>numpy, pandas, pygame … mit einem Klick</small></span></button>
+      </div>
+      <h2 class="sec" id="recentHead" hidden>Zuletzt geöffnet</h2>
+      <div id="recent"></div>
+      <div class="wl-tip"><b>Tipp:</b> In Skriva hat jeder Python-Block den Knopf <i>⌘ Codia</i>. Änderungen erscheinen dann sofort in beiden Apps.</div>
+    </div>
+  </div>
+</main>
+
+<section id="panel">
+  <div class="p-head" id="panelHead">
+    <button class="p-tab on" data-p="console">Konsole</button>
+    <button class="p-tab" data-p="problems">Probleme <span class="badge" id="probCount" hidden></span></button>
+    <span class="spacer"></span>
+    <span class="small" id="runInfo"></span>
+    <button class="ib sm" id="btnClear" title="Konsole leeren">⌫</button>
+    <button class="ib sm" id="btnPanel" title="Bereich ein-/ausklappen">▾</button>
+  </div>
+  <div class="p-body">
+    <div id="console" class="p-view on"><pre id="out"></pre>
+      <form id="inForm" hidden><span class="in-pr">›</span><input id="inLine" autocomplete="off" spellcheck="false" placeholder="Eingabe für input() und Enter drücken"></form></div>
+    <div id="problems" class="p-view"></div>
+  </div>
+</section>
+
+<footer id="status">
+  <span id="stFile"></span><span id="stLink"></span><span class="spacer"></span><span id="stPos"></span><span id="stEnv"></span>
+</footer>
+
+<div id="sim" hidden data-feature="simulation"></div>
+<div id="pkg" hidden data-feature="pakete"></div>
+<div id="toast"></div>
+<div id="dlg" hidden><form class="dlg-box" id="dlgBox"><b id="dlgTitle"></b><div id="dlgBody"></div><div class="dlg-acts"><button type="button" class="btn" id="dlgCancel">Abbrechen</button><button class="btn primary" id="dlgOk">OK</button></div></form></div>
+<!--@DATA-->
+<!--@SCRIPTS-->
+</body>
+</html>

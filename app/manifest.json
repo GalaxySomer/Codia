@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "app": "Codia",
+ "version": "1.0.0",
+ "date": "2026-12-03",
+ "repo": "GalaxySomer/Codia",
+ "branch": "main",
+ "hub": {
+  "latest": "2.5.0",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.5.0"
+ },
+ "requires": {
+  "hub": "2.5.0"
+ },
+ "features": [
+  {
+   "id": "core",
+   "name": "Grundprogramm",
+   "required": true,
+   "icon": "⌘",
+   "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen und Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken.",
+   "deps": [],
+   "version": "1.0.2",
+   "size": 628015,
+   "hash": "73100bcdd4d5e825ed0a2b9c1174575500afef28be37d3e16f98719ab71b260c"
+  },
+  {
+   "id": "simulation",
+   "name": "Simulation mit Ablaufdiagramm",
+   "icon": "◉",
+   "desc": "Führt ein Programm Schritt für Schritt aus: Ein Ablaufdiagramm zeigt live, wo das Programm gerade ist, daneben stehen alle Variablen. Mit Tempo-Regler, Haltepunkten und Stopp genau an der Fehlerstelle – ideal zum Verstehen.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.1",
+   "size": 52433,
+   "hash": "3fed047698c3b515d19b5e6aa22be0a2f9f5156810377d0b434e2840a5edbb08"
+  },
+  {
+   "id": "pakete",
+   "name": "Pakete (pip mit Oberfläche)",
+   "icon": "📦",
+   "desc": "Bibliotheken wie numpy, pandas, matplotlib oder pygame mit einem Klick installieren und entfernen. Sie landen in der Umgebung im Mitschriften-Ordner, Skriva nutzt sie, wo es geht.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 14789,
+   "hash": "5777fcd634415a341f6c16adc9754b044044a642e7694a51b82bb1902278d215"
+  }
+ ],
+ "files": [
+  {
+   "path": "index.template.html",
+   "feature": "core",
+   "type": "template",
+   "size": 5602,
+   "sha256": "e6222152f7fb2e1a86752568250b1c29dafaf60ae4339f437dedcf9fec96f55e"
+  },
+  {
+   "path": "core/css/100-codia.css",
+   "feature": "core",
+   "type": "css",
+   "size": 19826,
+   "sha256": "acea2735cf7415e045ddcf563dba91574dbd3afcfec6f2e50e62533517f320be"
+  },
+  {
+   "path": "features/simulation/css/500-simulation.css",
+   "feature": "simulation",
+   "type": "css",
+   "size": 7755,
+   "sha256": "0e968a6c914f98e3ef558a0fb192d7826694e21fbcbad0735afc6141c5d6f9f9"
+  },
+  {
+   "path": "features/pakete/css/600-pakete.css",
+   "feature": "pakete",
+   "type": "css",
+   "size": 3311,
+   "sha256": "7453f54ed94b158be5baae4a07a99e1570d37a72f2a2bbc0398d6b93913cd728"
+  },
+  {
+   "path": "features/simulation/data/codia_sim.py",
+   "feature": "simulation",
+   "type": "data",
+   "id": "codia_sim",
+   "size": 13154,
+   "sha256": "c843971a6814ec25c0f1eac9451ec0aa29cbb80b47ab9b7b19e4893b9465bab0"
+  },
+  {
+   "path": "core/js/050-codemirror.js",
+   "feature": "core",
+   "type": "js",
+   "size": 473900,
+   "sha256": "a6ec5d822a01ea5be76dd0859f712fbe5a54f10de7a9e61cb23f2c74ab339330"
+  },
+  {
+   "path": "core/js/100-basis.js",
+   "feature": "core",
+   "type": "js",
+   "size": 7193,
+   "sha256": "eefaef543983cbb8b437f1424215afdc2e77ddcce731f7884087ad1887a7b0d8"
+  },
+  {
+   "path": "core/js/120-umgebung.js",
+   "feature": "core",
+   "type": "js",
+   "size": 5377,
+   "sha256": "28d7a0b8de1b0cf98a2a5e104091b31f20f17a1ba37b779a9700d8dc5f914c74"
+  },
+  {
+   "path": "core/js/200-dateien.js",
+   "feature": "core",
+   "type": "js",
+   "size": 8601,
+   "sha256": "3c5fccdcfb32f6169b0e61fa6055a935bfdf350120153e262d2ec326bb185290"
+  },
+  {
+   "path": "core/js/300-editor.js",
+   "feature": "core",
+   "type": "js",
+   "size": 17883,
+   "sha256": "7c61800b799323aee98ec1be402857daf3e910d12118dbd3a7dbba9480bac93d"
+  },
+  {
+   "path": "core/js/400-ausfuehren.js",
+   "feature": "core",
+   "type": "js",
+   "size": 7353,
+   "sha256": "08677c6222108d071b931cbf19125774c6daec440a3f4589cd947277f393d52c"
+  },
+  {
+   "path": "core/js/450-skriva-link.js",
+   "feature": "core",
+   "type": "js",
+   "size": 5324,
+   "sha256": "14e5c01c662bab1d754a8a62d1a22e99deadc9530045ec29a3ecf2ef0c9327fb"
+  },
+  {
+   "path": "features/simulation/js/500-simulation.js",
+   "feature": "simulation",
+   "type": "js",
+   "size": 31524,
+   "sha256": "4d3b6e95b68d6af73d445de929e65ffccd711137a1df528978b1ca4595e2b885"
+  },
+  {
+   "path": "core/js/600-app.js",
+   "feature": "core",
+   "type": "js",
+   "size": 7755,
+   "sha256": "2ff6b8a5d28f40888c217d9e2b9c41d18c9f79114172a88963dbda6d4f0999b4"
+  },
+  {
+   "path": "features/pakete/js/600-pakete.js",
+   "feature": "pakete",
+   "type": "js",
+   "size": 11478,
+   "sha256": "c1703776036b4f5920e0482397032972fef15864005f3811a963dac2d3559749"
+  },
+  {
+   "path": "core/js/900-start.js",
+   "feature": "core",
+   "type": "js",
+   "size": 945,
+   "sha256": "627c3d5f74ac55616b436fe758820a6887d90f33e8bea39fbee216af3c9cf278"
+  },
+  {
+   "path": "core/assets/codia.png",
+   "feature": "core",
+   "type": "asset",
+   "size": 67529,
+   "sha256": "5d6b19c9b371faca46211899a491c691f812b16329b1d54bc027c1817bd4f98a"
+  },
+  {
+   "path": "core/assets/codia.svg",
+   "feature": "core",
+   "type": "asset",
+   "size": 727,
+   "sha256": "01fec8c0640ea6e3f76d1ff068508ce469ae723acf6d7f69ee84620c560c7a23"
+  }
+ ]
+}

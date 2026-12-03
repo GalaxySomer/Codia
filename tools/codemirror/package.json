@@ -1,0 +1,19 @@
+{
+  "name": "codia-codemirror-bundle",
+  "private": true,
+  "description": "Baut app/core/js/050-codemirror.js (CodeMirror 6 für Codia) mit esbuild",
+  "scripts": { "build": "esbuild entry.js --bundle --minify --format=iife --global-name=CM --legal-comments=none --outfile=../../app/core/js/050-codemirror.js" },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "codemirror": "^6.0.1",
+    "@codemirror/lang-python": "^6.1.6",
+    "@codemirror/autocomplete": "^6.18.0",
+    "@codemirror/commands": "^6.7.0",
+    "@codemirror/language": "^6.10.0",
+    "@codemirror/lint": "^6.8.0",
+    "@codemirror/search": "^6.5.0",
+    "@codemirror/state": "^6.4.0",
+    "@codemirror/view": "^6.34.0",
+    "@lezer/highlight": "^1.2.0"
+  }
+}

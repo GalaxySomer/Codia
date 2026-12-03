@@ -1,0 +1,90 @@
+"use strict";
+
+/* ================= Live-Verbindung zu Skriva über den HUB =================
+   Skriva schickt einen Python-Block („In Codia öffnen“) mit den Datei-Blöcken der Mitschrift. Jede Änderung hier
+   geht sofort zurück in den Block, Änderungen in Skriva kommen sofort hierher. Beim Ausführen liegen die Datei-Blöcke
+   als echte Dateien neben dem Skript; was das Programm daran ändert oder neu anlegt, landet wieder in der Mitschrift. */
+const Link = {
+  receive(job) {
+    const b = job.block || {};
+    let tab = Tabs.byJob(job.id);
+    const files = (job.data && job.data.files) || {};
+    if (!tab) {
+      tab = Tabs.make({ kind: "skriva", name: job.name || "Python-Block", text: String(b.src || "") });
+      tab.link = { job: job.id, source: job.source || "Skriva", note: job.note || "", files, gone: false, last: String(b.src || "") };
+    }
+    Tabs.show(tab);
+    this.list();
+    toast("Aus " + (job.source || "Skriva") + " geöffnet. Änderungen erscheinen sofort in der Mitschrift.", 3500);
+  },
+  send: null,
+  changed(tab) {
+    if (!tab.link || tab.link.gone || tab.link.applying) return;
+    if (!tab.link.send) tab.link.send = debounce(() => this.push(tab), 200);
+    tab.link.send();
+  },
+  async push(tab, extra) {
+    if (!Hub || !tab.link || tab.link.gone) return;
+    const src = Tabs.text(tab);
+    if (!extra && src === tab.link.last) return;
+    tab.link.last = src;
+    const r = await Hub.reply(tab.link.job, Object.assign({ type: "code", lang: "python", src }, extra || {}));
+    if (!r || !r.ok) { tab.link.gone = true; this.banner(); this.list(); if (!tab.link.warned) { tab.link.warned = true; toast((r && r.error) || "Die Mitschrift ist nicht mehr geöffnet.", 4500); } }
+  },
+  // Änderung aus Skriva (Code oder Datei-Blöcke)
+  update(u) {
+    const tab = Tabs.byJob(u.job);
+    if (!tab) return;
+    if (u.files) tab.link.files = u.files;
+    if (u.note) tab.link.note = u.note;
+    if (u.block && typeof u.block.src === "string" && u.block.src !== Tabs.text(tab)) {
+      tab.link.last = u.block.src;
+      const st = Tabs.stateOf(tab), ch = Ed.replaceAll(st, u.block.src);
+      if (ch) {
+        tab.link.applying = true;
+        if (tab === Tabs.cur) Ed.view.dispatch(ch); else tab.state = tab.state.update(ch).state;
+        tab.link.applying = false;
+      }
+    }
+    if (tab === Tabs.cur) this.banner();
+  },
+  runOptions(tab) { return { script: { name: "mitschrift.py", src: Tabs.text(tab) }, files: Object.assign({}, tab.link.files) }; },
+  // nach dem Lauf: geänderte und neue Dateien zurück in die Datei-Blöcke
+  filesBack(tab, files) {
+    const base = tab.link.files || {};
+    const changed = Object.keys(files).filter(n => base[n] !== files[n]);
+    if (!changed.length) return;
+    const gone = tab.link.gone;
+    this.push(tab, { files, filesBase: base });
+    tab.link.files = files;
+    Out.write("📄 " + (gone ? "Die Mitschrift ist nicht mehr geöffnet – nicht übernommen: " : "In die Mitschrift übernommen: ") + changed.join(", ") + "\n", "info");
+  },
+  closed(tab) { this.list(); },
+  banner() {
+    let b = $("edBanner");
+    const tab = Tabs.cur;
+    if (!tab || tab.kind !== "skriva") { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement("div"); b.id = "edBanner"; $("main").insertBefore(b, $("editorHost")); }
+    const l = tab.link, files = Object.keys(l.files || {});
+    b.className = "ed-banner" + (l.gone ? " gone" : "");
+    b.innerHTML = (l.gone ? "<span><b>Verbindung getrennt</b> · die Mitschrift ist nicht mehr geöffnet</span>"
+      : '<span>↔ Live mit <b>' + esc(l.source) + "</b>" + (l.note ? " · " + esc(l.note) : "") + "</span>") +
+      (files.length ? '<span class="small" title="Diese Datei-Blöcke der Mitschrift kann das Programm mit open() lesen und schreiben">📄 ' + esc(files.join(", ")) + "</span>" : '<span class="small">Keine Datei-Blöcke</span>') +
+      '<span class="spacer"></span><button class="btn sm" id="lbSave">Als Datei speichern</button>' + (l.gone ? "" : '<button class="btn sm" id="lbUnlink" title="Verbindung lösen; der Code bleibt hier offen">Lösen</button>');
+    $("lbSave").onclick = () => Tabs.saveAs(tab);
+    const un = $("lbUnlink");
+    if (un) un.onclick = () => { l.gone = true; tab.kind = "untitled"; tab.dirty = true; delete tab.link; Tabs.render(); this.banner(); this.list(); };
+  },
+  list() {
+    const ts = Tabs.list.filter(t => t.kind === "skriva");
+    $("linkHead").hidden = $("linkList").hidden = !ts.length;
+    $("linkList").innerHTML = ts.map(t => '<button class="ti link' + (t === Tabs.cur ? " on" : "") + (t.link.gone ? " gone" : "") + '" data-id="' + t.id + '"><span class="tic">📒</span><span class="tn"><span>' + esc(t.name) + '</span><span class="li-sub">' +
+      esc(t.link.gone ? "getrennt" : t.link.note || "Mitschrift") + "</span></span></button>").join("");
+  }
+};
+$("linkList").addEventListener("click", e => { const b = e.target.closest(".ti"); if (b) { const t = Tabs.list.find(x => x.id === +b.dataset.id); if (t) Tabs.show(t); } });
+if (Hub) {
+  Hub.onEdit(job => Link.receive(job));
+  if (Hub.onUpdate) Hub.onUpdate(u => Link.update(u));
+  if (Hub.onSourceClosed) Hub.onSourceClosed(ids => { for (const t of Tabs.list) if (t.link && ids.includes(t.link.job)) t.link.gone = true; Link.banner(); Link.list(); });
+}

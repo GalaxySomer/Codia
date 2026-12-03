@@ -1,0 +1,12 @@
+{
+  "app": "Codia",
+  "requires": { "hub": "2.5.0" },
+  "features": [
+    { "id": "core", "name": "Grundprogramm", "required": true, "icon": "⌘",
+      "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen und Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken." },
+    { "id": "simulation", "name": "Simulation mit Ablaufdiagramm", "icon": "◉",
+      "desc": "Führt ein Programm Schritt für Schritt aus: Ein Ablaufdiagramm zeigt live, wo das Programm gerade ist, daneben stehen alle Variablen. Mit Tempo-Regler, Haltepunkten und Stopp genau an der Fehlerstelle – ideal zum Verstehen." },
+    { "id": "pakete", "name": "Pakete (pip mit Oberfläche)", "icon": "📦",
+      "desc": "Bibliotheken wie numpy, pandas, matplotlib oder pygame mit einem Klick installieren und entfernen. Sie landen in der Umgebung im Mitschriften-Ordner, Skriva nutzt sie, wo es geht." }
+  ]
+}
