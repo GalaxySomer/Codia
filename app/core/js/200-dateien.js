@@ -94,6 +94,7 @@ const Files = {
     let name = cleanName(v[0]);
     if (!name) return;
     if (kind === "file" && !name.includes(".")) name += ".py";
+    if (kind === "file" && text == null && typeof AvrBridge !== "undefined" && /\.(asm|s)$/i.test(name)) text = AvrBridge.template();
     const p = [...dir, name];
     if (await this.exists(p)) { toast("„" + name + "“ gibt es schon."); return; }
     try {

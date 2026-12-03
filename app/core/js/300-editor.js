@@ -15,6 +15,8 @@ const Ed = (() => {
     { tag: [t.className, t.definition(t.className)], class: "tk-cls" },
     { tag: [t.standard(t.variableName), t.self], class: "tk-std" },
     { tag: t.propertyName, class: "tk-prop" },
+    { tag: t.labelName, class: "tk-def" },
+    { tag: t.meta, class: "tk-meta" },
     { tag: [t.operator, t.punctuation, t.bracket], class: "tk-op" },
     { tag: t.invalid, class: "tk-bad" }
   ]);
@@ -82,17 +84,20 @@ const Ed = (() => {
   const lintTheme = C.EditorView.baseTheme({});
   const zoom = new C.Compartment(), ro = new C.Compartment();
   let onChange = () => {}, onCursor = () => {};
+  // AVR-Assembler (.asm, .s, .inc) mit dem Feature „avr“, sonst Python
+  const isAsm = tab => typeof AvrLang !== "undefined" && tab && AvrLang.isAsm(tab.name);
   function extensions(tab) {
+    const asm = isAsm(tab);
     return [
       C.lineNumbers(), bpGutter, C.foldGutter(), C.highlightActiveLineGutter(), C.highlightSpecialChars(), C.history(), C.drawSelection(), C.dropCursor(),
       C.EditorState.allowMultipleSelections.of(true), C.indentOnInput(), C.syntaxHighlighting(hl), C.bracketMatching(), C.closeBrackets(),
       C.autocompletion({ activateOnTyping: true, icons: false }), C.rectangularSelection(), C.crosshairCursor(), C.highlightActiveLine(), C.highlightSelectionMatches(),
-      C.indentUnit.of("    "), C.EditorState.tabSize.of(4), C.python(), C.pythonLanguage.data.of({ autocomplete: snipSource }),
+      C.indentUnit.of("    "), C.EditorState.tabSize.of(4), ...(asm ? [AvrLang.support(), AvrLang.hover] : [C.python(), C.pythonLanguage.data.of({ autocomplete: snipSource })]),
       C.lintGutter(), markField, lintTheme, ro.of(C.EditorState.readOnly.of(false)),
       C.keymap.of([...C.closeBracketsKeymap, ...C.defaultKeymap, ...C.searchKeymap, ...C.historyKeymap, ...C.foldKeymap, ...C.completionKeymap, ...C.lintKeymap, C.indentWithTab,
         { key: "Mod-/", run: C.toggleComment }]),
       C.EditorView.updateListener.of(u => { if (u.docChanged) onChange(tab, u); if (u.selectionSet || u.docChanged) onCursor(u.state); }),
-      C.placeholder("# Hier programmieren – F5 führt aus, F6 simuliert")
+      C.placeholder(asm ? "; AVR-Assembler für den Arduino – F5 öffnet die Simulation in Assemblix" : "# Hier programmieren – F5 führt aus, F6 simuliert")
     ];
   }
   let view = null;
@@ -102,7 +107,7 @@ const Ed = (() => {
     return view;
   }
   return {
-    C, bpLines, markEffect,
+    C, bpLines, markEffect, isAsm,
     get view() { return view; },
     mount,
     state(tab, text) { return C.EditorState.create({ doc: text, extensions: extensions(tab) }); },
@@ -281,6 +286,7 @@ const Lint = (() => {
   let timer = 0, running = null, runtime = null;   // runtime: Fehler aus dem letzten Lauf { tab, line, message }
   async function check() {
     const tab = Tabs.cur;
+    if (tab && Ed.isAsm(tab)) return show(AvrLang.diagnostics(Tabs.text(tab)).list.map(x => Object.assign(x, { source: "Assembler" })));
     if (!tab || !HubPy || !/\.pyw?$/i.test(tab.name) || !Env.st || !(Env.st.env || Env.st.python)) return show([]);
     const text = Tabs.text(tab);
     if (running) return;

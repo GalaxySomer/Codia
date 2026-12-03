@@ -9,6 +9,7 @@ Codia ist die Programmier-App im HUB: ein Code-Editor für Python wie eine richt
 - **Ausführen (F5)**: Python läuft lokal auf dem PC – ohne Internet, mit jeder Bibliothek, mit `input()` in der Konsole. Fehlermeldungen werden auf Deutsch erklärt, die Zeile ist markiert.
 - **Simulation (F6)** (Feature): Ein kleines Fenster zeigt das **Ablaufdiagramm** des Programms. Während es Schritt für Schritt läuft, leuchtet die aktuelle Stelle im Diagramm und im Code, daneben stehen alle Variablen (geänderte blinken kurz), die Aufrufe und die Ausgabe. Ein Satz erklärt, was gerade passiert („Bedingung ist wahr → Ja-Zweig“, „summe: 3 → 6“). Tempo-Regler, Pause, Einzelschritt (F10), bis zum Ende oder nächsten Haltepunkt. Bei einem Fehler bleibt die Simulation an der Fehlerstelle stehen – mit den Werten in genau diesem Moment.
 - **Pakete** (Feature): pip mit Oberfläche. Beliebte Bibliotheken nach Themen (numpy, pandas, matplotlib, pygame, requests, openpyxl …) mit einem Klick installieren, entfernen oder aktualisieren, dazu Suche auf PyPI.
+- **Assembler für den Arduino** (Feature): `.asm`-Dateien für den Arduino Uno (ATmega328P) mit Farben, Vorschlägen samt Erklärung jedes Befehls (auch beim Überfahren mit der Maus) und Fehlerprüfung beim Tippen. **F5** öffnet die Datei in [Assemblix](https://github.com/GalaxySomer/Assemblix): dort laufen Simulation mit Schaltung, Debugger und das Hochladen auf den echten Arduino. Änderungen gehen live in beide Richtungen, die Schaltung liegt als `.schaltung`-Datei neben der `.asm`-Datei.
 - **Beispiele** für den Einstieg, die sich gut simulieren lassen.
 
 ## Zwei Versionen und Farben
@@ -54,6 +55,7 @@ app/
   core/js/1xx–9xx         Grundlagen, Umgebung, Dateien, Editor, Ausführen, Verbindung zu Skriva, App, Start
   features/simulation/    Simulationsfenster, Ablaufdiagramm (js) und data/codia_sim.py (Ablaufdiagramm aus dem AST, Ablaufverfolgung mit sys.settrace)
   features/pakete/        Paketverwaltung
+  features/avr/           AVR-Assembler (gleiche Dateien 360-assembler.js und 365-avr-sprache.js wie in Assemblix) und Verbindung zu Assemblix
 tools/build.js            erzeugt app/manifest.json und dist/codia.html
 tools/codemirror/         npm install && npm run build → app/core/js/050-codemirror.js
 ```
@@ -67,5 +69,5 @@ git add -A && git commit && git push
 
 ### Schnittstelle zum HUB
 
-Codia benutzt `window.hubPy` (Python), `window.hubFs` (Ordner), `window.hubLink` (Skriva) und `window.hubApp` (Einstellungen) aus dem HUB, siehe README des HUB.
+Codia benutzt `window.hubPy` (Python), `window.hubFs` (Ordner), `window.hubLink` (Skriva, Assemblix) und `window.hubApp` (Einstellungen) aus dem HUB, siehe README des HUB.
 Die Einstellungen (Version, Farben) stehen in `app/features.json` unter `settings` und kommen über `tools/build.js` ins Manifest; der HUB zeigt sie mit kleinen Vorschaubildern (`preview`).

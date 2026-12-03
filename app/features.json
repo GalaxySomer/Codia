@@ -22,6 +22,12 @@
       "name": "Pakete (pip mit Oberfläche)",
       "icon": "📦",
       "desc": "Bibliotheken wie numpy, pandas, matplotlib oder pygame mit einem Klick installieren und entfernen. Sie landen in der Umgebung im Mitschriften-Ordner, Skriva nutzt sie, wo es geht."
+    },
+    {
+      "id": "avr",
+      "name": "Assembler für den Arduino",
+      "icon": "⚙",
+      "desc": "AVR-Assembler (.asm) für den Arduino Uno schreiben: Farben, Vorschläge mit Erklärung jedes Befehls und Fehlerprüfung beim Tippen. Simulation mit Schaltung und Hochladen auf den echten Arduino übernimmt Assemblix – F5 öffnet die Datei dort, Änderungen gehen live hin und her."
     }
   ],
   "settings": [

@@ -245,6 +245,7 @@ const Sim = {
     this.paint();
   },
   async start(tab = Tabs.cur) {
+    if (tab && Ed.isAsm(tab)) { AvrBridge.open(tab, "simulate"); return; }
     if (!tab) { toast("Öffne zuerst ein Programm."); return; }
     if (!SIM_SRC) return;
     if (Run.busy) await Run.stop();
