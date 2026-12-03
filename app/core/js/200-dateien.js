@@ -27,6 +27,7 @@ const Files = {
     await this.refresh();
     await Env.refresh();
     App.syncWelcome();
+    Env.autoTried = false; Env.auto();
   },
   key: parts => parts.join("/"),
   async list(parts) {

@@ -1,12 +1,105 @@
 {
   "app": "Codia",
-  "requires": { "hub": "2.5.0" },
+  "requires": {
+    "hub": "2.5.0"
+  },
   "features": [
-    { "id": "core", "name": "Grundprogramm", "required": true, "icon": "⌘",
-      "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen und Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken." },
-    { "id": "simulation", "name": "Simulation mit Ablaufdiagramm", "icon": "◉",
-      "desc": "Führt ein Programm Schritt für Schritt aus: Ein Ablaufdiagramm zeigt live, wo das Programm gerade ist, daneben stehen alle Variablen. Mit Tempo-Regler, Haltepunkten und Stopp genau an der Fehlerstelle – ideal zum Verstehen." },
-    { "id": "pakete", "name": "Pakete (pip mit Oberfläche)", "icon": "📦",
-      "desc": "Bibliotheken wie numpy, pandas, matplotlib oder pygame mit einem Klick installieren und entfernen. Sie landen in der Umgebung im Mitschriften-Ordner, Skriva nutzt sie, wo es geht." }
+    {
+      "id": "core",
+      "name": "Grundprogramm",
+      "required": true,
+      "icon": "⌘",
+      "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen und Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken."
+    },
+    {
+      "id": "simulation",
+      "name": "Simulation mit Ablaufdiagramm",
+      "icon": "◉",
+      "desc": "Führt ein Programm Schritt für Schritt aus: Ein Ablaufdiagramm zeigt live, wo das Programm gerade ist, daneben stehen alle Variablen. Mit Tempo-Regler, Haltepunkten und Stopp genau an der Fehlerstelle – ideal zum Verstehen."
+    },
+    {
+      "id": "pakete",
+      "name": "Pakete (pip mit Oberfläche)",
+      "icon": "📦",
+      "desc": "Bibliotheken wie numpy, pandas, matplotlib oder pygame mit einem Klick installieren und entfernen. Sie landen in der Umgebung im Mitschriften-Ordner, Skriva nutzt sie, wo es geht."
+    }
+  ],
+  "settings": [
+    {
+      "id": "modus",
+      "title": "Version von Codia",
+      "desc": "Wie viel Codia dir abnimmt und wie viel es zeigt. Du kannst jederzeit wechseln, auch während Codia offen ist.",
+      "default": "einsteiger",
+      "choices": [
+        {
+          "id": "einsteiger",
+          "name": "Einsteiger",
+          "desc": "Klare, große Oberfläche. Codia richtet Python selbst ein und installiert fehlende Bibliotheken von allein.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#ffe9df",
+            "side": "#fbf4ef",
+            "text": "#c9ccd8",
+            "accent": "#f26b3a",
+            "round": true,
+            "big": true
+          }
+        },
+        {
+          "id": "profi",
+          "name": "Programmierer",
+          "desc": "Kompakte Profi-IDE mit Befehlspalette, Problemliste, Interpreter-Infos und vollem Zugriff auf pip.",
+          "preview": {
+            "bg": "#1e1f24",
+            "bar": "#2b2d33",
+            "side": "#25262b",
+            "text": "#5c6070",
+            "accent": "#3d8bfd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Farben",
+      "desc": "Hell, dunkel oder automatisch wie in Windows eingestellt.",
+      "default": "system",
+      "choices": [
+        {
+          "id": "hell",
+          "name": "Hell",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#f1f2f7",
+            "side": "#f7f8fb",
+            "text": "#c9ccd8",
+            "accent": "#f26b3a"
+          }
+        },
+        {
+          "id": "dunkel",
+          "name": "Dunkel",
+          "preview": {
+            "bg": "#181a21",
+            "bar": "#22252e",
+            "side": "#1d2028",
+            "text": "#4c5266",
+            "accent": "#ff8a5c"
+          }
+        },
+        {
+          "id": "system",
+          "name": "Automatisch",
+          "desc": "Folgt der Einstellung von Windows.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#22252e",
+            "side": "#1d2028",
+            "text": "#9aa0b4",
+            "accent": "#f26b3a"
+          }
+        }
+      ]
+    }
   ]
 }

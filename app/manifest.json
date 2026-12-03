@@ -1,17 +1,95 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.0.0",
+ "version": "1.1.0",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
  "hub": {
-  "latest": "2.5.0",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.5.0"
+  "latest": "2.5.1",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.5.1"
  },
  "requires": {
   "hub": "2.5.0"
  },
+ "settings": [
+  {
+   "id": "modus",
+   "title": "Version von Codia",
+   "desc": "Wie viel Codia dir abnimmt und wie viel es zeigt. Du kannst jederzeit wechseln, auch während Codia offen ist.",
+   "default": "einsteiger",
+   "choices": [
+    {
+     "id": "einsteiger",
+     "name": "Einsteiger",
+     "desc": "Klare, große Oberfläche. Codia richtet Python selbst ein und installiert fehlende Bibliotheken von allein.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#ffe9df",
+      "side": "#fbf4ef",
+      "text": "#c9ccd8",
+      "accent": "#f26b3a",
+      "round": true,
+      "big": true
+     }
+    },
+    {
+     "id": "profi",
+     "name": "Programmierer",
+     "desc": "Kompakte Profi-IDE mit Befehlspalette, Problemliste, Interpreter-Infos und vollem Zugriff auf pip.",
+     "preview": {
+      "bg": "#1e1f24",
+      "bar": "#2b2d33",
+      "side": "#25262b",
+      "text": "#5c6070",
+      "accent": "#3d8bfd"
+     }
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "title": "Farben",
+   "desc": "Hell, dunkel oder automatisch wie in Windows eingestellt.",
+   "default": "system",
+   "choices": [
+    {
+     "id": "hell",
+     "name": "Hell",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#f1f2f7",
+      "side": "#f7f8fb",
+      "text": "#c9ccd8",
+      "accent": "#f26b3a"
+     }
+    },
+    {
+     "id": "dunkel",
+     "name": "Dunkel",
+     "preview": {
+      "bg": "#181a21",
+      "bar": "#22252e",
+      "side": "#1d2028",
+      "text": "#4c5266",
+      "accent": "#ff8a5c"
+     }
+    },
+    {
+     "id": "system",
+     "name": "Automatisch",
+     "desc": "Folgt der Einstellung von Windows.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#22252e",
+      "side": "#1d2028",
+      "text": "#9aa0b4",
+      "accent": "#f26b3a"
+     }
+    }
+   ]
+  }
+ ],
  "features": [
   {
    "id": "core",
@@ -20,9 +98,9 @@
    "icon": "⌘",
    "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen und Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken.",
    "deps": [],
-   "version": "1.0.2",
-   "size": 628015,
-   "hash": "73100bcdd4d5e825ed0a2b9c1174575500afef28be37d3e16f98719ab71b260c"
+   "version": "1.0.8",
+   "size": 653796,
+   "hash": "96cbf5eaddf29c115a21238ee8ee994e6d9cf1d805d24276aeea67a831a8dc14"
   },
   {
    "id": "simulation",
@@ -42,9 +120,9 @@
    "desc": "Bibliotheken wie numpy, pandas, matplotlib oder pygame mit einem Klick installieren und entfernen. Sie landen in der Umgebung im Mitschriften-Ordner, Skriva nutzt sie, wo es geht.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 14789,
-   "hash": "5777fcd634415a341f6c16adc9754b044044a642e7694a51b82bb1902278d215"
+   "version": "1.0.3",
+   "size": 30231,
+   "hash": "373eceedba259843a53c4a3f5b3338339b3ea36731469644186bbfe624ebbc8b"
   }
  ],
  "files": [
@@ -52,8 +130,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 5602,
-   "sha256": "e6222152f7fb2e1a86752568250b1c29dafaf60ae4339f437dedcf9fec96f55e"
+   "size": 6692,
+   "sha256": "d49fb2edecfa6f35c66be85e3e8c80aa782f4aa97301d40b7d76d66fdf0ace7a"
   },
   {
    "path": "core/css/100-codia.css",
@@ -61,6 +139,13 @@
    "type": "css",
    "size": 19826,
    "sha256": "acea2735cf7415e045ddcf563dba91574dbd3afcfec6f2e50e62533517f320be"
+  },
+  {
+   "path": "core/css/200-modi.css",
+   "feature": "core",
+   "type": "css",
+   "size": 12773,
+   "sha256": "0af7f9170ff099f7ced7e436dc5f9318c2bfe03ea06716f4ac7fbfe91fc1ac0e"
   },
   {
    "path": "features/simulation/css/500-simulation.css",
@@ -73,8 +158,8 @@
    "path": "features/pakete/css/600-pakete.css",
    "feature": "pakete",
    "type": "css",
-   "size": 3311,
-   "sha256": "7453f54ed94b158be5baae4a07a99e1570d37a72f2a2bbc0398d6b93913cd728"
+   "size": 6710,
+   "sha256": "44863ff0ae72933ad3cd6d8cf1c047906533b1d97faf7aedb3b329d9574e47ed"
   },
   {
    "path": "features/simulation/data/codia_sim.py",
@@ -99,32 +184,39 @@
    "sha256": "eefaef543983cbb8b437f1424215afdc2e77ddcce731f7884087ad1887a7b0d8"
   },
   {
+   "path": "core/js/110-modus.js",
+   "feature": "core",
+   "type": "js",
+   "size": 2839,
+   "sha256": "733262c6c8a686f1a224422e40f355ad5d44c11a4625bdb221d4ee0aa868e4da"
+  },
+  {
    "path": "core/js/120-umgebung.js",
    "feature": "core",
    "type": "js",
-   "size": 5377,
-   "sha256": "28d7a0b8de1b0cf98a2a5e104091b31f20f17a1ba37b779a9700d8dc5f914c74"
+   "size": 6522,
+   "sha256": "165c6f6b84352baceb3ed2150828c8c7c59631a8110a9a9a19de5f9929e1c642"
   },
   {
    "path": "core/js/200-dateien.js",
    "feature": "core",
    "type": "js",
-   "size": 8601,
-   "sha256": "3c5fccdcfb32f6169b0e61fa6055a935bfdf350120153e262d2ec326bb185290"
+   "size": 8640,
+   "sha256": "cabd763d3100131cc98378a5dc7a54faf9e07de0d8817bc25e047b97c1847487"
   },
   {
    "path": "core/js/300-editor.js",
    "feature": "core",
    "type": "js",
-   "size": 17883,
-   "sha256": "7c61800b799323aee98ec1be402857daf3e910d12118dbd3a7dbba9480bac93d"
+   "size": 17998,
+   "sha256": "88877a27e51cfc0d11f7a0b1eae98cdf6caf111f1bd3de6c4b27f0697e98810b"
   },
   {
    "path": "core/js/400-ausfuehren.js",
    "feature": "core",
    "type": "js",
-   "size": 7353,
-   "sha256": "08677c6222108d071b931cbf19125774c6daec440a3f4589cd947277f393d52c"
+   "size": 8897,
+   "sha256": "709180ed20f0ff5a0d774f93298e6d7a09f5b353bdbf645bbcfa46b9d3c946b0"
   },
   {
    "path": "core/js/450-skriva-link.js",
@@ -144,22 +236,29 @@
    "path": "core/js/600-app.js",
    "feature": "core",
    "type": "js",
-   "size": 7755,
-   "sha256": "2ff6b8a5d28f40888c217d9e2b9c41d18c9f79114172a88963dbda6d4f0999b4"
+   "size": 8512,
+   "sha256": "4187c0c31db22dde6f896acd4903dcfb7e756d0d497308749af65b7e0ca967a9"
   },
   {
    "path": "features/pakete/js/600-pakete.js",
    "feature": "pakete",
    "type": "js",
-   "size": 11478,
-   "sha256": "c1703776036b4f5920e0482397032972fef15864005f3811a963dac2d3559749"
+   "size": 23521,
+   "sha256": "8938400cd015f5b8b1d78159faa80e7dc525d5a7b104284f84d3acef03e14d36"
+  },
+  {
+   "path": "core/js/650-befehle.js",
+   "feature": "core",
+   "type": "js",
+   "size": 5405,
+   "sha256": "a4b280be56f3f3874a27c79cd59cfda1c31f5faeb7925809ea1247867b0c6717"
   },
   {
    "path": "core/js/900-start.js",
    "feature": "core",
    "type": "js",
-   "size": 945,
-   "sha256": "627c3d5f74ac55616b436fe758820a6887d90f33e8bea39fbee216af3c9cf278"
+   "size": 1019,
+   "sha256": "75b1c9cbdac945d1baaf02e69e79d4b6ea60545a0dba2d3d628954c6eb942434"
   },
   {
    "path": "core/assets/codia.png",

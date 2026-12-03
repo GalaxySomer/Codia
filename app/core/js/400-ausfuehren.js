@@ -38,7 +38,9 @@ const Out = {
     const h = errHelp(type, msg);
     const s = document.createElement("span");
     s.className = "o-hint";
-    s.innerHTML = "<b>" + esc(ERR_DE[type] || type) + (line ? " in Zeile " + line : "") + ":</b> " + esc(h || msg) +
+    if (Mode.pro) s.innerHTML = "<b>" + esc(type) + "</b>" + (line ? " · Zeile " + line : "") + (h ? " · " + esc(h) : "") + (line && tab ? ' <a class="o-link" data-l="' + line + '">Gehe zu</a>' : "") +
+      (type === "ModuleNotFoundError" && typeof Pkg !== "undefined" ? ' <a class="o-link" data-pkg="' + esc((/No module named '([^'.]+)/.exec(msg) || [])[1] || "") + '">pip install …</a>' : "");
+    else s.innerHTML = "<b>" + esc(ERR_DE[type] || type) + (line ? " in Zeile " + line : "") + ":</b> " + esc(h || msg) +
       (line && tab ? ' <a class="o-link" data-l="' + line + '">Zur Zeile</a>' : "") +
       (type === "ModuleNotFoundError" && typeof Pkg !== "undefined" ? ' <a class="o-link" data-pkg="' + esc((/No module named '([^'.]+)/.exec(msg) || [])[1] || "") + '">Jetzt installieren</a>' : "");
     this.el.appendChild(s); this.scroll();
@@ -68,7 +70,10 @@ const Run = {
     else opts = { script: { name: cleanName(tab.name) || "programm.py", src: Tabs.text(tab) }, cwd: [] };
     Lint.clearRuntime(tab); Ed.mark(null); Lint.soon();
     Panel.open("console");
-    Out.head(tab.name + " – " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    const time = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    if (Mode.pro) Out.head(time + "  $ " + (Env.st && Env.st.env ? ".venv" + (navigator.platform.startsWith("Win") ? "\\Scripts\\python.exe" : "/bin/python") : "python") + " " + (tab.kind === "file" ? tab.parts.join("/") : cleanName(tab.name) || "programm.py"));
+    else Out.head(tab.name + " – " + time);
+    this.headEl = Out.el.lastChild;
     this.tab = tab; this.err = ""; this.t0 = performance.now();
     let r;
     try { r = await HubPy.run(opts); } catch (e) { Out.write(e.message + "\n", "err"); this.tab = null; return; }
@@ -94,11 +99,18 @@ const Run = {
       const stopped = ev.code === null || ev.code === -1 || ev.code === 1 && !this.err.trim() || ev.code === 15 || ev.code === 9;
       if (tab && tab.kind === "skriva" && ev.files) Link.filesBack(tab, ev.files);
       const err = this.parseError(this.err, tab);
+      // Einsteiger: fehlt eine bekannte Bibliothek, kümmert sich Codia darum, statt einen Fehler zu zeigen
+      const fix = err && err.type === "ModuleNotFoundError" && Mode.beginner && tab && typeof Pkg !== "undefined" && Pkg.autoFixable(err.msg);
+      if (fix) {
+        for (let n = this.headEl && this.headEl.nextSibling; n;) { const x = n.nextSibling; if (n.classList && n.classList.contains("o-err")) n.remove(); n = x; }   // Traceback ausblenden
+        this.listeners.forEach(f => f(ev)); Pkg.autoFix(err.msg, tab); return;
+      }
       if (err) {
         Out.hint(err.type, err.msg, err.line, tab);
-        if (err.line && tab) { Lint.runtimeError(tab, err.line, (ERR_DE[err.type] || err.type) + ": " + err.msg); if (Tabs.cur === tab) Ed.mark(err.line, "err"); }
+        if (err.line && tab) { Lint.runtimeError(tab, err.line, (Mode.pro ? err.type : ERR_DE[err.type] || err.type) + ": " + err.msg); if (Tabs.cur === tab) Ed.mark(err.line, "err"); }
       }
-      Out.write((ev.code === 0 ? "✓ Fertig" : err ? "✗ Mit Fehler beendet" : stopped ? "■ Angehalten" : "Beendet (Code " + ev.code + ")") + " nach " + (secs < 1 ? Math.round(secs * 1000) + " ms" : secs.toFixed(1).replace(".", ",") + " s") + "\n", ev.code === 0 ? "ok" : "info");
+      if (Mode.pro) Out.write("[Prozess beendet mit Code " + (ev.code == null ? "–" : ev.code) + " nach " + (secs < 1 ? Math.round(secs * 1000) + " ms" : secs.toFixed(2).replace(".", ",") + " s") + "]\n", ev.code === 0 ? "ok" : "info");
+      else Out.write((ev.code === 0 ? "✓ Fertig" : err ? "✗ Mit Fehler beendet" : stopped ? "■ Angehalten" : "Beendet (Code " + ev.code + ")") + " nach " + (secs < 1 ? Math.round(secs * 1000) + " ms" : secs.toFixed(1).replace(".", ",") + " s") + "\n", ev.code === 0 ? "ok" : "info");
       this.listeners.forEach(f => f(ev));
     }
   },

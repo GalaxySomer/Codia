@@ -11,6 +11,16 @@ Codia ist die Programmier-App im HUB: ein Code-Editor für Python wie eine richt
 - **Pakete** (Feature): pip mit Oberfläche. Beliebte Bibliotheken nach Themen (numpy, pandas, matplotlib, pygame, requests, openpyxl …) mit einem Klick installieren, entfernen oder aktualisieren, dazu Suche auf PyPI.
 - **Beispiele** für den Einstieg, die sich gut simulieren lassen.
 
+## Zwei Versionen und Farben
+
+Im HUB unter **Codia → Einstellungen** (ab HUB 2.5.1) wählt man die Version und die Farben. Codia stellt sofort um, auch wenn es offen ist.
+
+- **Einsteiger** (Standard): große, runde, ruhige Oberfläche mit wenig Text. Codia richtet Python ohne Nachfrage ein und installiert eine fehlende bekannte Bibliothek (auch bei abweichendem Importnamen wie `cv2`, `PIL`, `sklearn`) beim Ausführen selbst und startet das Programm noch einmal. Pakete zeigt nur die ausgewählten Bibliotheken mit Installieren/Entfernen. Fehler werden auf Deutsch erklärt.
+- **Programmierer**: kompakte Profi-IDE. Explorer, Terminal mit Befehlszeile und Exit-Code, Probleme-Liste mit Originalmeldungen, Statusleiste mit Zeile/Spalte, Kodierung und Interpreter (`.venv`), **Befehlspalette** (Strg+Umschalt+P), Datei öffnen (Strg+P), Gehe zu Zeile (Strg+G), Terminal ein/aus (Strg+J). Pakete mit vollem pip-Zugriff: alle installierten Pakete inklusive pip, Installation mit Versionsangabe (`pandas==2.2.2`, `requests>=2.31`), PyPI-Abfrage mit Versionsauswahl, Neuinstallation, Updates prüfen und einzeln oder alle aktualisieren, `requirements.txt` installieren und per `pip freeze` schreiben.
+- **Farben**: Hell, Dunkel oder Automatisch (wie in Windows eingestellt). Beide Versionen haben ein eigenes dunkles Design.
+
+Ohne HUB 2.5.1 gibt es dieselbe Wahl im Menü ⋯ unter „Version und Farben“.
+
 ## Python und Umgebung
 
 Der HUB (ab 2.5.0) sucht Python auf dem PC. Gibt es keines, lädt er einmalig ein eigenes (python-build-standalone 3.12, ca. 25 MB) nach `%LOCALAPPDATA%\HUB\python`.
@@ -57,4 +67,5 @@ git add -A && git commit && git push
 
 ### Schnittstelle zum HUB
 
-Codia benutzt `window.hubPy` (Python), `window.hubFs` (Ordner) und `window.hubLink` (Skriva) aus dem HUB, siehe README des HUB.
+Codia benutzt `window.hubPy` (Python), `window.hubFs` (Ordner), `window.hubLink` (Skriva) und `window.hubApp` (Einstellungen) aus dem HUB, siehe README des HUB.
+Die Einstellungen (Version, Farben) stehen in `app/features.json` unter `settings` und kommen über `tools/build.js` ins Manifest; der HUB zeigt sie mit kleinen Vorschaubildern (`preview`).

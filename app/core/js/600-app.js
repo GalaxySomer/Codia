@@ -24,11 +24,14 @@ const App = {
   },
   status(state) {
     const t = Tabs.cur;
+    document.body.classList.toggle("nofile", !t);
     $("stFile").textContent = t ? (t.kind === "file" ? t.parts.join("/") : t.kind === "skriva" ? "Python-Block aus " + (t.link.note || "Skriva") : t.name + " (nicht gespeichert)") : "";
     $("stLink").textContent = t && t.kind === "skriva" && !t.link.gone ? "↔ Live" : "";
     const s = state || (t && Ed.view.state);
-    if (t && s) { const p = s.selection.main.head, l = s.doc.lineAt(p); $("stPos").textContent = "Zeile " + l.number + ", Spalte " + (p - l.from + 1); }
-    else $("stPos").textContent = "";
+    if (t && s) {
+      const p = s.selection.main.head, l = s.doc.lineAt(p), sel = s.selection.main.to - s.selection.main.from;
+      $("stPos").textContent = Mode.pro ? "Zl " + l.number + ", Sp " + (p - l.from + 1) + (sel ? " (" + sel + " ausgewählt)" : "") : "Zeile " + l.number;
+    } else $("stPos").textContent = "";
   },
   async examples() {
     let pick = null;
@@ -45,8 +48,9 @@ const App = {
     } else Tabs.newUntitled(pick.src, pick.name);
     toast("Tipp: Mit „Simulieren“ (F6) siehst du Schritt für Schritt, was passiert.", 4000);
   },
-  theme(on) { document.body.classList.toggle("dark", on); prefs.set("dark", on); },
-  font(d) { const f = Math.max(11, Math.min(24, prefs.get("fs", 14) + d)); prefs.set("fs", f); document.documentElement.style.setProperty("--fs", f + "px"); if (Ed.view) Ed.view.requestMeasure(); }
+  // Schriftgröße im Editor, getrennt für beide Versionen (Einsteiger etwas größer)
+  fontSize() { return prefs.get("fs-" + Mode.o.modus, Mode.pro ? 13.5 : 15); },
+  font(d) { const f = Math.max(11, Math.min(24, this.fontSize() + d)); prefs.set("fs-" + Mode.o.modus, f); document.documentElement.style.setProperty("--fs", f + "px"); if (Ed.view) Ed.view.requestMeasure(); }
 };
 
 /* Menü ⋯ */
@@ -56,11 +60,12 @@ $("moreMenu").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   $("moreMenu").classList.remove("open");
   ({ new: () => Files.root ? Files.create() : Tabs.newUntitled(), save: () => Tabs.save(), saveas: () => Tabs.saveAs(), examples: () => App.examples(),
-    theme: () => App.theme(!document.body.classList.contains("dark")), font: () => App.font(prefs.get("fs", 14) >= 18 ? -6 : 2),
+    palette: () => Palette.open(), settings: () => Mode.settings(), font: () => App.font(App.fontSize() >= 18 ? -5 : 1),
     reveal: () => Files.root && HubFs.reveal([]), folder: () => Files.pick() })[b.dataset.m]();
 };
 $("wlNew").onclick = () => Files.root ? Files.create() : Tabs.newUntitled();
 $("wlExamples").onclick = () => App.examples();
+$("wlPalette").onclick = () => Palette.open();
 $("wlPkgs").onclick = () => typeof Pkg !== "undefined" && Pkg.open();
 $("recent").onclick = e => { const b = e.target.closest(".rc"); if (b) Tabs.openFile(b.dataset.k.split("/")); };
 
@@ -70,6 +75,10 @@ document.addEventListener("keydown", e => {
   if (e.key === "F5" && !e.shiftKey) { e.preventDefault(); Run.start(); }
   else if (e.key === "F5" && e.shiftKey) { e.preventDefault(); $("btnStop").click(); }
   else if (e.key === "F6" && typeof Sim !== "undefined") { e.preventDefault(); Sim.start(); }
+  else if (mod && e.shiftKey && e.key.toLowerCase() === "p") { e.preventDefault(); if (Mode.pro) Palette.open(); }
+  else if (mod && !e.shiftKey && e.key.toLowerCase() === "p" && Mode.pro) { e.preventDefault(); Palette.open("files"); }
+  else if (mod && e.key.toLowerCase() === "g" && Mode.pro && Tabs.cur) { e.preventDefault(); Palette.open("line"); }
+  else if (mod && e.key === "j" && Mode.pro) { e.preventDefault(); Panel.toggle(); }
   else if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); e.shiftKey ? Tabs.saveAs() : Tabs.save(); }
   else if (mod && e.key.toLowerCase() === "n") { e.preventDefault(); $("wlNew").click(); }
   else if (mod && e.key.toLowerCase() === "w") { e.preventDefault(); if (Tabs.cur) Tabs.close(Tabs.cur); }

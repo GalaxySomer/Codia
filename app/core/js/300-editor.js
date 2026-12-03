@@ -295,7 +295,7 @@ const Lint = (() => {
     if (Tabs.cur !== tab || Tabs.text(tab) !== text) return;
     let list = [];
     try { list = JSON.parse(out.trim() || "[]"); } catch (e) {}
-    list.forEach(x => { const t = /^(\w+): (.*)$/.exec(x.message); if (t) { x.message = (ERR_DE[t[1]] || t[1]) + ": " + t[2]; const h = errHelp(t[1], t[2]); if (h) x.message += "\n" + h; } });
+    if (!Mode.pro) list.forEach(x => { const t = /^(\w+): (.*)$/.exec(x.message); if (t) { x.message = (ERR_DE[t[1]] || t[1]) + ": " + t[2]; const h = errHelp(t[1], t[2]); if (h) x.message += "\n" + h; } });
     show(list);
   }
   function show(list) {
@@ -304,7 +304,8 @@ const Lint = (() => {
     Ed.diagnostics(all);
     const n = all.length;
     $("probCount").hidden = !n; $("probCount").textContent = n;
-    $("problems").innerHTML = n ? all.map(x => '<button class="pr" data-l="' + x.line + '"><span class="pl">Zeile ' + x.line + '</span><span class="pe">' + esc(x.message).replace(/\n/g, "<br>") + "</span></button>").join("")
+    $("stProb").textContent = Tabs.cur ? "⊗ " + n : "";
+    $("problems").innerHTML = n ? all.map(x => '<button class="pr" data-l="' + x.line + '"><span class="pl">' + (Mode.pro ? "[Zl " + x.line + "]" : "Zeile " + x.line) + '</span><span class="pe">' + esc(x.message).replace(/\n/g, "<br>") + "</span></button>").join("")
       : '<div class="tree-empty">Keine Probleme gefunden.</div>';
   }
   $("problems").addEventListener("click", e => { const b = e.target.closest(".pr"); if (b) Ed.goto(+b.dataset.l); });

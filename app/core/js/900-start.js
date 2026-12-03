@@ -2,8 +2,7 @@
 
 /* ================= Start ================= */
 (async function start() {
-  App.theme(prefs.get("dark", false));
-  document.documentElement.style.setProperty("--fs", prefs.get("fs", 14) + "px");
+  Mode.init();
   if (prefs.get("panel-h", "")) document.documentElement.style.setProperty("--panel-h", prefs.get("panel-h", ""));
   if (prefs.get("panel-zu", false)) document.body.classList.add("panel-zu");
   Ed.mount();
@@ -19,6 +18,8 @@
   await Env.refresh();
   App.syncWelcome();
   if (Hub) Hub.ready();   // Aufträge aus Skriva abholen, die beim Start schon warteten
+  Env.auto();
+  Mode.onChange(() => { Env.render(); App.status(); App.syncWelcome(); Env.auto(); if (typeof Pkg !== "undefined") Pkg.modeChanged(); Lint.soon(); });
 })();
 // für automatische Tests
-window.__codia = { App, Tabs, Files, Env, Run, Link, Ed, Out };
+window.__codia = { App, Tabs, Files, Env, Run, Link, Ed, Out, Mode, Palette };

@@ -21,6 +21,17 @@ function checkReq(r, where) {
   for (const [id, v] of Object.entries(r.apps || {})) if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || !/^\d+\.\d+\.\d+$/.test(v)) bad("requires.apps." + id + " muss eine Version wie 1.2.0 sein");
 }
 checkReq(meta.requires, "App");
+// Eigene Einstellungen der App, die der HUB (ab 2.5.1) unter „Einstellungen“ anzeigt
+const COL = /^#[0-9a-f]{3,8}$/i, ID = /^[a-z0-9][a-z0-9-]*$/;
+for (const s of meta.settings || []) {
+  const bad = m => { throw new Error("features.json, settings." + s.id + ": " + m); };
+  if (!ID.test(s.id || "") || !s.title || !Array.isArray(s.choices) || s.choices.length < 2) bad("braucht id, title und mindestens zwei choices");
+  if (!s.choices.some(c => c.id === s.default)) bad("default muss eine der choices sein");
+  for (const c of s.choices) {
+    if (!ID.test(c.id || "") || !c.name) bad("jede Wahl braucht id und name");
+    for (const [k, v] of Object.entries(c.preview || {})) if (typeof v === "string" && !COL.test(v)) bad("preview." + k + " muss eine Farbe wie #ffffff sein");
+  }
+}
 for (const f of meta.features) checkReq(f.requires, "Feature " + f.id);
 const oldMan = (() => { try { return JSON.parse(fs.readFileSync(path.join(APP, "manifest.json"), "utf8")); } catch (e) { return null; } })();
 
@@ -52,7 +63,7 @@ for (const f of files) {
 }
 
 const bump = v => { const p = String(v || "0.0.0").split(".").map(Number); p[2]++; return p.join("."); };
-let anyChanged = !oldMan;
+let anyChanged = !oldMan || JSON.stringify(oldMan.settings || null) !== JSON.stringify(meta.settings || null);
 const features = meta.features.map(f => {
   const own = files.filter(x => x.feature === f.id);
   const hash = sha(own.map(x => x.path + ":" + x.sha256).join("\n"));
@@ -70,6 +81,7 @@ const manifest = {
   schema: 1, app: meta.app, version, date: anyChanged || !oldMan ? new Date().toISOString().slice(0, 10) : oldMan.date,
   repo: "GalaxySomer/Codia", branch: "main", hub: HUB_INFO,
   ...(meta.requires ? { requires: meta.requires } : {}),
+  ...(meta.settings ? { settings: meta.settings } : {}),
   features, files
 };
 fs.writeFileSync(path.join(APP, "manifest.json"), JSON.stringify(manifest, null, 1) + "\n");

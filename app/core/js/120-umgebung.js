@@ -18,7 +18,7 @@ const Env = {
     if (!HubPy) return "Kein HUB";
     if (this.busy) return "Wird eingerichtet …";
     if (!this.st) return "Python …";
-    if (this.st.env) return "Python " + this.st.env.version + " · .venv";
+    if (this.st.env) return Mode.pro ? "Python " + this.st.env.version + " ('.venv': venv)" : "Python " + this.st.env.version;
     if (this.st.python) return "Python " + this.st.python.version + " · ohne Umgebung";
     return "Python fehlt";
   },
@@ -27,7 +27,8 @@ const Env = {
     chip.className = "env-chip " + (this.busy ? "busy" : this.ready() ? "ok" : "warn");
     $("envText").textContent = this.label();
     chip.title = this.st && this.st.env ? "Umgebung: " + this.st.env.path + "\nKlicken für Pakete" : "Python-Umgebung einrichten";
-    $("stEnv").textContent = this.ready() ? "🐍 " + this.label() : "";
+    $("stEnv").textContent = this.ready() ? (Mode.pro ? this.st.env.version + " ('.venv': venv)" : "🐍 " + this.label()) : "";
+    $("stEnv").title = this.st && this.st.env ? this.st.env.path : "";
     this.card();
   },
   // Hinweis auf der Startseite, solange die Umgebung fehlt
@@ -38,6 +39,13 @@ const Env = {
     if (this.ready() && !this.busy) { c.hidden = true; return; }
     c.hidden = false;
     const busy = this.busy;
+    // Einsteiger: kein Erklärtext, Codia richtet alles selbst ein
+    if (Mode.beginner) {
+      c.innerHTML = '<div class="env-card"><span class="ec-ic">🐍</span><div class="ec-t"><b>' + (busy ? esc(progress || "Python wird vorbereitet …") : "Python vorbereiten") + "</b>" +
+        (busy ? '<div class="prog ind" id="ecProg"><i></i></div>' : "") + "</div>" + (busy ? "" : '<button class="btn primary" id="ecSetup">Los</button>') + "</div>";
+      const b = $("ecSetup"); if (b) b.onclick = () => this.setup();
+      return;
+    }
     c.innerHTML = '<div class="env-card"><span class="ec-ic">🐍</span><div class="ec-t"><b>' + (busy ? "Python wird eingerichtet …" : "Python einrichten (einmalig)") + "</b><span>" +
       (busy ? esc(progress || "Einen Moment …") : this.st && this.st.python ? "Python " + esc(this.st.python.version) + " ist da. Codia legt im Ordner eine eigene Umgebung (.venv) für deine Bibliotheken an."
         : "Auf diesem PC wurde kein Python gefunden. Codia lädt es einmalig herunter (ca. 25 MB), danach geht alles ohne Internet.") + "</span>" +
@@ -49,7 +57,7 @@ const Env = {
     if (!Files.root) { await Files.pick(); if (!Files.root) return false; }
     this.busy = true; this.render();
     Out.head("Python-Umgebung wird eingerichtet");
-    Panel.open("console");
+    if (Mode.pro) Panel.open("console");
     const offLog = HubPy.onLog(t => Out.write(t, "info"));
     const offProg = HubPy.onProgress(p => {
       const txt = p.phase === "download" ? "Python wird heruntergeladen … " + (p.total ? Math.round(p.done / p.total * 100) + " %" : Math.round(p.done / 1e6) + " MB")
@@ -60,8 +68,8 @@ const Env = {
     });
     try {
       await HubPy.setup();
-      Out.write("Die Umgebung ist bereit. Bibliotheken installierst du unter 📦 Pakete.\n", "ok");
-      toast("Python ist eingerichtet.");
+      Out.write(Mode.pro ? "Umgebung bereit: " + ((this.st && this.st.root) || "") + "/.venv\n" : "Python ist bereit.\n", "ok");
+      toast("Python ist bereit.");
       return true;
     } catch (e) {
       Out.write("Einrichten fehlgeschlagen: " + e.message + "\n", "err");
@@ -78,6 +86,7 @@ const Env = {
     if (this.ready()) return true;
     await this.refresh();
     if (this.ready()) return true;
+    if (Mode.beginner) return this.setup();
     const ok = await ask("Python einrichten", [], "Einrichten", { text: this.st && this.st.python
       ? "Codia legt im Ordner <b>" + esc(Files.root ? Files.root.name : "") + "</b> eine Python-Umgebung (.venv) an. Das dauert ein paar Sekunden."
       : "Auf diesem PC wurde kein Python gefunden. Codia lädt es einmalig herunter (ca. 25 MB) und legt im Ordner eine Umgebung an." });
@@ -85,3 +94,10 @@ const Env = {
   }
 };
 $("envChip").onclick = () => { if (Env.ready() && typeof Pkg !== "undefined") Pkg.open(); else Env.ensure(); };
+// Einsteiger: Python ohne Nachfrage einrichten, sobald ein Ordner da ist
+Env.auto = async function () {
+  if (!Mode.beginner || !HubPy || !Files.root || this.ready() || this.busy || this.autoTried) return;
+  this.autoTried = true;
+  await this.setup();
+};
+$("stEnv").onclick = () => { if (typeof Pkg !== "undefined" && Env.ready()) Pkg.open(); };
