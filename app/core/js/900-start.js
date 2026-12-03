@@ -13,6 +13,7 @@
     Lint.clearRuntime(tab); Ed.mark(null);
     Lint.soon();
     if (typeof Sim !== "undefined") Sim.edited(tab);
+    if (typeof AvrBridge !== "undefined") AvrBridge.changed(tab);
   }, st => App.status(st));
   await Files.init();
   await Env.refresh();

@@ -83,7 +83,7 @@ function errHelp(type, msg) {
 
 /* Dateinamen */
 const extOf = n => (/\.([^.\/]+)$/.exec(n) || [])[1] ? /\.([^.\/]+)$/.exec(n)[1].toLowerCase() : "";
-const TEXT_EXT = new Set(["py", "pyw", "txt", "csv", "json", "md", "ini", "cfg", "toml", "yaml", "yml", "xml", "html", "css", "js", "log", "tsv", "sql"]);
-const ICON = { py: "🐍", pyw: "🐍", txt: "📄", csv: "📊", tsv: "📊", json: "🧾", md: "📝", png: "🖼", jpg: "🖼", jpeg: "🖼", gif: "🖼", svg: "🖼", pdf: "📕", mitschrift: "📒", skriva: "📒", xlsx: "📊", docx: "📃" };
+const TEXT_EXT = new Set(["py", "pyw", "asm", "s", "inc", "hex", "txt", "csv", "json", "md", "ini", "cfg", "toml", "yaml", "yml", "xml", "html", "css", "js", "log", "tsv", "sql"]);
+const ICON = { py: "🐍", pyw: "🐍", asm: "⚙", s: "⚙", inc: "🧩", hex: "🔢", txt: "📄", csv: "📊", tsv: "📊", json: "🧾", md: "📝", png: "🖼", jpg: "🖼", jpeg: "🖼", gif: "🖼", svg: "🖼", pdf: "📕", mitschrift: "📒", skriva: "📒", xlsx: "📊", docx: "📃" };
 const iconOf = n => ICON[extOf(n)] || "📄";
 const cleanName = n => String(n || "").trim().replace(/[<>:"|?*\\/\u0000-\u001f]/g, "_").replace(/^\.+/, "");

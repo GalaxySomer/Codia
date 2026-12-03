@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.1.0",
+ "version": "1.1.1",
  "date": "2026-12-03",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
  "hub": {
-  "latest": "2.5.1",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.5.1"
+  "latest": "2.6.0",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.6.0"
  },
  "requires": {
   "hub": "2.5.0"
@@ -98,9 +98,9 @@
    "icon": "⌘",
    "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen und Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken.",
    "deps": [],
-   "version": "1.0.8",
-   "size": 653796,
-   "hash": "96cbf5eaddf29c115a21238ee8ee994e6d9cf1d805d24276aeea67a831a8dc14"
+   "version": "1.0.9",
+   "size": 662670,
+   "hash": "9bbf3f8949e9bad9f55979b390dc3e1fcf451dd8648f3170f4b7dad3f5adf1cf"
   },
   {
    "id": "simulation",
@@ -109,9 +109,9 @@
    "desc": "Führt ein Programm Schritt für Schritt aus: Ein Ablaufdiagramm zeigt live, wo das Programm gerade ist, daneben stehen alle Variablen. Mit Tempo-Regler, Haltepunkten und Stopp genau an der Fehlerstelle – ideal zum Verstehen.",
    "deps": [],
    "required": false,
-   "version": "1.0.1",
-   "size": 52433,
-   "hash": "3fed047698c3b515d19b5e6aa22be0a2f9f5156810377d0b434e2840a5edbb08"
+   "version": "1.0.2",
+   "size": 52508,
+   "hash": "85d3fe157f6b6c5388d7070c70f943ceb72f11f34b2ec647cae984afb62e210e"
   },
   {
    "id": "pakete",
@@ -123,6 +123,17 @@
    "version": "1.0.3",
    "size": 30231,
    "hash": "373eceedba259843a53c4a3f5b3338339b3ea36731469644186bbfe624ebbc8b"
+  },
+  {
+   "id": "avr",
+   "name": "Assembler für den Arduino",
+   "icon": "⚙",
+   "desc": "AVR-Assembler (.asm) für den Arduino Uno schreiben: Farben, Vorschläge mit Erklärung jedes Befehls und Fehlerprüfung beim Tippen. Simulation mit Schaltung und Hochladen auf den echten Arduino übernimmt Assemblix – F5 öffnet die Datei dort, Änderungen gehen live hin und her.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 62374,
+   "hash": "a50332192d05ade73065eab7681a4d6059e72a205a875154e89addcab7797cab"
   }
  ],
  "files": [
@@ -146,6 +157,13 @@
    "type": "css",
    "size": 12773,
    "sha256": "0af7f9170ff099f7ced7e436dc5f9318c2bfe03ea06716f4ac7fbfe91fc1ac0e"
+  },
+  {
+   "path": "features/avr/css/470-avr.css",
+   "feature": "avr",
+   "type": "css",
+   "size": 556,
+   "sha256": "6402641d2e16683ecd119d4a10294dd920b67a30e3ea2b86eb35cdfb3f7ce382"
   },
   {
    "path": "features/simulation/css/500-simulation.css",
@@ -173,15 +191,15 @@
    "path": "core/js/050-codemirror.js",
    "feature": "core",
    "type": "js",
-   "size": 473900,
-   "sha256": "a6ec5d822a01ea5be76dd0859f712fbe5a54f10de7a9e61cb23f2c74ab339330"
+   "size": 481491,
+   "sha256": "1f770cdbed41f46bf37c728ab45d5ecda5ebb6f57ab0357c1ea5c1d53048c879"
   },
   {
    "path": "core/js/100-basis.js",
    "feature": "core",
    "type": "js",
-   "size": 7193,
-   "sha256": "eefaef543983cbb8b437f1424215afdc2e77ddcce731f7884087ad1887a7b0d8"
+   "size": 7267,
+   "sha256": "75a843b352354f5629b60dde18fffd4ee6935666cbdb246eec3e8dcfc676c323"
   },
   {
    "path": "core/js/110-modus.js",
@@ -201,22 +219,36 @@
    "path": "core/js/200-dateien.js",
    "feature": "core",
    "type": "js",
-   "size": 8640,
-   "sha256": "cabd763d3100131cc98378a5dc7a54faf9e07de0d8817bc25e047b97c1847487"
+   "size": 8774,
+   "sha256": "8b97f35da994d652317635524068a293f66c5508cb470f6b6bdab410bb57e12d"
   },
   {
    "path": "core/js/300-editor.js",
    "feature": "core",
    "type": "js",
-   "size": 17998,
-   "sha256": "88877a27e51cfc0d11f7a0b1eae98cdf6caf111f1bd3de6c4b27f0697e98810b"
+   "size": 18553,
+   "sha256": "cebf7af30c984cf14a3e96426615ab9887c960a1ba0aabb8566d1ac36399fa5b"
+  },
+  {
+   "path": "features/avr/js/360-assembler.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 54076,
+   "sha256": "fdc6ae55e05cc87b05e04f1611de93e5a34b07bdcf010c7197b197530ce78ac3"
+  },
+  {
+   "path": "features/avr/js/365-avr-sprache.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 4244,
+   "sha256": "e1b580fc80c111d20d13a70df1db129dcd9de08a4f0a65a791fc7b1a26de7088"
   },
   {
    "path": "core/js/400-ausfuehren.js",
    "feature": "core",
    "type": "js",
-   "size": 8897,
-   "sha256": "709180ed20f0ff5a0d774f93298e6d7a09f5b353bdbf645bbcfa46b9d3c946b0"
+   "size": 8972,
+   "sha256": "5474e6e20903cb2d469308981a44fa103ca63e2083c1dbbd05a88a2af88cb630"
   },
   {
    "path": "core/js/450-skriva-link.js",
@@ -226,11 +258,18 @@
    "sha256": "14e5c01c662bab1d754a8a62d1a22e99deadc9530045ec29a3ecf2ef0c9327fb"
   },
   {
+   "path": "features/avr/js/470-assemblix.js",
+   "feature": "avr",
+   "type": "js",
+   "size": 3498,
+   "sha256": "cd895d80e4d05cb83bf4b1b8f22de51f733763d5e53b9d609ccede0bdfb168b9"
+  },
+  {
    "path": "features/simulation/js/500-simulation.js",
    "feature": "simulation",
    "type": "js",
-   "size": 31524,
-   "sha256": "4d3b6e95b68d6af73d445de929e65ffccd711137a1df528978b1ca4595e2b885"
+   "size": 31599,
+   "sha256": "57655adba364a1d5eafaaabde577b584a267bc9dbc15700d8338e7df059b237f"
   },
   {
    "path": "core/js/600-app.js",
@@ -250,15 +289,15 @@
    "path": "core/js/650-befehle.js",
    "feature": "core",
    "type": "js",
-   "size": 5405,
-   "sha256": "a4b280be56f3f3874a27c79cd59cfda1c31f5faeb7925809ea1247867b0c6717"
+   "size": 5784,
+   "sha256": "0eb3b0bc5b266d7b43e54cdfe799659310abe0bacce793d9f6e095e7803c90d6"
   },
   {
    "path": "core/js/900-start.js",
    "feature": "core",
    "type": "js",
-   "size": 1019,
-   "sha256": "75b1c9cbdac945d1baaf02e69e79d4b6ea60545a0dba2d3d628954c6eb942434"
+   "size": 1085,
+   "sha256": "ea41510b93b04c2d6845d0d554c951a718e3588de587c3a8b81be64ac9ca5882"
   },
   {
    "path": "core/assets/codia.png",

@@ -58,6 +58,7 @@ const Run = {
   id: null, tab: null, t0: 0, err: "", listeners: [],
   get busy() { return !!this.id; },
   async start(tab = Tabs.cur) {
+    if (tab && Ed.isAsm(tab)) { AvrBridge.open(tab, "simulate"); return; }
     if (!tab) { toast("Öffne zuerst eine Python-Datei."); return; }
     if (this.id) await this.stop();
     if (typeof Sim !== "undefined" && Sim.active) Sim.stop();

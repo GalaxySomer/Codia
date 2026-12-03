@@ -8,6 +8,9 @@ const Palette = {
     const P = typeof Pkg !== "undefined", S = typeof Sim !== "undefined";
     return [
       ["Ausführen", "F5", () => Run.start()],
+      typeof AvrBridge !== "undefined" && ["Assembler: in Assemblix simulieren", "F5", () => AvrBridge.open(Tabs.cur, "simulate")],
+      typeof AvrBridge !== "undefined" && ["Assembler: auf den Arduino laden (Assemblix)", "", () => AvrBridge.open(Tabs.cur, "upload")],
+      typeof AvrBridge !== "undefined" && ["Neue Assembler-Datei (Arduino)", "", () => AvrBridge.newFile()],
       S && ["Simulation starten (Ablaufdiagramm)", "F6", () => Sim.start()],
       ["Anhalten", "Umschalt+F5", () => $("btnStop").click()],
       ["Neue Datei", "Strg+N", () => $("wlNew").click()],
