@@ -420,13 +420,15 @@ const Sim = {
     this.active = false; Ed.readOnly(false);
     this.setState("error", ERR_DE[m.type] || m.type);
     const ci = this.chartFor(m); if (ci !== this.chart) this.showChart(ci); else this.paint();
-    if (this.tab === Tabs.cur && m.line) { Ed.mark(m.line, "err"); }
-    if (m.line) Lint.runtimeError(this.tab, m.line, (ERR_DE[m.type] || m.type) + ": " + m.msg);
+    let info = null;
+    try { info = m.line ? PyErr.build({ type: m.type, msg: m.msg, line: m.line }, Tabs.text(this.tab)) : null; } catch (e) {}
+    if (this.tab === Tabs.cur && m.line) { Ed.mark(m.line, "err", info && info.col, info && info.end); }
+    if (m.line) Lint.runtimeError(this.tab, m.line, (ERR_DE[m.type] || m.type) + ": " + m.msg, info);
     this.vars(m);
-    const h = errHelp(m.type, m.msg);
+    const h = info && info.hint || errHelp(m.type, m.msg);
     this.now('<b class="e">⚠ ' + esc(ERR_DE[m.type] || m.type) + " in Zeile " + m.line + "</b> <code>" + esc(m.type + ": " + m.msg) + "</code>" + (h ? "<br>" + esc(h) : "") + "<br><small>Die Werte zeigen den Stand genau beim Fehler.</small>");
     Out.write((m.text || m.type + ": " + m.msg) + "\n", "err");
-    Out.hint(m.type, m.msg, m.line, this.tab);
+    Out.hint(m.type, m.msg, m.line, this.tab, info);
   },
   toggle() {
     if (this.state === "run") { this.paused = true; clearTimeout(this.timer); this.setState("pause"); }

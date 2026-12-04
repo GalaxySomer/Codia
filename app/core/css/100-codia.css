@@ -226,3 +226,25 @@ body.simming #status { background: linear-gradient(90deg, #7a5cff, #5b3df5); }
 body.dark .tk-kw { color: #ff7ab8; } body.dark .tk-str { color: #7ee2a8; } body.dark .tk-num { color: #ffb070; } body.dark .tk-com { color: #6f7690; }
 body.dark .tk-fn, body.dark .tk-def { color: #7fb0ff; } body.dark .tk-cls { color: #c3a6ff; } body.dark .tk-std { color: #67d4e6; } body.dark .tk-prop { color: #d6d9e6; } body.dark .tk-op { color: #9aa1b8; }
 body.dark .cm-tooltip-autocomplete > ul > li[aria-selected] { color: #fff !important; background: #3b3f55 !important; }
+
+/* Fehleranalyse: genaue Stelle und Vorschlag */
+.cm-err-range { background: rgba(224,71,91,.28); border-bottom: 2px solid var(--danger); border-radius: 2px; }
+#out .o-hint .o-caret { margin: 6px 0; padding: 6px 10px; background: rgba(224,71,91,.07); border-radius: 8px; font: 12.5px/1.35 var(--mono); white-space: pre; overflow-x: auto; color: inherit; }
+#out .o-hint .o-why { display: block; }
+#out .o-hint .o-fix { display: block; margin-top: 4px; }
+#out .o-hint .o-fix code { font-family: var(--mono); background: var(--ok-soft); color: var(--ok); padding: 1px 6px; border-radius: 6px; }
+.cm-diagnosticAction { background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important; border-radius: 99px !important; padding: 2px 10px !important; margin: 4px 0 2px !important; font: 600 12px/1.4 inherit !important; }
+
+/* PDF daneben (aus Skriva) */
+body.pdf-open { grid-template-columns: var(--side) minmax(0, 1fr) var(--pdf-w, min(42vw, 620px)); }
+body.pdf-open #bar, body.pdf-open #status { grid-column: 1 / 4; }
+#pdfPane { grid-column: 3; grid-row: 2 / 4; display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--panel-2); border-left: 1px solid var(--line); position: relative; }
+#pdfPane::before { content: ""; position: absolute; left: -3px; top: 0; bottom: 0; width: 6px; cursor: col-resize; z-index: 2; }
+.pp-head { display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--line); background: var(--panel); min-height: 40px; }
+.pp-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ppFollow.on { background: var(--accent-soft); color: var(--accent-ink); opacity: 1; }
+#ppPages { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.pp-page { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.18); flex: none; }
+.pp-page canvas { width: 100%; height: 100%; display: block; }
+.pp-empty { color: var(--muted); padding: 30px 10px; text-align: center; }
+.pp-empty.err { color: var(--danger); }

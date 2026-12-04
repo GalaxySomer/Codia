@@ -54,7 +54,12 @@ const Ed = (() => {
       for (const e of tr.effects) if (e.is(markEffect)) {
         const v = e.value;
         if (!v || !v.line || v.line > tr.state.doc.lines) deco = C.Decoration.none;
-        else deco = C.Decoration.set([C.Decoration.line({ class: v.kind === "err" ? "cm-err-line" : "cm-sim-line" }).range(tr.state.doc.line(v.line).from)]);
+        else {
+          const l = tr.state.doc.line(v.line), set = [C.Decoration.line({ class: v.kind === "err" ? "cm-err-line" : "cm-sim-line" }).range(l.from)];
+          // genaue Fehlerstelle in der Zeile (Zeichen von–bis)
+          if (v.col != null && l.length) { const a = l.from + Math.min(v.col, l.length - 1), b = l.from + Math.min(Math.max(v.end || v.col + 1, v.col + 1), l.length); set.push(C.Decoration.mark({ class: "cm-err-range" }).range(a, b)); }
+          deco = C.Decoration.set(set, true);
+        }
       }
       return deco;
     },
@@ -120,7 +125,7 @@ const Ed = (() => {
       let b = 0; while (b < old.length - a && b < text.length - a && old[old.length - 1 - b] === text[text.length - 1 - b]) b++;
       return { changes: { from: a, to: old.length - b, insert: text.slice(a, text.length - b) } };
     },
-    mark(line, kind) { if (view) view.dispatch({ effects: markEffect.of(line ? { line, kind } : null) }); if (line && view) { const l = view.state.doc.line(Math.min(line, view.state.doc.lines)); view.dispatch({ effects: C.EditorView.scrollIntoView(l.from, { y: "nearest", yMargin: 60 }) }); } },
+    mark(line, kind, col, end) { if (view) view.dispatch({ effects: markEffect.of(line ? { line, kind, col, end } : null) }); if (line && view) { const l = view.state.doc.line(Math.min(line, view.state.doc.lines)); view.dispatch({ effects: C.EditorView.scrollIntoView(l.from, { y: "nearest", yMargin: 60 }) }); } },
     readOnly(on) { if (view) view.dispatch({ effects: ro.reconfigure(C.EditorState.readOnly.of(!!on)) }); },
     diagnostics(list) {
       if (!view) return;
@@ -128,11 +133,15 @@ const Ed = (() => {
       const d = (list || []).filter(x => x.line >= 1 && x.line <= doc.lines).map(x => {
         const l = doc.line(x.line);
         const from = x.col != null ? Math.min(l.to, l.from + Math.max(0, x.col)) : l.from + (l.text.length - l.text.trimStart().length);
-        return { from, to: Math.max(from, x.col != null ? Math.min(l.to, from + 1) : l.to), severity: x.severity || "error", message: x.message, source: x.source || "Python" };
+        const to = x.col != null ? Math.min(l.to, l.from + Math.max(x.col + 1, x.end || 0)) : l.to;
+        const d = { from, to: Math.max(from, to), severity: x.severity || "error", message: x.message, source: x.source || "Python" };
+        // Vorschlag als Knopf im Fehler-Tooltip
+        if (x.fix) d.actions = [{ name: "Übernehmen: " + x.fix.label, apply: () => Fix.apply(x.fix) }];
+        return d;
       });
       view.dispatch(C.setDiagnostics(view.state, d));
     },
-    goto(line) { if (!view) return; const l = view.state.doc.line(Math.max(1, Math.min(line, view.state.doc.lines))); view.dispatch({ selection: { anchor: l.from }, effects: C.EditorView.scrollIntoView(l.from, { y: "center" }) }); view.focus(); }
+    goto(line, col) { if (!view) return; const l = view.state.doc.line(Math.max(1, Math.min(line, view.state.doc.lines))); view.dispatch({ selection: { anchor: l.from + (col != null ? Math.min(col, l.length) : 0) }, effects: C.EditorView.scrollIntoView(l.from, { y: "center" }) }); view.focus(); }
   };
 })();
 
@@ -177,6 +186,7 @@ const Tabs = {
     this.render(); Files.render(); App.syncWelcome(); App.status();
     if (typeof Link !== "undefined") Link.banner();
     if (typeof Lint !== "undefined") Lint.soon();
+    if (typeof PdfPane !== "undefined") PdfPane.sync();
     setTimeout(() => Ed.view.focus(), 0);
   },
   async close(tab) {
@@ -280,7 +290,8 @@ const Lint = (() => {
     "try:",
     "    ast.parse(src)",
     "except SyntaxError as e:",
-    "    out.append({'line': e.lineno or 1, 'col': (e.offset or 1) - 1, 'message': type(e).__name__ + ': ' + str(e.msg)})",
+    "    end = getattr(e, 'end_offset', None) if getattr(e, 'end_lineno', None) == e.lineno else None",
+    "    out.append({'line': e.lineno or 1, 'col': (e.offset or 1) - 1, 'end': (end - 1) if end and end > (e.offset or 1) else None, 'type': type(e).__name__, 'msg': str(e.msg)})",
     "print(json.dumps(out))"
   ].join("\n");
   let timer = 0, running = null, runtime = null;   // runtime: Fehler aus dem letzten Lauf { tab, line, message }
@@ -301,23 +312,45 @@ const Lint = (() => {
     if (Tabs.cur !== tab || Tabs.text(tab) !== text) return;
     let list = [];
     try { list = JSON.parse(out.trim() || "[]"); } catch (e) {}
-    if (!Mode.pro) list.forEach(x => { const t = /^(\w+): (.*)$/.exec(x.message); if (t) { x.message = (ERR_DE[t[1]] || t[1]) + ": " + t[2]; const h = errHelp(t[1], t[2]); if (h) x.message += "\n" + h; } });
+    list = list.map(x => PyErr.build({ type: x.type, msg: x.msg, line: x.line, col: x.col, end: x.end }, text)).map(a => diag(a));
     show(list);
+  }
+  // Analyse (PyErr) → Eintrag für Editor und Probleme-Liste
+  function diag(a) {
+    const head = (Mode.pro ? a.type : ERR_DE[a.type] || a.type) + ": " + a.msg;
+    return { line: a.line, col: a.col, end: a.end, fix: a.fix, message: head + (a.hint && !Mode.pro ? "\n" + a.hint : a.hint ? "\n→ " + a.hint : "") };
   }
   function show(list) {
     const all = list.slice();
-    if (runtime && runtime.tab === Tabs.cur) all.push({ line: runtime.line, message: runtime.message });
+    if (runtime && runtime.tab === Tabs.cur) all.push(runtime.info ? diag(runtime.info) : { line: runtime.line, message: runtime.message });
     Ed.diagnostics(all);
     const n = all.length;
     $("probCount").hidden = !n; $("probCount").textContent = n;
     $("stProb").textContent = Tabs.cur ? "⊗ " + n : "";
-    $("problems").innerHTML = n ? all.map(x => '<button class="pr" data-l="' + x.line + '"><span class="pl">' + (Mode.pro ? "[Zl " + x.line + "]" : "Zeile " + x.line) + '</span><span class="pe">' + esc(x.message).replace(/\n/g, "<br>") + "</span></button>").join("")
+    $("problems").innerHTML = n ? all.map(x => '<button class="pr" data-l="' + x.line + '"' + (x.col != null ? ' data-c="' + x.col + '"' : "") + '><span class="pl">' + (Mode.pro ? "[Zl " + x.line + (x.col != null ? ", Sp " + (x.col + 1) : "") + "]" : "Zeile " + x.line + (x.col != null ? ", Zeichen " + (x.col + 1) : "")) + '</span><span class="pe">' + esc(x.message).replace(/\n/g, "<br>") + "</span></button>").join("")
       : '<div class="tree-empty">Keine Probleme gefunden.</div>';
   }
-  $("problems").addEventListener("click", e => { const b = e.target.closest(".pr"); if (b) Ed.goto(+b.dataset.l); });
+  $("problems").addEventListener("click", e => { const b = e.target.closest(".pr"); if (b) Ed.goto(+b.dataset.l, b.dataset.c != null ? +b.dataset.c : null); });
   return {
     soon() { clearTimeout(timer); timer = setTimeout(check, 700); },
-    runtimeError(tab, line, message) { runtime = line ? { tab, line, message } : null; check(); },
+    runtimeError(tab, line, message, info) { runtime = line ? { tab, line, message, info } : null; check(); },
+    diag,
     clearRuntime(tab) { if (runtime && (!tab || runtime.tab === tab)) { runtime = null; clearTimeout(timer); timer = setTimeout(check, 300); } }
   };
 })();
+
+/* ---------- Vorschläge aus der Fehleranalyse übernehmen ---------- */
+const Fix = {
+  apply(fix, tab = Tabs.cur) {
+    if (!fix || !tab) return;
+    if (tab !== Tabs.cur) Tabs.show(tab);
+    const v = Ed.view, doc = v.state.doc;
+    if (fix.line > doc.lines) return;
+    const l = doc.line(fix.line);
+    if (fix.text != null && l.text !== fix.text) { toast("Die Zeile hat sich inzwischen geändert – der Vorschlag passt nicht mehr."); return; }
+    v.dispatch({ changes: { from: l.from + fix.from, to: l.from + fix.to, insert: fix.insert }, selection: { anchor: l.from + fix.from + fix.insert.length } });
+    Ed.mark(null); Lint.clearRuntime(tab); Lint.soon();
+    v.focus();
+    toast("Geändert: " + fix.label);
+  }
+};
