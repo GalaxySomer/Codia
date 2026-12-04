@@ -9,9 +9,22 @@ const Link = {
     const b = job.block || {};
     let tab = Tabs.byJob(job.id);
     const files = (job.data && job.data.files) || {};
+    const key = job.data && typeof job.data.key === "string" ? job.data.key : "";
+    // derselbe Block noch einmal geöffnet: zum vorhandenen Tab springen statt einen neuen anzulegen
+    // (gleicher Schlüssel, oder – nach neu geöffneter Mitschrift – gleiche Mitschrift und gleicher Code)
+    if (!tab) {
+      const src = String(b.src || ""), skr = Tabs.list.filter(t => t.kind === "skriva" && t.link && (t.link.source || "Skriva") === (job.source || "Skriva"));
+      tab = (key && skr.find(t => t.link.key === key)) || skr.find(t => t.link.note === (job.note || "") && Tabs.text(t) === src) || null;
+      if (tab) {
+        Object.assign(tab.link, { job: job.id, gone: false, warned: false, files, note: job.note || tab.link.note, key: key || tab.link.key });
+        if (job.name) tab.name = job.name;
+        if (src !== Tabs.text(tab)) this.update({ job: job.id, block: { src } });
+        Tabs.render(); this.banner();
+      }
+    }
     if (!tab) {
       tab = Tabs.make({ kind: "skriva", name: job.name || "Python-Block", text: String(b.src || "") });
-      tab.link = { job: job.id, source: job.source || "Skriva", note: job.note || "", files, gone: false, last: String(b.src || "") };
+      tab.link = { job: job.id, source: job.source || "Skriva", note: job.note || "", files, gone: false, last: String(b.src || ""), key };
     }
     const isNew = !tab.link.shown;
     tab.link.shown = true;
