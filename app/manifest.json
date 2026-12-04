@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.1.2",
+ "version": "1.1.6",
  "date": "2026-12-04",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
  "hub": {
-  "latest": "2.6.0",
-  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.6.0"
+  "latest": "2.6.2",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.6.2"
  },
  "requires": {
   "hub": "2.5.0"
@@ -96,11 +96,11 @@
    "name": "Grundprogramm",
    "required": true,
    "icon": "⌘",
-   "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen und Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken.",
+   "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen mit genauer Stelle (Zeile und Zeichen) und Vorschlag zum Übernehmen, Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken und der PDF, die dort daneben offen ist.",
    "deps": [],
-   "version": "1.0.10",
-   "size": 664561,
-   "hash": "21ab2774292ff527df1b7102f08df2b8265b62c38e6df09f03f7f326f52826cc"
+   "version": "1.0.14",
+   "size": 704251,
+   "hash": "27125a9d474489ad6b93aceb6e85294eff51c0be9c6b6f374cca0b3fdfaccee4"
   },
   {
    "id": "simulation",
@@ -109,9 +109,9 @@
    "desc": "Führt ein Programm Schritt für Schritt aus: Ein Ablaufdiagramm zeigt live, wo das Programm gerade ist, daneben stehen alle Variablen. Mit Tempo-Regler, Haltepunkten und Stopp genau an der Fehlerstelle – ideal zum Verstehen.",
    "deps": [],
    "required": false,
-   "version": "1.0.2",
-   "size": 52508,
-   "hash": "85d3fe157f6b6c5388d7070c70f943ceb72f11f34b2ec647cae984afb62e210e"
+   "version": "1.0.3",
+   "size": 52724,
+   "hash": "5308897d9cfe527d22f89fe126ea1e48fd7431e75c05e94c5e7c2492602f7d84"
   },
   {
    "id": "pakete",
@@ -141,15 +141,15 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 6692,
-   "sha256": "d49fb2edecfa6f35c66be85e3e8c80aa782f4aa97301d40b7d76d66fdf0ace7a"
+   "size": 7219,
+   "sha256": "a4d9a0b8b3ab11703f876156c36244de01367a5286f3b12d0992dface10879ed"
   },
   {
    "path": "core/css/100-codia.css",
    "feature": "core",
    "type": "css",
-   "size": 19826,
-   "sha256": "acea2735cf7415e045ddcf563dba91574dbd3afcfec6f2e50e62533517f320be"
+   "size": 21914,
+   "sha256": "d8a391ab4ce7e6be7a52abf56eac40ac7a7b651b58e63bf1b57362260724b754"
   },
   {
    "path": "core/css/200-modi.css",
@@ -202,6 +202,13 @@
    "sha256": "75a843b352354f5629b60dde18fffd4ee6935666cbdb246eec3e8dcfc676c323"
   },
   {
+   "path": "core/js/105-fehler-analyse.js",
+   "feature": "core",
+   "type": "js",
+   "size": 24392,
+   "sha256": "f9a2cff9bbabc4cfbf5c7e4e61c183da0e79332f77ec984181acf88ee2a555d3"
+  },
+  {
    "path": "core/js/110-modus.js",
    "feature": "core",
    "type": "js",
@@ -233,8 +240,8 @@
    "path": "core/js/300-editor.js",
    "feature": "core",
    "type": "js",
-   "size": 18553,
-   "sha256": "cebf7af30c984cf14a3e96426615ab9887c960a1ba0aabb8566d1ac36399fa5b"
+   "size": 20668,
+   "sha256": "637dde8cbf7ae93ecca8a6ca8ab0156dd134b733785947fc109b93a3e7eb4aeb"
   },
   {
    "path": "features/avr/js/360-assembler.js",
@@ -254,15 +261,22 @@
    "path": "core/js/400-ausfuehren.js",
    "feature": "core",
    "type": "js",
-   "size": 8972,
-   "sha256": "5474e6e20903cb2d469308981a44fa103ca63e2083c1dbbd05a88a2af88cb630"
+   "size": 11894,
+   "sha256": "99ecc48acdaba45ee538af60d8c46dc25e064924f1a9ced188614c08f454c16e"
   },
   {
    "path": "core/js/450-skriva-link.js",
    "feature": "core",
    "type": "js",
-   "size": 5324,
-   "sha256": "14e5c01c662bab1d754a8a62d1a22e99deadc9530045ec29a3ecf2ef0c9327fb"
+   "size": 6584,
+   "sha256": "f63e88eba63230cfa0f2d5b274422d851278b4fbdd88047a129bf21dcb4356a4"
+  },
+  {
+   "path": "core/js/460-pdf-daneben.js",
+   "feature": "core",
+   "type": "js",
+   "size": 6386,
+   "sha256": "73b0e69508ddf1ac6761f76a2f72a6c53d31d21d401f0ddf3ffb0e53e96982a4"
   },
   {
    "path": "features/avr/js/470-assemblix.js",
@@ -275,8 +289,8 @@
    "path": "features/simulation/js/500-simulation.js",
    "feature": "simulation",
    "type": "js",
-   "size": 31599,
-   "sha256": "57655adba364a1d5eafaaabde577b584a267bc9dbc15700d8338e7df059b237f"
+   "size": 31815,
+   "sha256": "6c9516e3048273d8b2cf44c3d20a005715897c8f47d4d11d398347d0066f4219"
   },
   {
    "path": "core/js/600-app.js",

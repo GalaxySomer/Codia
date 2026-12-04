@@ -13,9 +13,25 @@ const Link = {
       tab = Tabs.make({ kind: "skriva", name: job.name || "Python-Block", text: String(b.src || "") });
       tab.link = { job: job.id, source: job.source || "Skriva", note: job.note || "", files, gone: false, last: String(b.src || "") };
     }
+    if (job.data && job.data.pdf) tab.link.pdf = job.data.pdf;
     Tabs.show(tab);
     this.list();
-    toast("Aus " + (job.source || "Skriva") + " geöffnet. Änderungen erscheinen sofort in der Mitschrift.", 3500);
+    if (typeof PdfPane !== "undefined") PdfPane.sync();
+    if (job.data && job.data.run) this.runFor(tab);
+    else toast("Aus " + (job.source || "Skriva") + " geöffnet. Änderungen erscheinen sofort in der Mitschrift.", 3500);
+  },
+  // Skriva konnte den Code im Browser nicht ausführen: hier laufen lassen und die Ausgabe zurückschicken
+  async runFor(tab) {
+    tab.link.wantOut = true;
+    if (Tabs.cur !== tab) Tabs.show(tab);
+    toast("Skriva lässt diesen Code hier auf deinem PC laufen. Die Ausgabe erscheint auch in der Mitschrift.", 4500);
+    try { await Run.start(tab); } catch (e) {}
+    if (!(Run.busy && Run.tab === tab) && tab.link.wantOut) this.ranOut(tab, { error: "Codia konnte Python nicht starten. Ist in Codia eine Python-Umgebung eingerichtet?" });
+  },
+  ranOut(tab, run) {
+    if (!tab.link || !tab.link.wantOut) return;
+    tab.link.wantOut = false;
+    this.push(tab, { run });
   },
   send: null,
   changed(tab) {
@@ -35,6 +51,12 @@ const Link = {
   update(u) {
     const tab = Tabs.byJob(u.job);
     if (!tab) return;
+    if ("pdf" in u) {
+      const old = tab.link.pdf;
+      tab.link.pdf = u.pdf && !u.pdf.bytes && old && old.key === u.pdf.key ? Object.assign({}, u.pdf, { bytes: old.bytes }) : u.pdf;
+      if (typeof PdfPane !== "undefined") PdfPane.sync();
+    }
+    if (u.stop && Run.tab === tab) Run.stop();
     if (u.files) tab.link.files = u.files;
     if (u.note) tab.link.note = u.note;
     if (u.block && typeof u.block.src === "string" && u.block.src !== Tabs.text(tab)) {
@@ -47,6 +69,7 @@ const Link = {
       }
     }
     if (tab === Tabs.cur) this.banner();
+    if (u.run) this.runFor(tab);
   },
   runOptions(tab) { return { script: { name: "mitschrift.py", src: Tabs.text(tab) }, files: Object.assign({}, tab.link.files) }; },
   // nach dem Lauf: geänderte und neue Dateien zurück in die Datei-Blöcke
@@ -59,7 +82,7 @@ const Link = {
     tab.link.files = files;
     Out.write("📄 " + (gone ? "Die Mitschrift ist nicht mehr geöffnet – nicht übernommen: " : "In die Mitschrift übernommen: ") + changed.join(", ") + "\n", "info");
   },
-  closed(tab) { this.list(); },
+  closed(tab) { this.list(); if (typeof PdfPane !== "undefined") setTimeout(() => PdfPane.sync(), 0); },
   banner() {
     let b = $("edBanner");
     const tab = Tabs.cur;
