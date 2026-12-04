@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.1.1",
- "date": "2026-12-03",
+ "version": "1.1.2",
+ "date": "2026-12-04",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
  "hub": {
@@ -98,9 +98,9 @@
    "icon": "⌘",
    "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen und Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken.",
    "deps": [],
-   "version": "1.0.9",
-   "size": 662670,
-   "hash": "9bbf3f8949e9bad9f55979b390dc3e1fcf451dd8648f3170f4b7dad3f5adf1cf"
+   "version": "1.0.10",
+   "size": 664561,
+   "hash": "21ab2774292ff527df1b7102f08df2b8265b62c38e6df09f03f7f326f52826cc"
   },
   {
    "id": "simulation",
@@ -219,8 +219,15 @@
    "path": "core/js/200-dateien.js",
    "feature": "core",
    "type": "js",
-   "size": 8774,
-   "sha256": "8b97f35da994d652317635524068a293f66c5508cb470f6b6bdab410bb57e12d"
+   "size": 8884,
+   "sha256": "71c822292f1b297c2a406b7aa2351ff143a730afb5015fe2e99e91e2e80a9aab"
+  },
+  {
+   "path": "core/js/210-oeffnen-mit.js",
+   "feature": "core",
+   "type": "js",
+   "size": 1781,
+   "sha256": "2a27bb5853dd80a76692cd8a31ceb9b813a50b082b538b06c97d637aefb9ad0c"
   },
   {
    "path": "core/js/300-editor.js",
