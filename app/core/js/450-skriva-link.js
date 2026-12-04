@@ -13,10 +13,14 @@ const Link = {
       tab = Tabs.make({ kind: "skriva", name: job.name || "Python-Block", text: String(b.src || "") });
       tab.link = { job: job.id, source: job.source || "Skriva", note: job.note || "", files, gone: false, last: String(b.src || "") };
     }
-    if (job.data && job.data.pdf) tab.link.pdf = job.data.pdf;
+    const isNew = !tab.link.shown;
+    tab.link.shown = true;
+    if (job.data && "pdf" in job.data) tab.link.pdf = job.data.pdf;
     Tabs.show(tab);
     this.list();
-    if (typeof PdfPane !== "undefined") PdfPane.sync();
+    // neue Verbindung: im Explorer erst einmal nur „Aus Skriva“ zeigen (ganzer Explorer jederzeit mit einem Klick)
+    if (isNew && typeof Side !== "undefined") Side.linkOnly(true);
+    if (typeof PdfPane !== "undefined") PdfPane.back();
     if (job.data && job.data.run) this.runFor(tab);
     else toast("Aus " + (job.source || "Skriva") + " geöffnet. Änderungen erscheinen sofort in der Mitschrift.", 3500);
   },
@@ -53,8 +57,9 @@ const Link = {
     if (!tab) return;
     if ("pdf" in u) {
       const old = tab.link.pdf;
-      tab.link.pdf = u.pdf && !u.pdf.bytes && old && old.key === u.pdf.key ? Object.assign({}, u.pdf, { bytes: old.bytes }) : u.pdf;
-      if (typeof PdfPane !== "undefined") PdfPane.sync();
+      // gleiche Datei wie zuvor: Inhalt (bytes bzw. text der Mitschrift) behalten, nur die Stelle ist neu
+      tab.link.pdf = u.pdf && old && old.key === u.pdf.key && !u.pdf.bytes && u.pdf.text == null ? Object.assign({}, u.pdf, { bytes: old.bytes, text: old.text }) : u.pdf;
+      if (typeof PdfPane !== "undefined") { if (tab === Tabs.cur) PdfPane.back(); else PdfPane.sync(); }
     }
     if (u.stop && Run.tab === tab) Run.stop();
     if (u.files) tab.link.files = u.files;
@@ -101,6 +106,8 @@ const Link = {
   list() {
     const ts = Tabs.list.filter(t => t.kind === "skriva");
     $("linkHead").hidden = $("linkList").hidden = !ts.length;
+    document.body.classList.toggle("has-link", ts.some(t => !t.link.gone));
+    if (!ts.length && typeof Side !== "undefined") Side.linkOnly(false);
     $("linkList").innerHTML = ts.map(t => '<button class="ti link' + (t === Tabs.cur ? " on" : "") + (t.link.gone ? " gone" : "") + '" data-id="' + t.id + '"><span class="tic">📒</span><span class="tn"><span>' + esc(t.name) + '</span><span class="li-sub">' +
       esc(t.link.gone ? "getrennt" : t.link.note || "Mitschrift") + "</span></span></button>").join("");
   }

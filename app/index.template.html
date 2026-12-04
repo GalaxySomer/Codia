@@ -18,6 +18,7 @@
     <button class="rb stop" id="btnStop" title="Anhalten (Umschalt+F5)" disabled><svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.6"/></svg></button>
   </div>
   <span class="spacer"></span>
+  <button class="btn sm dn-btn" id="btnDaneben" title="PDF oder Mitschrift daneben öffnen"><span>◫</span><span class="only-pro">Daneben</span><span class="only-beg">Daneben</span></button>
   <button class="env-chip" id="envChip" title="Python-Umgebung"><span class="dot"></span><span id="envText">Python …</span></button>
   <button class="btn pk-btn" id="btnPkgs" data-feature="pakete" title="Bibliotheken installieren und verwalten"><span class="pk-ic">📦</span><span class="only-beg">Bibliotheken</span><span class="only-pro">Pakete</span></button>
   <div class="dd">
@@ -42,10 +43,14 @@
   <div class="side-head"><span class="only-beg">Meine Programme</span><span class="only-pro">Explorer</span><span class="spacer"></span>
     <button class="ib sm" id="btnNewFile" title="Neue Python-Datei">＋</button>
     <button class="ib sm only-pro" id="btnNewDir" title="Neuer Ordner">🗀</button>
-    <button class="ib sm only-pro" id="btnRefresh" title="Neu einlesen">↻</button></div>
+    <button class="ib sm only-pro" id="btnRefresh" title="Neu einlesen">↻</button>
+    <button class="ib sm side-min" title="Explorer minimieren">«</button></div>
   <div id="tree"></div>
-  <div class="side-head" id="linkHead" hidden><span>Aus Skriva</span><span class="live-dot" title="Live verbunden"></span></div>
+  <div class="side-head" id="linkHead" hidden><span>Aus Skriva</span><span class="live-dot" title="Live verbunden"></span><span class="spacer"></span>
+    <button class="ib sm side-min" title="Explorer minimieren">«</button></div>
   <div id="linkList" hidden></div>
+  <button class="side-all" id="sideAll" title="Alle Dateien im Ordner zeigen">📁 Ganzen Explorer zeigen</button>
+  <button class="ib side-open" id="sideOpen" title="Explorer ausklappen">»</button>
 </aside>
 
 <main id="main">
@@ -70,11 +75,14 @@
 </main>
 
 <aside id="pdfPane" hidden>
-  <div class="pp-head"><span class="pp-ic">📕</span><span id="ppName" class="pp-name"></span><span class="spacer"></span>
-    <span class="small" id="ppPage"></span>
-    <button class="ib sm" id="ppOut" title="Verkleinern">−</button><button class="ib sm" id="ppIn" title="Vergrößern">+</button>
-    <button class="ib sm" id="ppFollow" title="Mit Skriva mitblättern">⇅</button><button class="ib sm" id="ppClose" title="PDF schließen">✕</button></div>
+  <div class="pp-head"><span class="pp-ic" id="ppIc">📕</span><span id="ppName" class="pp-name"></span><span class="spacer"></span>
+    <span class="small pp-pdf" id="ppPage"></span>
+    <button class="ib sm pp-pdf" id="ppOut" title="Verkleinern">−</button><button class="ib sm pp-pdf" id="ppIn" title="Vergrößern">+</button>
+    <button class="ib sm" id="ppBack" title="Zurück zur Datei aus Skriva" hidden>↩</button>
+    <button class="ib sm" id="ppPick" title="Andere PDF oder Mitschrift daneben öffnen">⇄</button>
+    <button class="ib sm" id="ppFollow" title="Mit Skriva mitblättern">⇅</button><button class="ib sm" id="ppClose" title="Schließen">✕</button></div>
   <div id="ppPages"></div>
+  <iframe id="ppNote" title="Mitschrift daneben (nur lesen)" hidden></iframe>
 </aside>
 
 <section id="panel">

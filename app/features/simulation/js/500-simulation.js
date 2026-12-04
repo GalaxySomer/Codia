@@ -147,7 +147,19 @@ const Flow = (() => {
     nodes.forEach(x => { if (x.kind === "if" || x.kind === "loop") { x.inner = linesIn(x.n.then || x.n.body); x.other = linesIn(x.n.else); } });
     return { svg: '<svg xmlns="' + NS + '" width="' + W + '" height="' + Hh + '" viewBox="0 0 ' + W + " " + Hh + '"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arh"/></marker></defs>' + out.join("") + "</svg>", nodes, W, H: Hh };
   }
-  return { render };
+  // eigenständiges SVG (helle Farben eingebettet) für Skriva: als Bild in der Mitschrift und im PDF-Export
+  const STYLE = '.nd .sh{fill:#fff;stroke:#b9c0d4;stroke-width:1.4}.nd .sh2{stroke:#b9c0d4;stroke-width:1.2;fill:none}' +
+    '.nd text{font:12.5px "Segoe UI",system-ui,Arial,sans-serif;fill:#1f2335;text-anchor:middle}' +
+    '.nd.k-if .sh{fill:#fff7e6;stroke:#f0b94a}.nd.k-loop .sh{fill:#eaf6ff;stroke:#6cb2f0}.nd.k-io .sh{fill:#effaf3;stroke:#7cc99a}' +
+    '.nd.k-call .sh{fill:#f3efff;stroke:#a995ff}.nd.k-call .sh2{stroke:#a995ff}.nd.k-def .sh{stroke-dasharray:4 3;fill:#f7f8fb}' +
+    '.nd.k-return .sh{fill:#f3efff;stroke:#a995ff}.nd.pill .sh{fill:#1f2335;stroke:#1f2335}.nd.pill text{fill:#fff;font-weight:600}' +
+    '.nd.k-try .sh{fill:#fff1f3;stroke:#f39aa9}.nd.k-try text{font-weight:600}.ed{fill:none;stroke:#9aa3ba;stroke-width:1.4}.ed.back{stroke-dasharray:5 4}' +
+    '.arh,.mg{fill:#9aa3ba}.lb{font:11px "Segoe UI",system-ui,Arial,sans-serif;fill:#6b7280}';
+  function standalone(chart, isFunc) {
+    const r = render(chart, isFunc);
+    return { svg: r.svg.replace(/^(<svg[^>]*>)/, "$1<style>" + STYLE + "</style>"), w: r.W, h: r.H };
+  }
+  return { render, standalone };
 })();
 
 /* ---------- Fenster und Ablauf ---------- */
@@ -162,6 +174,7 @@ const Sim = {
     if (st) Object.assign(this.el.style, { left: st.left, top: st.top, width: st.width, height: st.height });
     this.el.innerHTML =
       '<div class="sm-head" id="smHead"><span class="sm-title">◉ Simulation</span><span class="sm-state" id="smState"></span><span class="spacer"></span>' +
+      '<button class="btn sm sm-tonote" id="smToNote" hidden title="Ablaufdiagramm als Bild unter den Python-Block in der Mitschrift legen (kommt auch in den PDF-Export)">→ In Mitschrift</button>' +
       '<button class="ib sm" id="smBig" title="Größer / kleiner">⤢</button><button class="ib sm" id="smClose" title="Schließen">✕</button></div>' +
       '<div class="sm-ctrl">' +
       '<button class="sm-b" id="smRestart" title="Von vorne">⟲</button><button class="sm-b main" id="smPlay" title="Abspielen / Pause (Leertaste)">⏵</button>' +
@@ -181,6 +194,7 @@ const Sim = {
     $("smStop").onclick = () => this.stop();
     $("smClose").onclick = () => this.close();
     $("smBig").onclick = () => { this.el.classList.toggle("big"); };
+    $("smToNote").onclick = () => this.sendToNote();
     $("smIn").onsubmit = ev => { ev.preventDefault(); const v = $("smInLine").value; $("smInLine").value = ""; this.answer(v); };
     $("smCharts").onclick = ev => { const b = ev.target.closest("button"); if (b) { this.follow = false; this.showChart(+b.dataset.i); } };
     $("smCanvas").addEventListener("click", ev => { const g = ev.target.closest(".nd"); if (!g || !this.rendered) return; const n = this.rendered.nodes[+g.dataset.id]; if (n && n.lines[0] && this.tab === Tabs.cur) Ed.goto(n.lines[0]); });
@@ -212,8 +226,8 @@ const Sim = {
     return { name: /\.pyw?$/i.test(name) ? name : "programm.py", src: Tabs.text(tab) };
   },
   // Ablaufdiagramm holen (läuft schnell, auch ohne Ausführen)
-  async loadFlow(tab) {
-    const p = await this.program(tab);
+  async loadFlow(tab) { return this.flowFor(await this.program(tab)); },
+  async flowFor(p) {
     const r = await HubPy.run({ script: { name: "codia_sim.py", src: SIM_SRC }, extra: { [p.name]: p.src }, args: ["flow", "$TMP/" + p.name] });
     let txt = "";
     await new Promise(res => { const off = HubPy.onEvent(ev => { if (ev.id !== r.id) return; if (ev.kind === "out") txt += ev.text; if (ev.kind === "exit") { off(); res(); } }); });
@@ -221,11 +235,24 @@ const Sim = {
     if (!line) throw new Error("Das Ablaufdiagramm ließ sich nicht erstellen.");
     return JSON.parse(line.slice(1));
   },
+  // Diagramme für Skriva: { charts: [{ title, svg, w }], src }
+  exportFlow(f, src) {
+    const charts = [f.main, ...f.funcs.map(x => Object.assign({ isFunc: true }, x))];
+    return { src, charts: charts.map((c, i) => Object.assign({ title: i ? c.qual + "()" : "Hauptprogramm" }, Flow.standalone(c, i > 0))) };
+  },
+  canSend() { return !!(this.tab && this.tab.kind === "skriva" && this.tab.link && !this.tab.link.gone && this.flow && !this.flow.error); },
+  syncSend() { const b = $("smToNote"); if (b) b.hidden = !this.canSend(); },
+  sendToNote() {
+    if (!this.canSend()) return;
+    Link.push(this.tab, { flow: this.exportFlow(this.flow, Tabs.text(this.tab)) });
+    toast("Ablaufdiagramm unter den Python-Block in der Mitschrift gelegt. Es kommt auch in den PDF-Export.", 4000);
+  },
   setFlow(f) {
     this.flow = f;
     if (f.error) {
       this.charts = [];
       $("smCharts").innerHTML = "";
+      this.syncSend();
       $("smCanvas").innerHTML = '<div class="sm-empty">⚠ Zeile ' + f.error.line + ": " + esc(f.error.msg) + "<br><small>Erst wenn Python den Code versteht, lässt sich das Ablaufdiagramm zeichnen.</small></div>";
       return false;
     }
@@ -233,6 +260,7 @@ const Sim = {
     $("smCharts").innerHTML = this.charts.map((c, i) => '<button data-i="' + i + '">' + esc(i ? c.qual + "()" : "Hauptprogramm") + "</button>").join("");
     $("smCharts").hidden = this.charts.length < 2;
     this.renders = this.charts.map((c, i) => Flow.render(c, i > 0));
+    this.syncSend();
     this.showChart(0);
     return true;
   },
@@ -459,3 +487,17 @@ const Sim = {
 };
 if (HubPy) HubPy.onEvent(ev => Sim.event(ev));
 $("btnSim").onclick = () => Sim.start();
+
+/* ---------- Ablaufdiagramm für Skriva über den allgemeinen Kanal des HUB (ab HUB 2.7.0) ----------
+   Skriva fragt mit „◇ Ablauf“ am Python-Block: hubBus.request("codia", "codia/flow", { src }) → { charts, src } */
+if (window.hubBus && typeof window.hubBus.on === "function" && HubPy) window.hubBus.on(async m => {
+  if (m.topic !== "codia/flow" || !m.request) return;
+  const src = String((m.data && m.data.src) || "");
+  try {
+    if (!SIM_SRC) throw new Error("In Codia fehlt die Simulation.");
+    if (!await Env.ensure()) throw new Error("In Codia ist noch keine Python-Umgebung eingerichtet.");
+    const f = await Sim.flowFor({ name: "mitschrift.py", src });
+    if (f.error) throw new Error("Python versteht den Code noch nicht (Zeile " + f.error.line + ": " + f.error.msg + ").");
+    window.hubBus.reply(m.request, Sim.exportFlow(f, src));
+  } catch (e) { window.hubBus.reply(m.request, null, e.message || String(e)); }
+});

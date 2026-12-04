@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.1.6",
+ "version": "1.1.7",
  "date": "2026-12-04",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
@@ -98,9 +98,9 @@
    "icon": "⌘",
    "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen mit genauer Stelle (Zeile und Zeichen) und Vorschlag zum Übernehmen, Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken und der PDF, die dort daneben offen ist.",
    "deps": [],
-   "version": "1.0.14",
-   "size": 704251,
-   "hash": "27125a9d474489ad6b93aceb6e85294eff51c0be9c6b6f374cca0b3fdfaccee4"
+   "version": "1.0.15",
+   "size": 715688,
+   "hash": "f0f77501141fd99929d470db0d47c0bb43578ebbb1b9f8a60097c420b7173a56"
   },
   {
    "id": "simulation",
@@ -109,9 +109,9 @@
    "desc": "Führt ein Programm Schritt für Schritt aus: Ein Ablaufdiagramm zeigt live, wo das Programm gerade ist, daneben stehen alle Variablen. Mit Tempo-Regler, Haltepunkten und Stopp genau an der Fehlerstelle – ideal zum Verstehen.",
    "deps": [],
    "required": false,
-   "version": "1.0.3",
-   "size": 52724,
-   "hash": "5308897d9cfe527d22f89fe126ea1e48fd7431e75c05e94c5e7c2492602f7d84"
+   "version": "1.0.4",
+   "size": 56073,
+   "hash": "eb5d394ef5074351915fb679686e4a608ca7ae744e519f8695b071e69392754d"
   },
   {
    "id": "pakete",
@@ -141,15 +141,15 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 7219,
-   "sha256": "a4d9a0b8b3ab11703f876156c36244de01367a5286f3b12d0992dface10879ed"
+   "size": 8091,
+   "sha256": "ae7133b94c51b020c9ddfb0655bcecb6aee177a4779c49816ce774078760d568"
   },
   {
    "path": "core/css/100-codia.css",
    "feature": "core",
    "type": "css",
-   "size": 21914,
-   "sha256": "d8a391ab4ce7e6be7a52abf56eac40ac7a7b651b58e63bf1b57362260724b754"
+   "size": 23906,
+   "sha256": "571852674445c7425147a866eec9c22f03bb07745913547d14327b50b26d5d7f"
   },
   {
    "path": "core/css/200-modi.css",
@@ -169,8 +169,8 @@
    "path": "features/simulation/css/500-simulation.css",
    "feature": "simulation",
    "type": "css",
-   "size": 7755,
-   "sha256": "0e968a6c914f98e3ef558a0fb192d7826694e21fbcbad0735afc6141c5d6f9f9"
+   "size": 7855,
+   "sha256": "dc998fd0347462924f6d133c1457ed0846801b4f239be0ac6444b5d384eba08f"
   },
   {
    "path": "features/pakete/css/600-pakete.css",
@@ -226,8 +226,8 @@
    "path": "core/js/200-dateien.js",
    "feature": "core",
    "type": "js",
-   "size": 8884,
-   "sha256": "71c822292f1b297c2a406b7aa2351ff143a730afb5015fe2e99e91e2e80a9aab"
+   "size": 9283,
+   "sha256": "d47d0809029914daea83d4d0deae86ca450d8f47b3a278a16027dd743cba6489"
   },
   {
    "path": "core/js/210-oeffnen-mit.js",
@@ -265,18 +265,25 @@
    "sha256": "99ecc48acdaba45ee538af60d8c46dc25e064924f1a9ced188614c08f454c16e"
   },
   {
+   "path": "core/js/440-seitenleiste.js",
+   "feature": "core",
+   "type": "js",
+   "size": 1022,
+   "sha256": "4c458c1e59a7e301d273a5712d6e2e0c2ba50e9ed5b5a71806e829e7fb3c789a"
+  },
+  {
    "path": "core/js/450-skriva-link.js",
    "feature": "core",
    "type": "js",
-   "size": 6584,
-   "sha256": "f63e88eba63230cfa0f2d5b274422d851278b4fbdd88047a129bf21dcb4356a4"
+   "size": 7179,
+   "sha256": "92294509c38cdabf734859f65a3dbd2fd019628aba5b088cf8ee9d07d864da77"
   },
   {
    "path": "core/js/460-pdf-daneben.js",
    "feature": "core",
    "type": "js",
-   "size": 6386,
-   "sha256": "73b0e69508ddf1ac6761f76a2f72a6c53d31d21d401f0ddf3ffb0e53e96982a4"
+   "size": 12943,
+   "sha256": "089c99b78dba601e0879aaed48f8ae93161719462914646f36d4cc7dd8f84a4d"
   },
   {
    "path": "features/avr/js/470-assemblix.js",
@@ -289,8 +296,8 @@
    "path": "features/simulation/js/500-simulation.js",
    "feature": "simulation",
    "type": "js",
-   "size": 31815,
-   "sha256": "6c9516e3048273d8b2cf44c3d20a005715897c8f47d4d11d398347d0066f4219"
+   "size": 35064,
+   "sha256": "f276d1ea6c1fb40f2cbcad3e87ab44034ce520eb61f21e5345b8fedd2d4467f3"
   },
   {
    "path": "core/js/600-app.js",
