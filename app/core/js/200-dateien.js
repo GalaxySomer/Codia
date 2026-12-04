@@ -127,6 +127,7 @@ const Files = {
     const m = document.createElement("div");
     m.className = "drop open ctx"; m.style.left = x + "px"; m.style.top = y + "px"; m.style.minWidth = "210px";
     const items = isDir ? [["file", "＋", "Neue Datei hier"], ["dir", "🗀", "Neuer Ordner hier"], ["ren", "✎", "Umbenennen"], ["reveal", "📂", "Im Explorer zeigen"], ["del", "🗑", "Löschen"]]
+      : typeof PdfPane !== "undefined" && PdfPane.kindOf(k) ? [["open", "↗", /\.pdf$/i.test(k) ? "Öffnen" : "In Skriva öffnen"], ["side", "◫", "Daneben öffnen"], ["ren", "✎", "Umbenennen"], ["reveal", "📂", "Im Explorer zeigen"], ["del", "🗑", "Löschen"]]
       : [["open", "↗", "Öffnen"], ["run", "▶", "Ausführen"], ["ren", "✎", "Umbenennen"], ["reveal", "📂", "Im Explorer zeigen"], ["del", "🗑", "Löschen"]];
     m.innerHTML = items.map(i => '<button data-a="' + i[0] + '"><span>' + i[1] + "</span>" + i[2] + "</button>").join("");
     document.body.appendChild(m);
@@ -137,7 +138,7 @@ const Files = {
       m.remove();
       const p = k.split("/");
       ({ file: () => this.create(p), dir: () => this.create(p, "dir"), ren: () => this.rename(k), del: () => this.remove(k), reveal: () => HubFs.reveal(p),
-        open: () => Tabs.openFile(p), run: async () => { await Tabs.openFile(p); Run.start(); } })[b.dataset.a]();
+        open: async () => { if (await OpenWith.send(p)) return; if (TEXT_EXT.has(extOf(k))) Tabs.openFile(p); else HubFs.reveal(p); }, side: () => PdfPane.openOwn(p), run: async () => { await Tabs.openFile(p); Run.start(); } })[b.dataset.a]();
     };
     setTimeout(() => document.addEventListener("mousedown", function h(ev) { if (!m.contains(ev.target)) { m.remove(); document.removeEventListener("mousedown", h); } }), 0);
   }

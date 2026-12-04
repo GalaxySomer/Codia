@@ -79,3 +79,4 @@ body.dark .sm-stack span.on { background: #2e2860; color: #cfc4ff; }
 #smIn { display: flex; gap: 6px; margin: 6px 10px 0; }
 #smIn input { flex: 1; min-width: 0; border: 1px solid #f0b94a; border-radius: 8px; padding: 5px 8px; font-family: var(--mono); background: #fffaf0; outline: none; }
 body.dark #smIn input { background: #2b2414; }
+.sm-tonote { background: rgba(255,255,255,.18); color: #fff; border-color: rgba(255,255,255,.35); }

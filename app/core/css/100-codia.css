@@ -248,3 +248,24 @@ body.pdf-open #bar, body.pdf-open #status { grid-column: 1 / 4; }
 .pp-page canvas { width: 100%; height: 100%; display: block; }
 .pp-empty { color: var(--muted); padding: 30px 10px; text-align: center; }
 .pp-empty.err { color: var(--danger); }
+/* Daneben: Mitschrift (Nur-Lese-Ansicht von Skriva) */
+#ppNote { flex: 1; min-height: 0; width: 100%; border: 0; background: #e9edf2; }
+#pdfPane.note-mode #ppPages, #pdfPane.note-mode .pp-pdf { display: none; }
+#ppBack { color: var(--accent-ink); }
+.dn-btn { margin-right: 6px; display: inline-flex; align-items: center; gap: 5px; }
+.dn-list { display: flex; flex-direction: column; gap: 2px; max-height: 55vh; overflow: auto; margin: 4px 0; }
+.dn-list button { display: flex; align-items: center; gap: 8px; text-align: left; border: 0; background: transparent; padding: 6px 8px; border-radius: 7px; color: var(--text); font: inherit; }
+.dn-list button:hover { background: var(--accent-soft); }
+.dn-list small { color: var(--muted); margin-left: auto; padding-left: 10px; white-space: nowrap; }
+.dn-sec { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 8px 8px 2px; }
+/* Explorer minimieren / nur die Verbindung zu Skriva zeigen */
+#side .side-open, #side .side-all { display: none; }
+body.side-zu { --side: 44px !important; }
+body.side-zu #side > :not(.side-open) { display: none !important; }
+body.side-zu #side .side-open { display: grid; place-items: center; margin: 8px auto; width: 30px; height: 30px; position: relative; }
+body.side-zu.has-link #side .side-open::after { content: ""; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+body.side-link #side > .side-head:first-child, body.side-link #tree { display: none; }
+body.side-link #side .side-all { display: flex; align-items: center; gap: 6px; margin: 8px 10px; padding: 7px 10px; border: 1px dashed var(--line); border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; }
+body.side-link #side .side-all:hover { color: var(--text); border-color: var(--accent); }
+.side-min { margin-left: 2px; }
+body.pp-drag #ppNote { pointer-events: none; }
