@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.1.8",
- "date": "2026-12-04",
+ "version": "1.2.0",
+ "date": "2026-12-09",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
  "hub": {
@@ -98,9 +98,9 @@
    "icon": "⌘",
    "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen mit genauer Stelle (Zeile und Zeichen) und Vorschlag zum Übernehmen, Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken und der PDF, die dort daneben offen ist.",
    "deps": [],
-   "version": "1.0.16",
-   "size": 716641,
-   "hash": "66219263be2268411b05e24fd73363715ab9fc2310918f9a42dc313d55f6d1c6"
+   "version": "1.0.17",
+   "size": 729324,
+   "hash": "01d5356a09926d9d205795aa1eb5d27540ebd84724e94c8194b901e9bd4c63b5"
   },
   {
    "id": "simulation",
@@ -150,6 +150,13 @@
    "type": "css",
    "size": 23906,
    "sha256": "571852674445c7425147a866eec9c22f03bb07745913547d14327b50b26d5d7f"
+  },
+  {
+   "path": "core/css/150-skriva-texte.css",
+   "feature": "core",
+   "type": "css",
+   "size": 1889,
+   "sha256": "bc1c73b9e452fdb2e280ce66cb01d1447b183cd9cc146982977aed117d2395a5"
   },
   {
    "path": "core/css/200-modi.css",
@@ -240,8 +247,8 @@
    "path": "core/js/300-editor.js",
    "feature": "core",
    "type": "js",
-   "size": 20668,
-   "sha256": "637dde8cbf7ae93ecca8a6ca8ab0156dd134b733785947fc109b93a3e7eb4aeb"
+   "size": 20879,
+   "sha256": "2ee736f3b8532a7917684c97d50ee4666c599e2ab06399513b93cc18f7843233"
   },
   {
    "path": "features/avr/js/360-assembler.js",
@@ -275,8 +282,15 @@
    "path": "core/js/450-skriva-link.js",
    "feature": "core",
    "type": "js",
-   "size": 8132,
-   "sha256": "0a86591860cf88925014df2458cfd391b1867e915424f610835149abc3e1999c"
+   "size": 8830,
+   "sha256": "05e3d286c5752a08cab20141695e0d8799e10335c59193f38e23ea086af240f0"
+  },
+  {
+   "path": "core/js/455-skriva-texte.js",
+   "feature": "core",
+   "type": "js",
+   "size": 9885,
+   "sha256": "069a69298346191c84237591aeecf5a9e73bee900568a3a32d1d55c09f642376"
   },
   {
    "path": "core/js/460-pdf-daneben.js",
