@@ -91,11 +91,41 @@ const Ed = (() => {
   let onChange = () => {}, onCursor = () => {};
   // AVR-Assembler (.asm, .s, .inc) mit dem Feature „avr“, sonst Python
   const isAsm = tab => typeof AvrLang !== "undefined" && tab && AvrLang.isAsm(tab.name);
+  /* Smarte Klammern: steht direkt hinter dem Cursor schon etwas (Name, Zahl, Text, Aufruf), kommt die schließende
+     Klammer gleich hinter dieses Element, z. B. print|x → print(x). Sonst schließt closeBrackets wie gewohnt: ( → (). */
+  const CLOSE = { "(": ")", "[": "]", "{": "}" };
+  function elemEnd(s) {
+    const q = s[0];
+    if (q === '"' || q === "'") { let j = 1; while (j < s.length && s[j] !== q) { if (s[j] === "\\") j++; j++; } return j < s.length ? j + 1 : 0; }
+    const m = /^[A-Za-z_0-9][\w.]*/.exec(s);
+    if (!m) return 0;
+    let j = m[0].length;
+    while (j < s.length && (s[j] === "(" || s[j] === "[")) {   // Aufrufe und Indizes gehören dazu: liste[0], f(x).y
+      let d = 0, k = j;
+      for (; k < s.length; k++) { if ("([{".includes(s[k])) d++; else if (")]}".includes(s[k]) && !--d) break; }
+      if (k >= s.length) break;
+      j = k + 1;
+      const t = /^\.[\w.]*/.exec(s.slice(j)); if (t) j += t[0].length;
+    }
+    return j;
+  }
+  const smartBrackets = C.EditorView.inputHandler.of((view, from, to, text) => {
+    if (!CLOSE[text] || from !== to || view.state.readOnly) return false;
+    const line = view.state.doc.lineAt(from), rest = line.text.slice(from - line.from);
+    const before = line.text.slice(0, from - line.from);
+    if (/#/.test(before.replace(/(["'])(?:\\.|(?!\1).)*\1/g, ""))) return false;   // im Kommentar nichts tun
+    const n = elemEnd(rest);
+    if (!n) return false;
+    view.dispatch({ changes: [{ from, insert: text }, { from: from + n, insert: CLOSE[text] }], selection: { anchor: from + n + 2 }, userEvent: "input.type", scrollIntoView: true });
+    return true;
+  });
+  // Markierung sichtbar halten: die Hervorhebung der aktuellen Zeile verdeckt sonst die Auswahl in dieser Zeile
+  const selClass = C.EditorView.updateListener.of(u => { if (u.selectionSet || u.focusChanged) u.view.dom.classList.toggle("has-sel", u.state.selection.ranges.some(r => !r.empty)); });
   function extensions(tab) {
     const asm = isAsm(tab);
     return [
       C.lineNumbers(), bpGutter, C.foldGutter(), C.highlightActiveLineGutter(), C.highlightSpecialChars(), C.history(), C.drawSelection(), C.dropCursor(),
-      C.EditorState.allowMultipleSelections.of(true), C.indentOnInput(), C.syntaxHighlighting(hl), C.bracketMatching(), C.closeBrackets(),
+      C.EditorState.allowMultipleSelections.of(true), C.indentOnInput(), C.syntaxHighlighting(hl), C.bracketMatching(), smartBrackets, C.closeBrackets(), selClass,
       C.autocompletion({ activateOnTyping: true, icons: false }), C.rectangularSelection(), C.crosshairCursor(), C.highlightActiveLine(), C.highlightSelectionMatches(),
       C.indentUnit.of("    "), C.EditorState.tabSize.of(4), ...(asm ? [AvrLang.support(), AvrLang.hover] : [C.python(), C.pythonLanguage.data.of({ autocomplete: snipSource })]),
       ...(tab && tab.kind === "skriva" && typeof SkText !== "undefined" ? SkText.ext(tab) : []),

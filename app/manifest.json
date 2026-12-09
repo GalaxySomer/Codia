@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.2.1",
+ "version": "1.2.2",
  "date": "2026-12-09",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
@@ -98,9 +98,9 @@
    "icon": "⌘",
    "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen mit genauer Stelle (Zeile und Zeichen) und Vorschlag zum Übernehmen, Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken und der PDF, die dort daneben offen ist.",
    "deps": [],
-   "version": "1.0.18",
-   "size": 730630,
-   "hash": "b2bb28913b253758edaa484895f7255a6a08a6b632a6bfc602cdf7a4ae6d6f89"
+   "version": "1.0.19",
+   "size": 732674,
+   "hash": "734fe6c028b986396244735cfb56ded9d233fc8b3abc052a88e2526a9e7e1b2c"
   },
   {
    "id": "simulation",
@@ -148,8 +148,8 @@
    "path": "core/css/100-codia.css",
    "feature": "core",
    "type": "css",
-   "size": 23906,
-   "sha256": "571852674445c7425147a866eec9c22f03bb07745913547d14327b50b26d5d7f"
+   "size": 23980,
+   "sha256": "186ff2646dd3f9ae91de871a45be7db9efffa82ac767d0be0bc3c885463ad722"
   },
   {
    "path": "core/css/150-skriva-texte.css",
@@ -247,8 +247,8 @@
    "path": "core/js/300-editor.js",
    "feature": "core",
    "type": "js",
-   "size": 20879,
-   "sha256": "2ee736f3b8532a7917684c97d50ee4666c599e2ab06399513b93cc18f7843233"
+   "size": 22849,
+   "sha256": "7d24652d8518d2ef9a9ec81b564bb6cae2131206cdf687c392ee3f727bd6e7dc"
   },
   {
    "path": "features/avr/js/360-assembler.js",

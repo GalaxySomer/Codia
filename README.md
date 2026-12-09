@@ -4,7 +4,7 @@ Codia ist die Programmier-App im HUB: ein Code-Editor für Python wie eine richt
 
 ## Was Codia kann
 
-- **Editor**: Python mit Farben, Vorschlägen und Schnipseln (`for`, `if`, `def` …), automatischem Einrücken, Klammern, Suchen/Ersetzen, Falten, Haltepunkten und Fehlerprüfung beim Tippen. Mehrere Dateien in Tabs, helles und dunkles Design.
+- **Editor**: Python mit Farben, Vorschlägen und Schnipseln (`for`, `if`, `def` …), automatischem Einrücken, smarten Klammern (steht schon etwas hinter dem Cursor, kommt die schließende Klammer direkt dahinter: `print|x` → `print(x)`), Suchen/Ersetzen, Falten, Haltepunkten und Fehlerprüfung beim Tippen. Mehrere Dateien in Tabs, helles und dunkles Design.
 - **Dateien**: Dateibaum des Ordners (Neu, Umbenennen, Löschen, im Explorer zeigen). Dateien speichern sich von selbst.
 - **Ausführen (F5)**: Python läuft lokal auf dem PC – ohne Internet, mit jeder Bibliothek, mit `input()` in der Konsole. Fehlermeldungen werden auf Deutsch erklärt, die Zeile ist markiert.
 - **Simulation (F6)** (Feature): Ein kleines Fenster zeigt das **Ablaufdiagramm** des Programms. Während es Schritt für Schritt läuft, leuchtet die aktuelle Stelle im Diagramm und im Code, daneben stehen alle Variablen (geänderte blinken kurz), die Aufrufe und die Ausgabe. Ein Satz erklärt, was gerade passiert („Bedingung ist wahr → Ja-Zweig“, „summe: 3 → 6“). Tempo-Regler, Pause, Einzelschritt (F10), bis zum Ende oder nächsten Haltepunkt. Bei einem Fehler bleibt die Simulation an der Fehlerstelle stehen – mit den Werten in genau diesem Moment.

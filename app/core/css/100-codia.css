@@ -269,3 +269,4 @@ body.side-link #side .side-all { display: flex; align-items: center; gap: 6px; m
 body.side-link #side .side-all:hover { color: var(--text); border-color: var(--accent); }
 .side-min { margin-left: 2px; }
 body.pp-drag #ppNote { pointer-events: none; }
+.cm-editor.has-sel .cm-activeLine { background: transparent !important; }
