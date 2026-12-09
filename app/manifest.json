@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.2.0",
+ "version": "1.2.1",
  "date": "2026-12-09",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
@@ -98,9 +98,9 @@
    "icon": "⌘",
    "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen mit genauer Stelle (Zeile und Zeichen) und Vorschlag zum Übernehmen, Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken und der PDF, die dort daneben offen ist.",
    "deps": [],
-   "version": "1.0.17",
-   "size": 729324,
-   "hash": "01d5356a09926d9d205795aa1eb5d27540ebd84724e94c8194b901e9bd4c63b5"
+   "version": "1.0.18",
+   "size": 730630,
+   "hash": "b2bb28913b253758edaa484895f7255a6a08a6b632a6bfc602cdf7a4ae6d6f89"
   },
   {
    "id": "simulation",
@@ -296,8 +296,8 @@
    "path": "core/js/460-pdf-daneben.js",
    "feature": "core",
    "type": "js",
-   "size": 12943,
-   "sha256": "089c99b78dba601e0879aaed48f8ae93161719462914646f36d4cc7dd8f84a4d"
+   "size": 14249,
+   "sha256": "7e1d637912e59dfe6ac8a046acc9603ac9d8a5039116a3ef1123f5acc429e62a"
   },
   {
    "path": "features/avr/js/470-assemblix.js",
