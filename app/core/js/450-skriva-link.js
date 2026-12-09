@@ -18,13 +18,14 @@ const Link = {
       if (tab) {
         Object.assign(tab.link, { job: job.id, gone: false, warned: false, files, note: job.note || tab.link.note, key: key || tab.link.key });
         if (job.name) tab.name = job.name;
-        if (src !== Tabs.text(tab)) this.update({ job: job.id, block: { src } });
+        if (src !== Tabs.text(tab) || b.texts) this.update({ job: job.id, block: { src, texts: b.texts } });
         Tabs.render(); this.banner();
       }
     }
     if (!tab) {
-      tab = Tabs.make({ kind: "skriva", name: job.name || "Python-Block", text: String(b.src || "") });
-      tab.link = { job: job.id, source: job.source || "Skriva", note: job.note || "", files, gone: false, last: String(b.src || ""), key };
+      tab = Tabs.make({ kind: "skriva", name: job.name || "Python-Block", text: String(b.src || ""), texts: {} });
+      SkText.set(tab, b.texts);
+      tab.link = { job: job.id, source: job.source || "Skriva", note: job.note || "", files, gone: false, last: String(b.src || "") + "\u0000" + JSON.stringify(SkText.used(tab, b.src || "")), lastSrc: String(b.src || ""), key };
     }
     const isNew = !tab.link.shown;
     tab.link.shown = true;
@@ -58,10 +59,12 @@ const Link = {
   },
   async push(tab, extra) {
     if (!Hub || !tab.link || tab.link.gone) return;
-    const src = Tabs.text(tab);
-    if (!extra && src === tab.link.last) return;
-    tab.link.last = src;
-    const r = await Hub.reply(tab.link.job, Object.assign({ type: "code", lang: "python", src }, extra || {}));
+    const src = Tabs.text(tab), texts = SkText.used(tab, src);
+    const sig = src + "\u0000" + JSON.stringify(texts);
+    if (!extra && sig === tab.link.last) return;
+    tab.link.last = sig;
+    const r = await Hub.reply(tab.link.job, Object.assign({ type: "code", lang: "python", src }, Object.keys(texts).length || SkText.has(tab.link.lastSrc || "") ? { texts } : {}, extra || {}));
+    tab.link.lastSrc = src;
     if (!r || !r.ok) { tab.link.gone = true; this.banner(); this.list(); if (!tab.link.warned) { tab.link.warned = true; toast((r && r.error) || "Die Mitschrift ist nicht mehr geöffnet.", 4500); } }
   },
   // Änderung aus Skriva (Code oder Datei-Blöcke)
@@ -77,8 +80,9 @@ const Link = {
     if (u.stop && Run.tab === tab) Run.stop();
     if (u.files) tab.link.files = u.files;
     if (u.note) tab.link.note = u.note;
+    if (u.block && u.block.texts) { SkText.set(tab, u.block.texts); if (typeof u.block.src !== "string") tab.link.last = Tabs.text(tab) + "\u0000" + JSON.stringify(SkText.used(tab, Tabs.text(tab))); }
+    if (u.block && typeof u.block.src === "string") { tab.link.last = u.block.src + "\u0000" + JSON.stringify(SkText.used(tab, u.block.src)); tab.link.lastSrc = u.block.src; }
     if (u.block && typeof u.block.src === "string" && u.block.src !== Tabs.text(tab)) {
-      tab.link.last = u.block.src;
       const st = Tabs.stateOf(tab), ch = Ed.replaceAll(st, u.block.src);
       if (ch) {
         tab.link.applying = true;

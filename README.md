@@ -38,6 +38,8 @@ In Skriva hat jeder Python-Block den Knopf **⌘ Codia**. Der HUB startet Codia 
 - **Datei-Blöcke**: Das Skript sieht die Datei-Blöcke der Mitschrift als echte Dateien (`open("daten.txt")`). Ändert oder erzeugt es Dateien, landen sie wieder als Datei-Blöcke in der Mitschrift. Ändert man einen Datei-Block in Skriva, nutzt der nächste Lauf in Codia den neuen Inhalt.
 - **Als Datei speichern** legt eine Kopie im Ordner an, **Lösen** trennt die Verbindung.
 
+- **Texte im Code**: In einem Block aus Skriva macht ein `#` am Anfang einer leeren Zeile keinen Kommentar, sondern einen Textblock wie in Skriva (fett, kursiv, Überschrift, Listen, Farben, Markieren). In der Mitschrift teilt der Text den Python-Block, die Teile bleiben aber ein Programm und laufen zusammen. Esc oder ↓ am Ende springt zurück in den Code; Backspace in einem leeren Text macht wieder ein normales `#` daraus. „Als Datei speichern“ schreibt die Texte als Kommentare.
+
 ## Installieren
 
 Über den [HUB](https://github.com/GalaxySomer/Mitschriften_HUB) ab Version 2.5.0: Codia erscheint unter **Alle Apps**.

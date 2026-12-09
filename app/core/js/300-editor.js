@@ -98,6 +98,7 @@ const Ed = (() => {
       C.EditorState.allowMultipleSelections.of(true), C.indentOnInput(), C.syntaxHighlighting(hl), C.bracketMatching(), C.closeBrackets(),
       C.autocompletion({ activateOnTyping: true, icons: false }), C.rectangularSelection(), C.crosshairCursor(), C.highlightActiveLine(), C.highlightSelectionMatches(),
       C.indentUnit.of("    "), C.EditorState.tabSize.of(4), ...(asm ? [AvrLang.support(), AvrLang.hover] : [C.python(), C.pythonLanguage.data.of({ autocomplete: snipSource })]),
+      ...(tab && tab.kind === "skriva" && typeof SkText !== "undefined" ? SkText.ext(tab) : []),
       C.lintGutter(), markField, lintTheme, ro.of(C.EditorState.readOnly.of(false)),
       C.keymap.of([...C.closeBracketsKeymap, ...C.defaultKeymap, ...C.searchKeymap, ...C.historyKeymap, ...C.foldKeymap, ...C.completionKeymap, ...C.lintKeymap, C.indentWithTab,
         { key: "Mod-/", run: C.toggleComment }]),
@@ -233,7 +234,7 @@ const Tabs = {
     let name = cleanName(v[0]); if (!name.includes(".")) name += ".py";
     const parts = [...(dir || Files.dirOf(Files.sel)), name];
     if (await Files.exists(parts) && !await confirmDlg("Ersetzen?", "„" + name + "“ gibt es schon. Ersetzen?", "Ersetzen", true)) return false;
-    const text = this.text(tab);
+    const text = tab.texts && typeof SkText !== "undefined" ? SkText.plain(tab, this.text(tab)) : this.text(tab);   // Skriva-Texte als Kommentare
     try { await Files.write(parts, text); } catch (e) { toast(e.message, 4000); return false; }
     await Files.refresh();
     if (tab.kind === "untitled") { Object.assign(tab, { kind: "file", parts, name }); tab.saved = this.stateOf(tab).doc; this.changed(tab); this.render(); Files.render(); this.remember(parts); }
