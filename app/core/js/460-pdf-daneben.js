@@ -30,7 +30,16 @@ const PdfPane = (() => {
   const linked = () => { const t = Tabs.cur, p = t && t.link && t.link.pdf; return p && (p.bytes || (isNote(p) && p.text != null)) ? p : null; };
   function source() { if (own) return own; const p = linked(); return p && p.key !== closedKey ? p : null; }
   const canNote = () => !!(Hub && location.protocol === "app:" && (typeof Hub.installed !== "function" || Hub.installed("skriva")));
+  /* Librario daneben (HUB ab 2.10.0): solange der Browser rechts offen ist, macht diese Spalte Platz und kommt danach wieder */
+  let webOpen = false, hidByWeb = false;
+  const webInfo = () => { try { return window.hubSide && typeof window.hubSide.info === "function" ? window.hubSide.info() : { can: false }; } catch (e) { return { can: false }; } };
+  addEventListener("hub-side", e => {
+    webOpen = e.detail === "open";
+    if (webOpen) { hidByWeb = !pane.hidden; if (hidByWeb) { pane.hidden = true; document.body.classList.remove("pdf-open"); dispatchEvent(new Event("resize")); } }
+    else if (hidByWeb) { hidByWeb = false; sync(); }
+  });
   function setOpen(on) {
+    if (on && webOpen) { hidByWeb = true; on = false; }
     if (on === !pane.hidden) return;
     pane.hidden = !on;
     document.body.classList.toggle("pdf-open", on);
@@ -166,15 +175,19 @@ const PdfPane = (() => {
     return out.sort((a, b) => a.join("/").localeCompare(b.join("/"), "de", { numeric: true }));
   }
   async function pick() {
-    if (!HubFs || !Files.root) { toast("Öffne zuerst einen Ordner, dann lassen sich PDFs und Mitschriften daraus daneben öffnen.", 4000); return; }
-    const list = await findFiles();
+    const hasRoot = !!(HubFs && Files.root);
+    if (!hasRoot && !webInfo().can) { toast("Öffne zuerst einen Ordner, dann lassen sich PDFs und Mitschriften daraus daneben öffnen.", 4000); return; }
+    const list = hasRoot ? await findFiles() : [];
     const row = (p, i) => '<button type="button" data-i="' + i + '"><span>' + (kindOf(p[p.length - 1]) === "pdf" ? "📕" : "📒") + "</span><span>" + esc(p[p.length - 1].replace(/\.mitschrift$/i, "")) + "</span><small>" + esc(p.slice(0, -1).join(" / ")) + "</small></button>";
     const pdfs = list.map((p, i) => [p, i]).filter(([p]) => kindOf(p[p.length - 1]) === "pdf"), notes = list.map((p, i) => [p, i]).filter(([p]) => kindOf(p[p.length - 1]) === "note");
-    const html = !list.length ? '<p class="dlg-text">In „' + esc(Files.root.name) + "“ gibt es keine PDFs oder Mitschriften.</p>"
+    const web = webInfo();
+    const webRow = web.can ? '<div class="dn-sec">Internet</div><button type="button" data-web="1"><span>🌐</span><span>' + esc(web.name) + ' (Browser)</span><small>Spalte rechts, Strg+Umschalt+L</small></button>' : "";
+    const html = (webRow ? '<div class="dn-list">' + webRow + "</div>" : "") + (!list.length ? '<p class="dlg-text">' + (hasRoot ? "In „" + esc(Files.root.name) + "“ gibt es keine PDFs oder Mitschriften." : "Öffne einen Ordner, dann lassen sich auch PDFs und Mitschriften daraus daneben öffnen.") + "</p>"
       : '<div class="dn-list">' + (pdfs.length ? '<div class="dn-sec">PDFs</div>' + pdfs.map(([p, i]) => row(p, i)).join("") : "") +
-        (notes.length ? '<div class="dn-sec">Mitschriften' + (canNote() ? "" : " (nur mit Skriva im HUB)") + "</div>" + notes.map(([p, i]) => row(p, i)).join("") : "") + "</div>";
+        (notes.length ? '<div class="dn-sec">Mitschriften' + (canNote() ? "" : " (nur mit Skriva im HUB)") + "</div>" + notes.map(([p, i]) => row(p, i)).join("") : "") + "</div>");
     const body = $("dlgBody");
-    const h = e => { const b = e.target.closest(".dn-list button"); if (!b) return; $("dlgCancel").click(); openOwn(list[+b.dataset.i]); };
+    const h = e => { const b = e.target.closest(".dn-list button"); if (!b) return; $("dlgCancel").click();
+      if (b.dataset.web) window.hubSide.open().then(r => { if (r && r.error) toast(r.error, 4000); }); else openOwn(list[+b.dataset.i]); };
     body.addEventListener("click", h);
     await ask("Daneben öffnen", [], "", { html, noOk: true, wide: true, cancel: "Schließen" });
     body.removeEventListener("click", h);
