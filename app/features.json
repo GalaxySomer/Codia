@@ -28,6 +28,14 @@
       "name": "Assembler für den Arduino",
       "icon": "⚙",
       "desc": "AVR-Assembler (.asm) für den Arduino Uno schreiben: Farben, Vorschläge mit Erklärung jedes Befehls und Fehlerprüfung beim Tippen. Simulation mit Schaltung und Hochladen auf den echten Arduino übernimmt Assemblix – F5 öffnet die Datei dort, Änderungen gehen live hin und her."
+    },
+    {
+      "id": "ki",
+      "name": "KI-Assistent",
+      "icon": "✨",
+      "optional": true,
+      "requires": { "hub": "2.11.0" },
+      "desc": "Freiwillig: ein KI-Chat (Claude oder ChatGPT, eigener API-Schlüssel im HUB). Du wählst, was die KI darf: nur chatten, den Code ansehen, ihn bearbeiten oder alle Dateien im Ordner. Mit Bearbeitungszugriff schreibt sie Code, führt ihn aus, liest die Ausgabe und erklärt Fehler. Jede Änderung lässt sich rückgängig machen."
     }
   ],
   "settings": [
