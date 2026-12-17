@@ -48,6 +48,11 @@ const App = {
     } else Tabs.newUntitled(pick.src, pick.name);
     toast("Tipp: Mit „Simulieren“ (F6) siehst du Schritt für Schritt, was passiert.", 4000);
   },
+  // Strg+S: vorher formatieren, wenn das eingestellt ist (nicht beim automatischen Speichern, damit nichts beim Tippen springt)
+  async save(tab = Tabs.cur) {
+    if (tab && typeof Fmt !== "undefined") await Fmt.auto("speichern", tab);
+    return Tabs.save(tab);
+  },
   // Schriftgröße im Editor, getrennt für beide Versionen (Einsteiger etwas größer)
   fontSize() { return prefs.get("fs-" + Mode.o.modus, Mode.pro ? 13.5 : 15); },
   font(d) { const f = Math.max(11, Math.min(24, this.fontSize() + d)); prefs.set("fs-" + Mode.o.modus, f); document.documentElement.style.setProperty("--fs", f + "px"); if (Ed.view) Ed.view.requestMeasure(); }
@@ -59,7 +64,7 @@ document.addEventListener("mousedown", e => { if (!e.target.closest(".dd")) docu
 $("moreMenu").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   $("moreMenu").classList.remove("open");
-  ({ new: () => Files.root ? Files.create() : Tabs.newUntitled(), save: () => Tabs.save(), saveas: () => Tabs.saveAs(), examples: () => App.examples(), terminal: () => Panel.open("term"),
+  ({ new: () => Files.root ? Files.create() : Tabs.newUntitled(), save: () => App.save(), format: () => typeof Fmt !== "undefined" && Fmt.run(Tabs.cur), saveas: () => Tabs.saveAs(), examples: () => App.examples(), terminal: () => Panel.open("term"),
     palette: () => Palette.open(), settings: () => Mode.settings(), font: () => App.font(App.fontSize() >= 18 ? -5 : 1),
     reveal: () => Files.root && HubFs.reveal([]), folder: () => Files.pick() })[b.dataset.m]();
 };
@@ -80,7 +85,8 @@ document.addEventListener("keydown", e => {
   else if (mod && e.key.toLowerCase() === "g" && Mode.pro && Tabs.cur) { e.preventDefault(); Palette.open("line"); }
   else if (mod && e.key === "j" && Mode.pro) { e.preventDefault(); Panel.toggle(); }
   else if (mod && (e.key.toLowerCase() === "ö" || e.code === "Backquote") && typeof Term !== "undefined") { e.preventDefault(); Panel.open("term"); }
-  else if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); e.shiftKey ? Tabs.saveAs() : Tabs.save(); }
+  else if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); e.shiftKey ? Tabs.saveAs() : App.save(); }
+  else if (e.shiftKey && e.altKey && e.key.toLowerCase() === "f" && typeof Fmt !== "undefined") { e.preventDefault(); Fmt.run(Tabs.cur); }
   else if (mod && e.key.toLowerCase() === "n") { e.preventDefault(); $("wlNew").click(); }
   else if (mod && e.key.toLowerCase() === "w") { e.preventDefault(); if (Tabs.cur) Tabs.close(Tabs.cur); }
   else if (mod && (e.key === "+" || e.key === "=")) { e.preventDefault(); App.font(1); }

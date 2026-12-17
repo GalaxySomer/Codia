@@ -86,4 +86,27 @@ const extOf = n => (/\.([^.\/]+)$/.exec(n) || [])[1] ? /\.([^.\/]+)$/.exec(n)[1]
 const TEXT_EXT = new Set(["py", "pyw", "asm", "s", "inc", "hex", "txt", "csv", "json", "md", "ini", "cfg", "toml", "yaml", "yml", "xml", "html", "css", "js", "log", "tsv", "sql"]);
 const ICON = { py: "🐍", pyw: "🐍", asm: "⚙", s: "⚙", inc: "🧩", hex: "🔢", txt: "📄", csv: "📊", tsv: "📊", json: "🧾", md: "📝", png: "🖼", jpg: "🖼", jpeg: "🖼", gif: "🖼", svg: "🖼", pdf: "📕", mitschrift: "📒", skriva: "📒", xlsx: "📊", docx: "📃" };
 const iconOf = n => ICON[extOf(n)] || "📄";
+/* Weitere Sprachen aus Features (HTML, CSS, JavaScript, JSON). Eine Sprache meldet sich mit Langs.add an:
+   { id, name, exts, icon, indent, support() → CodeMirror-Erweiterungen, placeholder, lint(text, state) → [{ line, col, end, message }],
+     run(tab) für F5, format(text) → formatierter Text oder null, edited(tab) nach jeder Änderung } */
+const Langs = {
+  list: [],
+  add(l) { this.list.push(l); for (const e of l.exts) { TEXT_EXT.add(e); if (l.icon) ICON[e] = l.icon; } },
+  of(tab) { const e = extOf((tab && tab.name) || ""); return e ? this.list.find(l => l.exts.includes(e)) || null : null; },
+  edited(tab) { for (const l of this.list) if (l.edited) try { l.edited(tab); } catch (e) { console.error(e); } },
+  // Fehlerknoten im Syntaxbaum (für Sprachen ohne eigenen Prüfer): erste Stellen mit Zeile und Zeichen
+  treeErrors(state, label, max = 8) {
+    const C = window.CM, tree = C.ensureSyntaxTree(state, state.doc.length, 300) || C.syntaxTree(state), out = [];
+    tree.iterate({ enter: n => {
+      if (out.length >= max) return false;
+      if (!n.type.isError) return;
+      const l = state.doc.lineAt(n.from);
+      if (out.some(x => x.line === l.number)) return;
+      out.push({ line: l.number, col: n.from - l.from, end: Math.max(n.from - l.from + 1, Math.min(n.to, l.to) - l.from), message: label || "Syntaxfehler" });
+    } });
+    return out;
+  }
+};
+// Python-Datei? (auch neue Dateien ohne Endung)
+const isPyName = n => { const e = extOf(n || ""); return !e || e === "py" || e === "pyw"; };
 const cleanName = n => String(n || "").trim().replace(/[<>:"|?*\\/\u0000-\u001f]/g, "_").replace(/^\.+/, "");

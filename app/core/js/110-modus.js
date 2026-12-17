@@ -24,9 +24,10 @@ const Mode = {
   },
   set(o, first) {
     const was = this.o.modus;
-    this.o = { modus: o.modus === "profi" ? "profi" : "einsteiger", design: ["hell", "dunkel", "system"].includes(o.design) ? o.design : "system",
-      theme: THEMES.some(t => t.id === o.theme) ? o.theme : "standard" };
-    if (!HubApp) { prefs.set("modus", this.o.modus); prefs.set("design", this.o.design); }
+    this.o = Object.assign({}, o, { modus: o.modus === "profi" ? "profi" : "einsteiger", design: ["hell", "dunkel", "system"].includes(o.design) ? o.design : "system",
+      theme: THEMES.some(t => t.id === o.theme) ? o.theme : "standard" });
+    if (!this.o.format) this.o.format = prefs.get("format", "aus");
+    if (!HubApp) { prefs.set("modus", this.o.modus); prefs.set("design", this.o.design); prefs.set("format", this.o.format); }
     prefs.set("theme", this.o.theme);
     this.apply();
     if (!first && was !== this.o.modus) toast(this.pro ? "Programmierer-Version" : "Einsteiger-Version");
@@ -55,7 +56,8 @@ const Mode = {
     ask("Codia einstellen", [], "OK", { noOk: true, cancel: "Schließen", html:
       row("Version", [["modus", "einsteiger", "Einsteiger"], ["modus", "profi", "Programmierer"]]) +
       row("Farben", [["design", "hell", "Hell"], ["design", "dunkel", "Dunkel"], ["design", "system", "Automatisch"]]) +
-      row("Farbschema", THEMES.map(t => ["theme", t.id, t.name])),
+      row("Farbschema", THEMES.map(t => ["theme", t.id, t.name])) +
+      (typeof Fmt !== "undefined" ? row("Code formatieren", Fmt.CHOICES.map(([v, n]) => ["format", v, n])) : ""),
       onBody: (body, done) => body.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { this.set(Object.assign({}, this.o, { [b.dataset.k]: b.dataset.v })); done(null); }) });
   }
 };

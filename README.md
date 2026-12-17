@@ -11,6 +11,12 @@ Codia ist die Programmier-App im HUB: ein Code-Editor für Python wie eine richt
 - **Pakete** (Feature): pip mit Oberfläche. Beliebte Bibliotheken nach Themen (numpy, pandas, matplotlib, pygame, requests, openpyxl …) mit einem Klick installieren, entfernen oder aktualisieren, dazu Suche auf PyPI.
 - **Assembler für den Arduino** (Feature): `.asm`-Dateien für den Arduino Uno (ATmega328P) mit Farben, Vorschlägen samt Erklärung jedes Befehls (auch beim Überfahren mit der Maus) und Fehlerprüfung beim Tippen. **F5** öffnet die Datei in [Assemblix](https://github.com/GalaxySomer/Assemblix): dort laufen Simulation mit Schaltung, Debugger und das Hochladen auf den echten Arduino. Änderungen gehen live in beide Richtungen, die Schaltung liegt als `.schaltung`-Datei neben der `.asm`-Datei.
 - **Terminal mit Bash** (Feature): Reiter „Terminal“ unten neben der Ausgabe (Strg+Ö). Befehle wie in der Bash: `ls`, `cd`, `cat`, `grep`, `python`, `pip`, `git` …, mit Pipes und Umleitungen, Verlauf (↑/↓), Vervollständigen mit Tab, Strg+C bricht ab, Strg+L oder `clear` leert. Programme mit `input()` bekommen die Eingabe direkt. `codia datei.py` öffnet (oder erstellt) eine Datei im Editor. Codia nutzt die echte Bash, wenn es eine gibt (Git Bash unter Windows, bash unter Linux/macOS); sonst läuft die eingebaute **Codia-Bash** mit den gängigen Befehlen (`help` zeigt sie), unter Windows gehen dann auch die Befehle von cmd. Ein Klick auf das Kästchen neben „Terminal“ stellt auf Codia-Bash um. `python` und `pip` sind die aus `.venv`.
+- **Code formatieren** (Feature): Umschalt+Alt+F (oder Menü ⋯) bringt den Code in Form. Python mit [black](https://black.readthedocs.io) (Codia installiert es bei Bedarf in `.venv`, Einsteiger ohne Nachfrage), HTML, CSS und JavaScript mit js-beautify, JSON eingebaut. Die Einstellung **Code formatieren** schaltet es automatisch ein: beim Speichern mit Strg+S, beim Simulieren oder bei beidem. Das automatische Speichern beim Tippen formatiert nie. Python-Blöcke aus Skriva mit Texten darin bleiben unverändert.
+- **HTML, CSS, JavaScript, JSON** (installierbare Features, im HUB unter Codia → Features wählbar): Farben, Vorschläge und Fehlerprüfung beim Tippen.
+  - **HTML mit Vorschau** (bringt CSS und JavaScript mit): `!` und Tab erzeugt ein Grundgerüst. F5 öffnet die Vorschau rechts daneben; sie aktualisiert sich beim Tippen („Live“), auch wenn eine eingebundene CSS- oder JS-Datei aus dem Ordner geändert wird (offene Tabs auch ungespeichert). `console.log` und Fehler der Seite erscheinen in der Ausgabe. Bilder mit relativem Pfad zeigt die Vorschau noch nicht.
+  - **JavaScript**: F5 führt die Datei in einer abgeschotteten Seite aus, `console.log` und Fehler mit Zeile kommen in die Ausgabe, `prompt()` fragt nach Eingaben, ■ hält Timer an.
+  - **CSS**: Fehler wie fehlende Klammern werden markiert, zu sehen ist es in der HTML-Vorschau.
+  - **JSON**: Fehler mit genauer Stelle und deutscher Erklärung (z. B. „Komma nach dem letzten Eintrag ist in JSON nicht erlaubt“), F5 prüft die Datei und zeigt ihren Aufbau.
 - **Beispiele** für den Einstieg, die sich gut simulieren lassen.
 
 ## Zwei Versionen, Farben und Farbschemata
@@ -55,7 +61,9 @@ app/
   index.template.html     Grundgerüst der Oberfläche
   features.json           Features mit Namen und Beschreibung (von Hand gepflegt)
   manifest.json           Version, Features und Dateien mit SHA-256 (von tools/build.js erzeugt)
-  core/js/050-codemirror.js   CodeMirror 6 (gebaut mit tools/codemirror, nicht von Hand ändern)
+  core/js/050-codemirror.js   CodeMirror 6 (gebaut mit tools/codemirror, nicht von Hand ändern); CM.mods enthält die gemeinsamen Pakete für die Sprach-Features
+  features/css, js, html, json   Sprachen: 27x-cm-*.js (gebaut mit tools/codemirror/build-langs.mjs) und 28x-lang-*.js (Anmeldung mit Langs.add, siehe 100-basis.js)
+  features/format/        Formatierer: 275-beautify.js (js-beautify, gebaut), 510-format.js, data/codia_format.py (black)
   core/js/1xx–9xx         Grundlagen, Umgebung, Dateien, Editor, Ausführen, Verbindung zu Skriva, App, Start
   features/simulation/    Simulationsfenster, Ablaufdiagramm (js) und data/codia_sim.py (Ablaufdiagramm aus dem AST, Ablaufverfolgung mit sys.settrace)
   features/pakete/        Paketverwaltung
@@ -64,7 +72,7 @@ app/
   features/avr/           AVR-Assembler (gleiche Dateien 360-assembler.js und 365-avr-sprache.js wie in Assemblix) und Verbindung zu Assemblix
 tools/build.js            erzeugt app/manifest.json und dist/codia.html
 tools/themes.py           Farbschemata: erzeugt 210-themes.css und die Wahl „Farbschema“ in features.json
-tools/codemirror/         npm install && npm run build → app/core/js/050-codemirror.js
+tools/codemirror/         npm install && npm run build → app/core/js/050-codemirror.js und die gebauten Dateien der Sprach-Features
 ```
 
 ### Neue Version veröffentlichen

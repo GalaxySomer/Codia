@@ -1,0 +1,9 @@
+/* HTML-Vorschau rechts daneben (gleicher Platz wie die PDF daneben) */
+body.prev-open { grid-template-columns: var(--side) minmax(0, 1fr) var(--pdf-w, min(42vw, 620px)); }
+body.prev-open #bar, body.prev-open #status { grid-column: 1 / 4; }
+#webPrev { grid-column: 3; grid-row: 2 / 4; display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--panel-2); border-left: 1px solid var(--line); position: relative; }
+#webPrev::before { content: ""; position: absolute; left: -3px; top: 0; bottom: 0; width: 6px; cursor: col-resize; z-index: 2; }
+#webPrev .pp-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#wpFrame { flex: 1; min-height: 0; width: 100%; border: 0; background: #fff; }
+.wp-live { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); margin-right: 4px; cursor: pointer; }
+body.pp-drag #wpFrame { pointer-events: none; }

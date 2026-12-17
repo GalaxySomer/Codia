@@ -26,6 +26,7 @@
     <div class="drop right" id="moreMenu" role="menu">
       <button data-m="new"><span>＋</span>Neue Datei<small>Strg+N</small></button>
       <button data-m="save" class="only-pro"><span>💾</span>Speichern<small>Strg+S</small></button>
+      <button data-m="format" data-feature="format"><span>✎</span>Code formatieren<small>Umschalt+Alt+F</small></button>
       <button data-m="saveas" class="only-pro"><span>⇩</span>Speichern unter …<small>Strg+Umschalt+S</small></button>
       <button data-m="palette" class="only-pro"><span>⌘</span>Befehlspalette<small>Strg+Umschalt+P</small></button>
       <hr>
@@ -84,6 +85,13 @@
     <button class="ib sm" id="ppFollow" title="Mit Skriva mitblättern">⇅</button><button class="ib sm" id="ppClose" title="Schließen">✕</button></div>
   <div id="ppPages"></div>
   <iframe id="ppNote" title="Mitschrift daneben (nur lesen)" hidden></iframe>
+</aside>
+
+<aside id="webPrev" hidden data-feature="html">
+  <div class="pp-head"><span class="pp-ic">🌐</span><span id="wpName" class="pp-name"></span><span class="spacer"></span>
+    <label class="wp-live" title="Beim Tippen aktualisieren"><input type="checkbox" id="wpLive">Live</label>
+    <button class="ib sm" id="wpReload" title="Neu laden">↻</button><button class="ib sm" id="wpClose" title="Schließen">✕</button></div>
+  <iframe id="wpFrame" title="Vorschau" sandbox="allow-scripts allow-modals allow-forms allow-popups"></iframe>
 </aside>
 
 <section id="panel">

@@ -90,7 +90,7 @@ const Files = {
   async create(dir, kind = "file", text) {
     if (!this.root) { await this.pick(); if (!this.root) return; }
     if (dir == null) dir = this.dirOf(this.sel);
-    const v = await ask(kind === "dir" ? "Neuer Ordner" : "Neue Python-Datei", [{ label: "Name" + (dir.length ? " (in " + dir.join("/") + ")" : ""), value: kind === "dir" ? "neuer_ordner" : "programm.py" }], "Anlegen");
+    const v = await ask(kind === "dir" ? "Neuer Ordner" : Langs.list.length ? "Neue Datei (.py, " + Langs.list.map(l => "." + l.exts[0]).join(", ") + ")" : "Neue Python-Datei", [{ label: "Name" + (dir.length ? " (in " + dir.join("/") + ")" : ""), value: kind === "dir" ? "neuer_ordner" : "programm.py" }], "Anlegen");
     if (!v) return;
     let name = cleanName(v[0]);
     if (!name) return;

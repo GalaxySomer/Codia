@@ -18,6 +18,10 @@ const Ed = (() => {
     { tag: t.labelName, class: "tk-def" },
     { tag: t.meta, class: "tk-meta" },
     { tag: [t.operator, t.punctuation, t.bracket], class: "tk-op" },
+    { tag: t.tagName, class: "tk-kw" },
+    { tag: t.attributeName, class: "tk-prop" },
+    { tag: t.attributeValue, class: "tk-str" },
+    { tag: [t.unit, t.color, t.atom], class: "tk-num" },
     { tag: t.invalid, class: "tk-bad" }
   ]);
 
@@ -122,18 +126,20 @@ const Ed = (() => {
   // Markierung sichtbar halten: die Hervorhebung der aktuellen Zeile verdeckt sonst die Auswahl in dieser Zeile
   const selClass = C.EditorView.updateListener.of(u => { if (u.selectionSet || u.focusChanged) u.view.dom.classList.toggle("has-sel", u.state.selection.ranges.some(r => !r.empty)); });
   function extensions(tab) {
-    const asm = isAsm(tab);
+    const asm = isAsm(tab), lang = !asm && Langs.of(tab), py = !asm && !lang && (!tab || tab.kind === "skriva" || isPyName(tab.name));
+    const langExt = asm ? [AvrLang.support(), AvrLang.hover] : lang ? lang.support() : py ? [C.python(), C.pythonLanguage.data.of({ autocomplete: snipSource })] : [];
+    const unit = " ".repeat(lang && lang.indent || 4);
     return [
       C.lineNumbers(), bpGutter, C.foldGutter(), C.highlightActiveLineGutter(), C.highlightSpecialChars(), C.history(), C.drawSelection(), C.dropCursor(),
       C.EditorState.allowMultipleSelections.of(true), C.indentOnInput(), C.syntaxHighlighting(hl), C.bracketMatching(), smartBrackets, C.closeBrackets(), selClass,
       C.autocompletion({ activateOnTyping: true, icons: false }), C.rectangularSelection(), C.crosshairCursor(), C.highlightActiveLine(), C.highlightSelectionMatches(),
-      C.indentUnit.of("    "), C.EditorState.tabSize.of(4), ...(asm ? [AvrLang.support(), AvrLang.hover] : [C.python(), C.pythonLanguage.data.of({ autocomplete: snipSource })]),
+      C.indentUnit.of(unit), C.EditorState.tabSize.of(unit.length), ...langExt,
       ...(tab && tab.kind === "skriva" && typeof SkText !== "undefined" ? SkText.ext(tab) : []),
       C.lintGutter(), markField, lintTheme, ro.of(C.EditorState.readOnly.of(false)),
       C.keymap.of([...C.closeBracketsKeymap, ...C.defaultKeymap, ...C.searchKeymap, ...C.historyKeymap, ...C.foldKeymap, ...C.completionKeymap, ...C.lintKeymap, C.indentWithTab,
         { key: "Mod-/", run: C.toggleComment }]),
       C.EditorView.updateListener.of(u => { if (u.docChanged) onChange(tab, u); if (u.selectionSet || u.docChanged) onCursor(u.state); }),
-      C.placeholder(asm ? "; AVR-Assembler für den Arduino – F5 öffnet die Simulation in Assemblix" : "# Hier programmieren – F5 führt aus, F6 simuliert")
+      C.placeholder(asm ? "; AVR-Assembler für den Arduino – F5 öffnet die Simulation in Assemblix" : lang ? lang.placeholder || "" : py ? "# Hier programmieren – F5 führt aus, F6 simuliert" : "")
     ];
   }
   let view = null;
@@ -329,6 +335,8 @@ const Lint = (() => {
   async function check() {
     const tab = Tabs.cur;
     if (tab && Ed.isAsm(tab)) return show(AvrLang.diagnostics(Tabs.text(tab)).list.map(x => Object.assign(x, { source: "Assembler" })));
+    const L = Langs.of(tab);
+    if (L) { let list = []; try { list = L.lint ? L.lint(Tabs.text(tab), Tabs.stateOf(tab)) || [] : []; } catch (e) { console.error(e); } return show(list.map(x => Object.assign({ source: L.name }, x))); }
     if (!tab || !HubPy || !/\.pyw?$/i.test(tab.name) || !Env.st || !(Env.st.env || Env.st.python)) return show([]);
     const text = Tabs.text(tab);
     if (running) return;
