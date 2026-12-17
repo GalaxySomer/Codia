@@ -31,7 +31,8 @@
       <hr>
       <button data-m="examples"><span>✨</span>Beispiele</button>
       <button data-m="font" class="only-pro"><span>A</span>Schriftgröße<small>Strg+± </small></button>
-      <button data-m="settings"><span>⚙</span>Version und Farben …</button>
+      <button data-m="terminal" data-feature="terminal"><span>❯</span>Terminal<small>Strg+Ö</small></button>
+      <button data-m="settings"><span>⚙</span>Version, Farben und Farbschema …</button>
       <hr>
       <button data-m="reveal" class="only-pro"><span>📂</span>Ordner im Explorer zeigen</button>
       <button data-m="folder"><span>📁</span>Anderen Ordner wählen …</button>
@@ -87,17 +88,21 @@
 
 <section id="panel">
   <div class="p-head" id="panelHead">
-    <button class="p-tab on" data-p="console"><span class="only-beg">Ausgabe</span><span class="only-pro">Terminal</span></button>
+    <button class="p-tab on" data-p="console">Ausgabe</button>
+    <button class="p-tab" data-p="term" data-feature="terminal" title="Terminal mit Bash (Strg+Ö)">Terminal <span class="term-shell" id="termShell" title="Shell">bash</span></button>
     <button class="p-tab only-pro" data-p="problems">Probleme <span class="badge" id="probCount" hidden></span></button>
     <span class="spacer"></span>
     <span class="small" id="runInfo"></span>
-    <button class="ib sm" id="btnClear" title="Konsole leeren">⌫</button>
+    <button class="ib sm only-term" id="btnTermRestart" data-feature="terminal" title="Terminal neu starten">↻</button>
+    <button class="ib sm" id="btnClear" title="Leeren (Strg+L im Terminal)">⌫</button>
     <button class="ib sm" id="btnPanel" title="Bereich ein-/ausklappen">▾</button>
   </div>
   <div class="p-body">
     <div id="console" class="p-view on"><pre id="out"></pre>
       <form id="inForm" hidden><span class="in-pr">›</span><input id="inLine" autocomplete="off" spellcheck="false" placeholder="Eingabe für input() und Enter drücken"></form></div>
     <div id="problems" class="p-view"></div>
+    <div id="term" class="p-view" data-feature="terminal"><div id="termOut"></div>
+      <form id="termForm"><span id="termPr">›</span><input id="termIn" autocomplete="off" spellcheck="false"></form></div>
   </div>
 </section>
 

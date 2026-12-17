@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.3.0",
- "date": "2026-12-16",
+ "version": "1.4.0",
+ "date": "2026-12-17",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
  "hub": {
@@ -88,6 +88,98 @@
      }
     }
    ]
+  },
+  {
+   "id": "theme",
+   "title": "Farbschema",
+   "desc": "Farben für Oberfläche und Code. Jedes Schema gibt es hell und dunkel, je nach Einstellung „Farben“.",
+   "default": "standard",
+   "choices": [
+    {
+     "id": "standard",
+     "name": "Standard",
+     "desc": "Die Farben der gewählten Version (Einsteiger orange, Programmierer blau).",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#f1f2f7",
+      "side": "#f7f8fb",
+      "text": "#c9ccd8",
+      "accent": "#f26b3a"
+     }
+    },
+    {
+     "id": "ozean",
+     "name": "Ozean",
+     "desc": "Blau und Türkis, klar und ruhig.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#f3f8fb",
+      "side": "#eef5f9",
+      "text": "#5d7587",
+      "accent": "#0b7fc1"
+     }
+    },
+    {
+     "id": "wald",
+     "name": "Wald",
+     "desc": "Grüntöne, angenehm für lange Sitzungen.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#f5f8f3",
+      "side": "#f1f5ef",
+      "text": "#64765f",
+      "accent": "#2f8a4c"
+     }
+    },
+    {
+     "id": "lavendel",
+     "name": "Lavendel",
+     "desc": "Violett und Pink, sanft.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#f8f6fd",
+      "side": "#f5f2fb",
+      "text": "#6f668a",
+      "accent": "#7b57f0"
+     }
+    },
+    {
+     "id": "sand",
+     "name": "Papier",
+     "desc": "Warmes Papier mit Sepia-Tönen, schont die Augen.",
+     "preview": {
+      "bg": "#fdf9f1",
+      "bar": "#f6f0e4",
+      "side": "#f3ecdf",
+      "text": "#7d6d58",
+      "accent": "#b0601f"
+     }
+    },
+    {
+     "id": "neon",
+     "name": "Neon",
+     "desc": "Pink und Violett, am schönsten dunkel.",
+     "preview": {
+      "bg": "#160f29",
+      "bar": "#21183b",
+      "side": "#120d22",
+      "text": "#a597c9",
+      "accent": "#ff4fa3"
+     }
+    },
+    {
+     "id": "kontrast",
+     "name": "Hoher Kontrast",
+     "desc": "Schwarz und Weiß mit kräftigen Farben, gut lesbar.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#f2f2f2",
+      "side": "#ffffff",
+      "text": "#333333",
+      "accent": "#0037c8"
+     }
+    }
+   ]
   }
  ],
  "features": [
@@ -98,9 +190,9 @@
    "icon": "⌘",
    "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen mit genauer Stelle (Zeile und Zeichen) und Vorschlag zum Übernehmen, Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken und der PDF, die dort daneben offen ist.",
    "deps": [],
-   "version": "1.0.19",
-   "size": 732674,
-   "hash": "734fe6c028b986396244735cfb56ded9d233fc8b3abc052a88e2526a9e7e1b2c"
+   "version": "1.0.21",
+   "size": 743484,
+   "hash": "e6da4adeb059c65079a83c3244747d4224dfbef6656133ef40dc95264e569d66"
   },
   {
    "id": "simulation",
@@ -136,6 +228,17 @@
    "hash": "a50332192d05ade73065eab7681a4d6059e72a205a875154e89addcab7797cab"
   },
   {
+   "id": "terminal",
+   "name": "Terminal mit Bash",
+   "icon": "❯",
+   "desc": "Ein Terminal unten neben der Ausgabe: Befehle wie in der Bash eingeben (ls, cd, cat, grep, python, pip, git …), mit Verlauf (↑/↓), Vervollständigen mit Tab und Abbrechen mit Strg+C. Nutzt die echte Bash, wenn es eine gibt (Git Bash unter Windows), sonst eine eingebaute. codia datei.py öffnet eine Datei im Editor.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.2",
+   "size": 50870,
+   "hash": "d3dad269d9cd0b0d33fc1ed118a149d29dec54060644965d48f63c199e0ef8e8"
+  },
+  {
    "id": "ki",
    "name": "KI-Assistent",
    "icon": "✨",
@@ -156,8 +259,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 8091,
-   "sha256": "ae7133b94c51b020c9ddfb0655bcecb6aee177a4779c49816ce774078760d568"
+   "size": 8674,
+   "sha256": "55bcca10f0a0a1cb1670349ff8e60eba4c4278876a8955746d93558f421a4278"
   },
   {
    "path": "core/css/100-codia.css",
@@ -177,8 +280,22 @@
    "path": "core/css/200-modi.css",
    "feature": "core",
    "type": "css",
-   "size": 12773,
-   "sha256": "0af7f9170ff099f7ced7e436dc5f9318c2bfe03ea06716f4ac7fbfe91fc1ac0e"
+   "size": 12903,
+   "sha256": "adcedb4dccc3fd88c5ce3894642c02acc9052f8deba56b85838f283c06c0404a"
+  },
+  {
+   "path": "core/css/210-themes.css",
+   "feature": "core",
+   "type": "css",
+   "size": 7780,
+   "sha256": "4b9d5eab3193d81819fe9986a0c1faf6f08db981ecef8f34fcef170f321fc8bd"
+  },
+  {
+   "path": "features/terminal/css/420-terminal.css",
+   "feature": "terminal",
+   "type": "css",
+   "size": 3064,
+   "sha256": "1ea0c23b5157e7da19e66b029754a132c712d0971502037e138e882139f6d18b"
   },
   {
    "path": "features/avr/css/470-avr.css",
@@ -217,6 +334,14 @@
    "sha256": "c843971a6814ec25c0f1eac9451ec0aa29cbb80b47ab9b7b19e4893b9465bab0"
   },
   {
+   "path": "features/terminal/data/codia_shell.py",
+   "feature": "terminal",
+   "type": "data",
+   "id": "codia_shell",
+   "size": 35164,
+   "sha256": "9523a713899c7e520730865b1d99b0e43de6f33de224167b3863e398d7c4c7a0"
+  },
+  {
    "path": "core/js/050-codemirror.js",
    "feature": "core",
    "type": "js",
@@ -241,8 +366,8 @@
    "path": "core/js/110-modus.js",
    "feature": "core",
    "type": "js",
-   "size": 2839,
-   "sha256": "733262c6c8a686f1a224422e40f355ad5d44c11a4625bdb221d4ee0aa868e4da"
+   "size": 4244,
+   "sha256": "14c23a3705dc94ecce9a3412b2cb18d50c9afc5364b23b674380a4e9ed2f942a"
   },
   {
    "path": "core/js/120-umgebung.js",
@@ -255,8 +380,8 @@
    "path": "core/js/200-dateien.js",
    "feature": "core",
    "type": "js",
-   "size": 9283,
-   "sha256": "d47d0809029914daea83d4d0deae86ca450d8f47b3a278a16027dd743cba6489"
+   "size": 9342,
+   "sha256": "8e54cd49231afeab07d6c24a122efa9f94139a44aa9a3afefde70503e323905e"
   },
   {
    "path": "core/js/210-oeffnen-mit.js",
@@ -290,8 +415,15 @@
    "path": "core/js/400-ausfuehren.js",
    "feature": "core",
    "type": "js",
-   "size": 11894,
-   "sha256": "99ecc48acdaba45ee538af60d8c46dc25e064924f1a9ced188614c08f454c16e"
+   "size": 12207,
+   "sha256": "3665eca6afd027d3640a1ff78b88ead01254e9b6cc0e36eca992b2ee1376e14a"
+  },
+  {
+   "path": "features/terminal/js/420-terminal.js",
+   "feature": "terminal",
+   "type": "js",
+   "size": 12642,
+   "sha256": "4d5d3c103f5882fc86911445efa8324b468fbfde350b19117f95cd54f7123d74"
   },
   {
    "path": "core/js/440-seitenleiste.js",
@@ -339,8 +471,8 @@
    "path": "core/js/600-app.js",
    "feature": "core",
    "type": "js",
-   "size": 8512,
-   "sha256": "4187c0c31db22dde6f896acd4903dcfb7e756d0d497308749af65b7e0ca967a9"
+   "size": 8699,
+   "sha256": "e33d93f80c67f8119cef51f86d0cd472d1542ca8ada0f379e8659ca0c6a77e78"
   },
   {
    "path": "features/pakete/js/600-pakete.js",
@@ -353,8 +485,8 @@
    "path": "core/js/650-befehle.js",
    "feature": "core",
    "type": "js",
-   "size": 5784,
-   "sha256": "0eb3b0bc5b266d7b43e54cdfe799659310abe0bacce793d9f6e095e7803c90d6"
+   "size": 6137,
+   "sha256": "2b47422007d054214a8fbafc4fe34feb8c55e6fe43403260dddb5ec4c219ab93"
   },
   {
    "path": "features/ki/js/800-ki.js",

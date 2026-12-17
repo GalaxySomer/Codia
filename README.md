@@ -10,17 +10,19 @@ Codia ist die Programmier-App im HUB: ein Code-Editor für Python wie eine richt
 - **Simulation (F6)** (Feature): Ein kleines Fenster zeigt das **Ablaufdiagramm** des Programms. Während es Schritt für Schritt läuft, leuchtet die aktuelle Stelle im Diagramm und im Code, daneben stehen alle Variablen (geänderte blinken kurz), die Aufrufe und die Ausgabe. Ein Satz erklärt, was gerade passiert („Bedingung ist wahr → Ja-Zweig“, „summe: 3 → 6“). Tempo-Regler, Pause, Einzelschritt (F10), bis zum Ende oder nächsten Haltepunkt. Bei einem Fehler bleibt die Simulation an der Fehlerstelle stehen – mit den Werten in genau diesem Moment.
 - **Pakete** (Feature): pip mit Oberfläche. Beliebte Bibliotheken nach Themen (numpy, pandas, matplotlib, pygame, requests, openpyxl …) mit einem Klick installieren, entfernen oder aktualisieren, dazu Suche auf PyPI.
 - **Assembler für den Arduino** (Feature): `.asm`-Dateien für den Arduino Uno (ATmega328P) mit Farben, Vorschlägen samt Erklärung jedes Befehls (auch beim Überfahren mit der Maus) und Fehlerprüfung beim Tippen. **F5** öffnet die Datei in [Assemblix](https://github.com/GalaxySomer/Assemblix): dort laufen Simulation mit Schaltung, Debugger und das Hochladen auf den echten Arduino. Änderungen gehen live in beide Richtungen, die Schaltung liegt als `.schaltung`-Datei neben der `.asm`-Datei.
+- **Terminal mit Bash** (Feature): Reiter „Terminal“ unten neben der Ausgabe (Strg+Ö). Befehle wie in der Bash: `ls`, `cd`, `cat`, `grep`, `python`, `pip`, `git` …, mit Pipes und Umleitungen, Verlauf (↑/↓), Vervollständigen mit Tab, Strg+C bricht ab, Strg+L oder `clear` leert. Programme mit `input()` bekommen die Eingabe direkt. `codia datei.py` öffnet (oder erstellt) eine Datei im Editor. Codia nutzt die echte Bash, wenn es eine gibt (Git Bash unter Windows, bash unter Linux/macOS); sonst läuft die eingebaute **Codia-Bash** mit den gängigen Befehlen (`help` zeigt sie), unter Windows gehen dann auch die Befehle von cmd. Ein Klick auf das Kästchen neben „Terminal“ stellt auf Codia-Bash um. `python` und `pip` sind die aus `.venv`.
 - **Beispiele** für den Einstieg, die sich gut simulieren lassen.
 
-## Zwei Versionen und Farben
+## Zwei Versionen, Farben und Farbschemata
 
-Im HUB unter **Codia → Einstellungen** (ab HUB 2.5.1) wählt man die Version und die Farben. Codia stellt sofort um, auch wenn es offen ist.
+Im HUB unter **Codia → Einstellungen** (ab HUB 2.5.1) wählt man die Version, die Farben und das Farbschema. Codia stellt sofort um, auch wenn es offen ist.
 
 - **Einsteiger** (Standard): große, runde, ruhige Oberfläche mit wenig Text. Codia richtet Python ohne Nachfrage ein und installiert eine fehlende bekannte Bibliothek (auch bei abweichendem Importnamen wie `cv2`, `PIL`, `sklearn`) beim Ausführen selbst und startet das Programm noch einmal. Pakete zeigt nur die ausgewählten Bibliotheken mit Installieren/Entfernen. Fehler werden auf Deutsch erklärt.
 - **Programmierer**: kompakte Profi-IDE. Explorer, Terminal mit Befehlszeile und Exit-Code, Probleme-Liste mit Originalmeldungen, Statusleiste mit Zeile/Spalte, Kodierung und Interpreter (`.venv`), **Befehlspalette** (Strg+Umschalt+P), Datei öffnen (Strg+P), Gehe zu Zeile (Strg+G), Terminal ein/aus (Strg+J). Pakete mit vollem pip-Zugriff: alle installierten Pakete inklusive pip, Installation mit Versionsangabe (`pandas==2.2.2`, `requests>=2.31`), PyPI-Abfrage mit Versionsauswahl, Neuinstallation, Updates prüfen und einzeln oder alle aktualisieren, `requirements.txt` installieren und per `pip freeze` schreiben.
 - **Farben**: Hell, Dunkel oder Automatisch (wie in Windows eingestellt). Beide Versionen haben ein eigenes dunkles Design.
+- **Farbschema**: Standard (Farben der Version), Ozean, Wald, Lavendel, Papier, Neon oder Hoher Kontrast. Jedes Schema färbt Oberfläche, Statusleiste und Code und hat eine helle und eine dunkle Fassung, die „Farben“ auswählt. In der Programmierer-Version wechselt man es auch in der Befehlspalette („Farbschema: …“).
 
-Ohne HUB 2.5.1 gibt es dieselbe Wahl im Menü ⋯ unter „Version und Farben“.
+Ohne HUB 2.5.1 gibt es dieselbe Wahl im Menü ⋯ unter „Version, Farben und Farbschema“.
 
 ## Python und Umgebung
 
@@ -57,8 +59,11 @@ app/
   core/js/1xx–9xx         Grundlagen, Umgebung, Dateien, Editor, Ausführen, Verbindung zu Skriva, App, Start
   features/simulation/    Simulationsfenster, Ablaufdiagramm (js) und data/codia_sim.py (Ablaufdiagramm aus dem AST, Ablaufverfolgung mit sys.settrace)
   features/pakete/        Paketverwaltung
+  core/css/210-themes.css Farbschemata (von tools/themes.py erzeugt, nicht von Hand ändern)
+  features/terminal/      Terminal: Oberfläche (js, css) und data/codia_shell.py (echte Bash oder eingebaute Codia-Bash, läuft über hubPy.run)
   features/avr/           AVR-Assembler (gleiche Dateien 360-assembler.js und 365-avr-sprache.js wie in Assemblix) und Verbindung zu Assemblix
 tools/build.js            erzeugt app/manifest.json und dist/codia.html
+tools/themes.py           Farbschemata: erzeugt 210-themes.css und die Wahl „Farbschema“ in features.json
 tools/codemirror/         npm install && npm run build → app/core/js/050-codemirror.js
 ```
 
