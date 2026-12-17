@@ -77,6 +77,9 @@ const Run = {
   async start(tab = Tabs.cur) {
     if (tab && Ed.isAsm(tab)) { AvrBridge.open(tab, "simulate"); return; }
     if (!tab) { toast("Öffne zuerst eine Python-Datei."); return; }
+    const L = Langs.of(tab);
+    if (L) { if (L.run) L.run(tab); else toast(L.name + "-Dateien lassen sich nicht ausführen."); return; }
+    if (!isPyName(tab.name) && tab.kind !== "skriva") { toast("Nur Python-Dateien (.py) lassen sich ausführen."); return; }
     if (this.id) await this.stop();
     if (typeof Sim !== "undefined" && Sim.active) Sim.stop();
     if (!await Env.ensure()) return;

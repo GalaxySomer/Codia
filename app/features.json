@@ -30,6 +30,44 @@
       "desc": "AVR-Assembler (.asm) für den Arduino Uno schreiben: Farben, Vorschläge mit Erklärung jedes Befehls und Fehlerprüfung beim Tippen. Simulation mit Schaltung und Hochladen auf den echten Arduino übernimmt Assemblix – F5 öffnet die Datei dort, Änderungen gehen live hin und her."
     },
     {
+      "id": "format",
+      "name": "Code formatieren",
+      "icon": "✎",
+      "desc": "Bringt den Code mit einem Klick (Umschalt+Alt+F) in eine saubere Form: Einrückung, Leerzeichen, Zeilenumbrüche. Python mit black (wird bei Bedarf installiert), HTML, CSS, JavaScript und JSON eingebaut. In den Einstellungen lässt es sich beim Speichern (Strg+S) oder beim Simulieren automatisch einschalten."
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "icon": "🎨",
+      "optional": true,
+      "desc": "CSS-Dateien mit Farben, Vorschlägen für Eigenschaften und Werte und Fehlerprüfung. Zu sehen in der Vorschau einer HTML-Datei."
+    },
+    {
+      "id": "js",
+      "name": "JavaScript",
+      "icon": "📜",
+      "optional": true,
+      "desc": "JavaScript mit Farben, Vorschlägen und Fehlerprüfung. F5 führt das Programm aus, console.log und Fehler (mit Zeile) erscheinen in der Ausgabe, prompt() fragt nach Eingaben."
+    },
+    {
+      "id": "html",
+      "name": "HTML mit Vorschau",
+      "icon": "🌐",
+      "optional": true,
+      "deps": [
+        "css",
+        "js"
+      ],
+      "desc": "HTML-Seiten mit Farben, Vorschlägen für Tags und Attribute und einem Grundgerüst (! und Tab). F5 öffnet die Vorschau rechts daneben, die sich beim Tippen aktualisiert, auch für eingebundene CSS- und JS-Dateien. Bringt CSS und JavaScript mit."
+    },
+    {
+      "id": "json",
+      "name": "JSON",
+      "icon": "🧾",
+      "optional": true,
+      "desc": "JSON-Dateien mit Farben und Prüfung beim Tippen: Fehler mit genauer Stelle und Erklärung. F5 prüft die Datei und zeigt ihren Aufbau."
+    },
+    {
       "id": "terminal",
       "name": "Terminal mit Bash",
       "icon": "❯",
@@ -212,6 +250,34 @@
             "text": "#333333",
             "accent": "#0037c8"
           }
+        }
+      ]
+    },
+    {
+      "id": "format",
+      "title": "Code formatieren",
+      "desc": "Wann Codia den Code automatisch formatiert (Feature „Code formatieren“). Von Hand geht es immer mit Umschalt+Alt+F. Das automatische Speichern beim Tippen formatiert nie.",
+      "default": "aus",
+      "choices": [
+        {
+          "id": "aus",
+          "name": "Aus",
+          "desc": "Nur von Hand (Umschalt+Alt+F)."
+        },
+        {
+          "id": "speichern",
+          "name": "Beim Speichern",
+          "desc": "Mit Strg+S."
+        },
+        {
+          "id": "simulieren",
+          "name": "Beim Simulieren",
+          "desc": "Vor dem Start der Simulation (F6)."
+        },
+        {
+          "id": "beides",
+          "name": "Bei beidem",
+          "desc": "Mit Strg+S und vor dem Simulieren."
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.4.0",
+ "version": "1.5.0",
  "date": "2026-12-17",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
@@ -180,6 +180,34 @@
      }
     }
    ]
+  },
+  {
+   "id": "format",
+   "title": "Code formatieren",
+   "desc": "Wann Codia den Code automatisch formatiert (Feature „Code formatieren“). Von Hand geht es immer mit Umschalt+Alt+F. Das automatische Speichern beim Tippen formatiert nie.",
+   "default": "aus",
+   "choices": [
+    {
+     "id": "aus",
+     "name": "Aus",
+     "desc": "Nur von Hand (Umschalt+Alt+F)."
+    },
+    {
+     "id": "speichern",
+     "name": "Beim Speichern",
+     "desc": "Mit Strg+S."
+    },
+    {
+     "id": "simulieren",
+     "name": "Beim Simulieren",
+     "desc": "Vor dem Start der Simulation (F6)."
+    },
+    {
+     "id": "beides",
+     "name": "Bei beidem",
+     "desc": "Mit Strg+S und vor dem Simulieren."
+    }
+   ]
   }
  ],
  "features": [
@@ -190,9 +218,9 @@
    "icon": "⌘",
    "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen mit genauer Stelle (Zeile und Zeichen) und Vorschlag zum Übernehmen, Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken und der PDF, die dort daneben offen ist.",
    "deps": [],
-   "version": "1.0.21",
-   "size": 743484,
-   "hash": "e6da4adeb059c65079a83c3244747d4224dfbef6656133ef40dc95264e569d66"
+   "version": "1.0.22",
+   "size": 774119,
+   "hash": "f346df9d4413a0958627401d450d7d9b2f817717f1094a92dfb510f50a83994e"
   },
   {
    "id": "simulation",
@@ -201,9 +229,9 @@
    "desc": "Führt ein Programm Schritt für Schritt aus: Ein Ablaufdiagramm zeigt live, wo das Programm gerade ist, daneben stehen alle Variablen. Mit Tempo-Regler, Haltepunkten und Stopp genau an der Fehlerstelle – ideal zum Verstehen.",
    "deps": [],
    "required": false,
-   "version": "1.0.4",
-   "size": 56073,
-   "hash": "eb5d394ef5074351915fb679686e4a608ca7ae744e519f8695b071e69392754d"
+   "version": "1.0.5",
+   "size": 56259,
+   "hash": "27e772977e7761bc75b707787e432115fef0e49df397c7f239cf79cd45762a22"
   },
   {
    "id": "pakete",
@@ -226,6 +254,68 @@
    "version": "1.0.0",
    "size": 62374,
    "hash": "a50332192d05ade73065eab7681a4d6059e72a205a875154e89addcab7797cab"
+  },
+  {
+   "id": "format",
+   "name": "Code formatieren",
+   "icon": "✎",
+   "desc": "Bringt den Code mit einem Klick (Umschalt+Alt+F) in eine saubere Form: Einrückung, Leerzeichen, Zeilenumbrüche. Python mit black (wird bei Bedarf installiert), HTML, CSS, JavaScript und JSON eingebaut. In den Einstellungen lässt es sich beim Speichern (Strg+S) oder beim Simulieren automatisch einschalten.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 108759,
+   "hash": "48232de372ecb944955e97473e43b02aaafa4a1d2c46fabd95b6273a48576641"
+  },
+  {
+   "id": "css",
+   "name": "CSS",
+   "icon": "🎨",
+   "optional": true,
+   "desc": "CSS-Dateien mit Farben, Vorschlägen für Eigenschaften und Werte und Fehlerprüfung. Zu sehen in der Vorschau einer HTML-Datei.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 30350,
+   "hash": "8053f16401cc7fa148b71dbe2feac6e00a8afedeae069e6a7ed8524b9bd623d7"
+  },
+  {
+   "id": "js",
+   "name": "JavaScript",
+   "icon": "📜",
+   "optional": true,
+   "desc": "JavaScript mit Farben, Vorschlägen und Fehlerprüfung. F5 führt das Programm aus, console.log und Fehler (mit Zeile) erscheinen in der Ausgabe, prompt() fragt nach Eingaben.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 95987,
+   "hash": "060d935000ed6d9c90c7a1453346c8ca9aac8f361bbd00aef7d106b726c3b509"
+  },
+  {
+   "id": "html",
+   "name": "HTML mit Vorschau",
+   "icon": "🌐",
+   "optional": true,
+   "deps": [
+    "css",
+    "js"
+   ],
+   "desc": "HTML-Seiten mit Farben, Vorschlägen für Tags und Attribute und einem Grundgerüst (! und Tab). F5 öffnet die Vorschau rechts daneben, die sich beim Tippen aktualisiert, auch für eingebundene CSS- und JS-Dateien. Bringt CSS und JavaScript mit.",
+   "required": false,
+   "version": "1.0.1",
+   "size": 36781,
+   "hash": "8e90342d671fc7c01411bfcf4cc3946a0b32078dbea863c06b5d9b0e03400183"
+  },
+  {
+   "id": "json",
+   "name": "JSON",
+   "icon": "🧾",
+   "optional": true,
+   "desc": "JSON-Dateien mit Farben und Prüfung beim Tippen: Fehler mit genauer Stelle und Erklärung. F5 prüft die Datei und zeigt ihren Aufbau.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.1",
+   "size": 8082,
+   "hash": "fcb465933471b4e5c25c090fd0e1ab11a4512bc186735aae16663a1aba44dab9"
   },
   {
    "id": "terminal",
@@ -259,8 +349,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 8674,
-   "sha256": "55bcca10f0a0a1cb1670349ff8e60eba4c4278876a8955746d93558f421a4278"
+   "size": 9343,
+   "sha256": "a573e3eaea589eebae824649775a1d1ab32596448189fe8265339f11f83181ff"
   },
   {
    "path": "core/css/100-codia.css",
@@ -289,6 +379,13 @@
    "type": "css",
    "size": 7780,
    "sha256": "4b9d5eab3193d81819fe9986a0c1faf6f08db981ecef8f34fcef170f321fc8bd"
+  },
+  {
+   "path": "features/html/css/282-html.css",
+   "feature": "html",
+   "type": "css",
+   "size": 939,
+   "sha256": "fa9c6811cad0ef72adb70143900c634bb120389f444dddc039d0eca0045f7cdd"
   },
   {
    "path": "features/terminal/css/420-terminal.css",
@@ -326,6 +423,14 @@
    "sha256": "fc8a6f941d457a65ed4ea0e2859226b87938a503b3a2a10a78a6caecb220ae28"
   },
   {
+   "path": "features/format/data/codia_format.py",
+   "feature": "format",
+   "type": "data",
+   "id": "codia_format",
+   "size": 747,
+   "sha256": "087d021e25010311d964742c15dc38391353ba9a3037a3593aad5d5f1056627d"
+  },
+  {
    "path": "features/simulation/data/codia_sim.py",
    "feature": "simulation",
    "type": "data",
@@ -345,15 +450,15 @@
    "path": "core/js/050-codemirror.js",
    "feature": "core",
    "type": "js",
-   "size": 481491,
-   "sha256": "1f770cdbed41f46bf37c728ab45d5ecda5ebb6f57ab0357c1ea5c1d53048c879"
+   "size": 508032,
+   "sha256": "d54e226c7757b269323ac8b68fc08cb5f761b713285ca894fa4dc8023fc84ad7"
   },
   {
    "path": "core/js/100-basis.js",
    "feature": "core",
    "type": "js",
-   "size": 7267,
-   "sha256": "75a843b352354f5629b60dde18fffd4ee6935666cbdb246eec3e8dcfc676c323"
+   "size": 8797,
+   "sha256": "8ad5f793dec9bd23b0dd4bc28b9d266785d72f31542f77a071153cd780f9044c"
   },
   {
    "path": "core/js/105-fehler-analyse.js",
@@ -366,8 +471,8 @@
    "path": "core/js/110-modus.js",
    "feature": "core",
    "type": "js",
-   "size": 4244,
-   "sha256": "14c23a3705dc94ecce9a3412b2cb18d50c9afc5364b23b674380a4e9ed2f942a"
+   "size": 4485,
+   "sha256": "1b77e5f8b5dd5648db044aded4d714f88b59b4fce89d2f7a17f1ad7f9d889a45"
   },
   {
    "path": "core/js/120-umgebung.js",
@@ -380,8 +485,8 @@
    "path": "core/js/200-dateien.js",
    "feature": "core",
    "type": "js",
-   "size": 9342,
-   "sha256": "8e54cd49231afeab07d6c24a122efa9f94139a44aa9a3afefde70503e323905e"
+   "size": 9440,
+   "sha256": "c5ea0d6b27d2f209db05feddfadce780facfd2c996755f80dcf08fbbcf048ac8"
   },
   {
    "path": "core/js/210-oeffnen-mit.js",
@@ -391,11 +496,74 @@
    "sha256": "2a27bb5853dd80a76692cd8a31ceb9b813a50b082b538b06c97d637aefb9ad0c"
   },
   {
+   "path": "features/css/js/270-cm-css.js",
+   "feature": "css",
+   "type": "js",
+   "size": 29541,
+   "sha256": "c8a390e5a226e7bbc47e47263f5196688d1f802e1a8e70285d41567757aae398"
+  },
+  {
+   "path": "features/js/js/271-cm-javascript.js",
+   "feature": "js",
+   "type": "js",
+   "size": 89309,
+   "sha256": "89acde6a697eda688e6c65c944c15a68ec4967e790d9e85e2940253f8e1555bc"
+  },
+  {
+   "path": "features/html/js/272-cm-html.js",
+   "feature": "html",
+   "type": "js",
+   "size": 30327,
+   "sha256": "8bfc3ae3b42dff6f07e2f6b20ae8c83628f69b941ba93e7d9930578a1dc6a8ff"
+  },
+  {
+   "path": "features/json/js/273-cm-json.js",
+   "feature": "json",
+   "type": "js",
+   "size": 3439,
+   "sha256": "de326d630b1172ca1b4d6916486cc540cd807de6b44354aa88db6abe16644ab3"
+  },
+  {
+   "path": "features/format/js/275-beautify.js",
+   "feature": "format",
+   "type": "js",
+   "size": 103269,
+   "sha256": "ee5a04c288b7d6abcf1aabfee582d6c7a6c71efea137b109622e6dbde217a092"
+  },
+  {
+   "path": "features/css/js/280-lang-css.js",
+   "feature": "css",
+   "type": "js",
+   "size": 809,
+   "sha256": "614de48df2755b8a5cefd15d54ba8f4a3b37b5ca447d10db88f4f377915c19ee"
+  },
+  {
+   "path": "features/js/js/281-lang-js.js",
+   "feature": "js",
+   "type": "js",
+   "size": 6678,
+   "sha256": "76ab4d01537285c4827eab0bb6870707250590c2f2b994c3a82690debdcb830d"
+  },
+  {
+   "path": "features/html/js/282-lang-html.js",
+   "feature": "html",
+   "type": "js",
+   "size": 5515,
+   "sha256": "a879c9482fd63078c6cceaceeb5848f050c71fc4ba722bf43ff71c374d210aab"
+  },
+  {
+   "path": "features/json/js/283-lang-json.js",
+   "feature": "json",
+   "type": "js",
+   "size": 4643,
+   "sha256": "22a4b5a36de559287a619866a342e3ff75d99b0f2e7cf87d1052a29cda0a1419"
+  },
+  {
    "path": "core/js/300-editor.js",
    "feature": "core",
    "type": "js",
-   "size": 22849,
-   "sha256": "7d24652d8518d2ef9a9ec81b564bb6cae2131206cdf687c392ee3f727bd6e7dc"
+   "size": 23550,
+   "sha256": "dab64d6a88e48750a16d351e50889c3f4de6b45e7997fcca45acfcce45de8b6e"
   },
   {
    "path": "features/avr/js/360-assembler.js",
@@ -415,8 +583,8 @@
    "path": "core/js/400-ausfuehren.js",
    "feature": "core",
    "type": "js",
-   "size": 12207,
-   "sha256": "3665eca6afd027d3640a1ff78b88ead01254e9b6cc0e36eca992b2ee1376e14a"
+   "size": 12470,
+   "sha256": "e6c381b813bcb77190e19ac40419e5d05e9e0b05997078f8ef2016df3ce657d3"
   },
   {
    "path": "features/terminal/js/420-terminal.js",
@@ -464,15 +632,22 @@
    "path": "features/simulation/js/500-simulation.js",
    "feature": "simulation",
    "type": "js",
-   "size": 35064,
-   "sha256": "f276d1ea6c1fb40f2cbcad3e87ab44034ce520eb61f21e5345b8fedd2d4467f3"
+   "size": 35250,
+   "sha256": "77e74c695c6bedf00fd81c67b388a5eb744271f4ca401a2ce60fe6695eb187e6"
+  },
+  {
+   "path": "features/format/js/510-format.js",
+   "feature": "format",
+   "type": "js",
+   "size": 4743,
+   "sha256": "22208aa5363947db56f551f4b942eac60d62b7aae8e99dc6f28826a2ae1e0ecc"
   },
   {
    "path": "core/js/600-app.js",
    "feature": "core",
    "type": "js",
-   "size": 8699,
-   "sha256": "e33d93f80c67f8119cef51f86d0cd472d1542ca8ada0f379e8659ca0c6a77e78"
+   "size": 9168,
+   "sha256": "63d38a9662955357c7ebc047472ff58dd91da6efc0915d79a3e51a8389c09ffe"
   },
   {
    "path": "features/pakete/js/600-pakete.js",
@@ -485,8 +660,8 @@
    "path": "core/js/650-befehle.js",
    "feature": "core",
    "type": "js",
-   "size": 6137,
-   "sha256": "2b47422007d054214a8fbafc4fe34feb8c55e6fe43403260dddb5ec4c219ab93"
+   "size": 6237,
+   "sha256": "df693c2eba39ecf75bf9168eaf9e022e2b4451d09940bf7382b26ca406d6e26e"
   },
   {
    "path": "features/ki/js/800-ki.js",
@@ -506,8 +681,8 @@
    "path": "core/js/900-start.js",
    "feature": "core",
    "type": "js",
-   "size": 1085,
-   "sha256": "ea41510b93b04c2d6845d0d554c951a718e3588de587c3a8b81be64ac9ca5882"
+   "size": 1108,
+   "sha256": "f7996eea624c8737839315f92afec5b1da3f77018b8e487df195ff90283b8911"
   },
   {
    "path": "core/assets/codia.png",

@@ -275,7 +275,9 @@ const Sim = {
   async start(tab = Tabs.cur) {
     if (tab && Ed.isAsm(tab)) { AvrBridge.open(tab, "simulate"); return; }
     if (!tab) { toast("Öffne zuerst ein Programm."); return; }
+    if (tab.kind !== "skriva" && !isPyName(tab.name)) { toast("Simulieren geht mit Python-Programmen."); return; }
     if (!SIM_SRC) return;
+    if (typeof Fmt !== "undefined") await Fmt.auto("simulieren", tab);
     if (Run.busy) await Run.stop();
     if (this.active) await this.stop(true);
     if (!await Env.ensure()) return;
