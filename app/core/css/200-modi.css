@@ -161,3 +161,4 @@ body.pro:not(.dark) .tk-fn, body.pro:not(.dark) .tk-def { color: #795e26; } body
 body.nofile .st-fix, body.nofile #stProb { display: none; }
 body.pro .in:focus, body.pro #palIn:focus { box-shadow: none; border-color: var(--accent); }
 .pk-log pre, #out, .sm-out, #inForm input { font-variant-ligatures: none !important; }
+.mode-row { margin: 4px 0 12px; } .mode-row > small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 6px; }

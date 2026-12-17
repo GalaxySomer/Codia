@@ -28,6 +28,7 @@ const Files = {
     await Env.refresh();
     App.syncWelcome();
     Env.autoTried = false; Env.auto();
+    if (typeof Term !== "undefined") Term.folderChanged();
   },
   key: parts => parts.join("/"),
   async list(parts) {

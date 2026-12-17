@@ -30,11 +30,19 @@
       "desc": "AVR-Assembler (.asm) für den Arduino Uno schreiben: Farben, Vorschläge mit Erklärung jedes Befehls und Fehlerprüfung beim Tippen. Simulation mit Schaltung und Hochladen auf den echten Arduino übernimmt Assemblix – F5 öffnet die Datei dort, Änderungen gehen live hin und her."
     },
     {
+      "id": "terminal",
+      "name": "Terminal mit Bash",
+      "icon": "❯",
+      "desc": "Ein Terminal unten neben der Ausgabe: Befehle wie in der Bash eingeben (ls, cd, cat, grep, python, pip, git …), mit Verlauf (↑/↓), Vervollständigen mit Tab und Abbrechen mit Strg+C. Nutzt die echte Bash, wenn es eine gibt (Git Bash unter Windows), sonst eine eingebaute. codia datei.py öffnet eine Datei im Editor."
+    },
+    {
       "id": "ki",
       "name": "KI-Assistent",
       "icon": "✨",
       "optional": true,
-      "requires": { "hub": "2.11.0" },
+      "requires": {
+        "hub": "2.11.0"
+      },
       "desc": "Freiwillig: ein KI-Chat (Claude oder ChatGPT, eigener API-Schlüssel im HUB). Du wählst, was die KI darf: nur chatten, den Code ansehen, ihn bearbeiten oder alle Dateien im Ordner. Mit Bearbeitungszugriff schreibt sie Code, führt ihn aus, liest die Ausgabe und erklärt Fehler. Jede Änderung lässt sich rückgängig machen."
     }
   ],
@@ -111,6 +119,98 @@
             "side": "#1d2028",
             "text": "#9aa0b4",
             "accent": "#f26b3a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "theme",
+      "title": "Farbschema",
+      "desc": "Farben für Oberfläche und Code. Jedes Schema gibt es hell und dunkel, je nach Einstellung „Farben“.",
+      "default": "standard",
+      "choices": [
+        {
+          "id": "standard",
+          "name": "Standard",
+          "desc": "Die Farben der gewählten Version (Einsteiger orange, Programmierer blau).",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#f1f2f7",
+            "side": "#f7f8fb",
+            "text": "#c9ccd8",
+            "accent": "#f26b3a"
+          }
+        },
+        {
+          "id": "ozean",
+          "name": "Ozean",
+          "desc": "Blau und Türkis, klar und ruhig.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#f3f8fb",
+            "side": "#eef5f9",
+            "text": "#5d7587",
+            "accent": "#0b7fc1"
+          }
+        },
+        {
+          "id": "wald",
+          "name": "Wald",
+          "desc": "Grüntöne, angenehm für lange Sitzungen.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#f5f8f3",
+            "side": "#f1f5ef",
+            "text": "#64765f",
+            "accent": "#2f8a4c"
+          }
+        },
+        {
+          "id": "lavendel",
+          "name": "Lavendel",
+          "desc": "Violett und Pink, sanft.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#f8f6fd",
+            "side": "#f5f2fb",
+            "text": "#6f668a",
+            "accent": "#7b57f0"
+          }
+        },
+        {
+          "id": "sand",
+          "name": "Papier",
+          "desc": "Warmes Papier mit Sepia-Tönen, schont die Augen.",
+          "preview": {
+            "bg": "#fdf9f1",
+            "bar": "#f6f0e4",
+            "side": "#f3ecdf",
+            "text": "#7d6d58",
+            "accent": "#b0601f"
+          }
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "desc": "Pink und Violett, am schönsten dunkel.",
+          "preview": {
+            "bg": "#160f29",
+            "bar": "#21183b",
+            "side": "#120d22",
+            "text": "#a597c9",
+            "accent": "#ff4fa3"
+          }
+        },
+        {
+          "id": "kontrast",
+          "name": "Hoher Kontrast",
+          "desc": "Schwarz und Weiß mit kräftigen Farben, gut lesbar.",
+          "preview": {
+            "bg": "#ffffff",
+            "bar": "#f2f2f2",
+            "side": "#ffffff",
+            "text": "#333333",
+            "accent": "#0037c8"
           }
         }
       ]

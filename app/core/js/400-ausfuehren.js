@@ -5,7 +5,10 @@ const Panel = {
   open(view) {
     document.body.classList.remove("panel-zu");
     if (view) document.querySelectorAll(".p-tab").forEach(b => { b.classList.toggle("on", b.dataset.p === view); $(b.dataset.p).classList.toggle("on", b.dataset.p === view); });
+    if (view) document.body.classList.toggle("p-term", view === "term");
+    if (view === "term" && typeof Term !== "undefined") Term.show();
   },
+  get view() { const b = document.querySelector(".p-tab.on"); return b ? b.dataset.p : "console"; },
   toggle() { document.body.classList.toggle("panel-zu"); prefs.set("panel-zu", document.body.classList.contains("panel-zu")); }
 };
 document.querySelectorAll(".p-tab").forEach(b => b.onclick = () => Panel.open(b.dataset.p));
@@ -66,7 +69,7 @@ Out.el.addEventListener("click", e => {
   if (a.dataset.fix != null) { const f = Out.fixes[+a.dataset.fix]; if (f) Fix.apply(f.fix, f.tab); }
   if (a.dataset.pkg != null) Pkg.open(a.dataset.pkg);
 });
-$("btnClear").onclick = () => Out.clear();
+$("btnClear").onclick = () => Panel.view === "term" && typeof Term !== "undefined" ? Term.clear() : Out.clear();
 
 const Run = {
   id: null, tab: null, t0: 0, err: "", listeners: [],

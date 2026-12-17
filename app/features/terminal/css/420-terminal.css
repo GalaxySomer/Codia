@@ -1,0 +1,32 @@
+/* Terminal mit Bash (unterer Bereich, Reiter „Terminal“) */
+#term { background: var(--ed-bg); }
+#termOut { flex: 1; min-height: 0; overflow: auto; padding: 8px 14px 4px; font: 13px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; font-variant-ligatures: none; color: var(--ed-text); cursor: text; }
+body.beginner #termOut { font-size: 14px; padding: 10px 16px 4px; }
+body.pro #termOut { font-size: 12.5px; line-height: 1.45; }
+#termOut .tl { min-height: 1.5em; }
+#termOut .t-err { color: var(--danger); }
+#termOut .t-info { color: var(--muted); font-style: italic; }
+#termOut .t-pr { color: var(--accent); font-weight: 600; }
+#termOut .t-cmd { font-weight: 600; }
+#termOut .t-in { color: var(--accent-ink); }
+#termForm { display: flex; align-items: center; gap: 8px; padding: 4px 14px 8px; flex: none; }
+#termPr { color: var(--accent); font: 600 13px var(--mono); white-space: nowrap; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+#termPr.bad { color: var(--danger); }
+#termIn { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 13px var(--mono); color: var(--ed-text); padding: 4px 0; font-variant-ligatures: none; }
+body.beginner #termIn, body.beginner #termPr { font-size: 14px; }
+#term.busy #termForm { background: var(--accent-soft); border-radius: 8px; margin: 0 8px 6px; padding: 4px 10px; }
+.term-shell { font: 600 10px var(--mono); color: var(--muted); border: 1px solid var(--line-2); border-radius: 6px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; cursor: pointer; }
+.only-term { display: none !important; }
+body.p-term .only-term { display: inline-flex !important; }
+/* ANSI-Farben */
+#termOut .a-b { font-weight: 700; }
+#termOut .a-u { text-decoration: underline; }
+#termOut .a-0 { color: #3b3f4c; } #termOut .a-1 { color: #c4314b; } #termOut .a-2 { color: #23813f; } #termOut .a-3 { color: #a86a00; }
+#termOut .a-4 { color: #2759d6; } #termOut .a-5 { color: #a03fc4; } #termOut .a-6 { color: #0e7490; } #termOut .a-7 { color: #6b7085; }
+#termOut .a-8 { color: #6b7085; } #termOut .a-9 { color: #e0475b; } #termOut .a-10 { color: #16a34a; } #termOut .a-11 { color: #b98100; }
+#termOut .a-12 { color: #3d6ef0; } #termOut .a-13 { color: #c04fd8; } #termOut .a-14 { color: #0891b2; } #termOut .a-15 { color: #171a2c; }
+body.dark #termOut .a-0 { color: #6b7085; } body.dark #termOut .a-1 { color: #ff6b7d; } body.dark #termOut .a-2 { color: #5fd38a; } body.dark #termOut .a-3 { color: #f2c14b; }
+body.dark #termOut .a-4 { color: #7fb0ff; } body.dark #termOut .a-5 { color: #d79bff; } body.dark #termOut .a-6 { color: #67d4e6; } body.dark #termOut .a-7 { color: #c9cde0; }
+body.dark #termOut .a-8 { color: #8a90a6; } body.dark #termOut .a-9 { color: #ff8a98; } body.dark #termOut .a-10 { color: #7ee2a8; } body.dark #termOut .a-11 { color: #ffd66b; }
+body.dark #termOut .a-12 { color: #9cc2ff; } body.dark #termOut .a-13 { color: #e6b8ff; } body.dark #termOut .a-14 { color: #8be6f2; } body.dark #termOut .a-15 { color: #ffffff; }
+#termOut .tl:last-child:empty { display: none; }

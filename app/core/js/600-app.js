@@ -59,7 +59,7 @@ document.addEventListener("mousedown", e => { if (!e.target.closest(".dd")) docu
 $("moreMenu").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   $("moreMenu").classList.remove("open");
-  ({ new: () => Files.root ? Files.create() : Tabs.newUntitled(), save: () => Tabs.save(), saveas: () => Tabs.saveAs(), examples: () => App.examples(),
+  ({ new: () => Files.root ? Files.create() : Tabs.newUntitled(), save: () => Tabs.save(), saveas: () => Tabs.saveAs(), examples: () => App.examples(), terminal: () => Panel.open("term"),
     palette: () => Palette.open(), settings: () => Mode.settings(), font: () => App.font(App.fontSize() >= 18 ? -5 : 1),
     reveal: () => Files.root && HubFs.reveal([]), folder: () => Files.pick() })[b.dataset.m]();
 };
@@ -79,6 +79,7 @@ document.addEventListener("keydown", e => {
   else if (mod && !e.shiftKey && e.key.toLowerCase() === "p" && Mode.pro) { e.preventDefault(); Palette.open("files"); }
   else if (mod && e.key.toLowerCase() === "g" && Mode.pro && Tabs.cur) { e.preventDefault(); Palette.open("line"); }
   else if (mod && e.key === "j" && Mode.pro) { e.preventDefault(); Panel.toggle(); }
+  else if (mod && (e.key.toLowerCase() === "ö" || e.code === "Backquote") && typeof Term !== "undefined") { e.preventDefault(); Panel.open("term"); }
   else if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); e.shiftKey ? Tabs.saveAs() : Tabs.save(); }
   else if (mod && e.key.toLowerCase() === "n") { e.preventDefault(); $("wlNew").click(); }
   else if (mod && e.key.toLowerCase() === "w") { e.preventDefault(); if (Tabs.cur) Tabs.close(Tabs.cur); }
