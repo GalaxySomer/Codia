@@ -1,0 +1,59 @@
+/* Debuggen: Knopf, Leiste über dem Editor, Bereich links */
+.rb.dbg { background: linear-gradient(135deg, #f7b500, #e07b00); color: #fff; box-shadow: 0 3px 10px rgba(224,123,0,.25); }
+.rb.dbg:hover:not(:disabled) { filter: brightness(1.07); }
+.rb.dbg svg { fill: none; }
+body.debugging .rb.dbg { animation: pulse 1.6s ease-in-out infinite; }
+body.pro .rb.dbg { background: transparent; color: #e0a800; box-shadow: none; }
+body.pro .rb.dbg:hover:not(:disabled) { background: rgba(224,168,0,.14); }
+#btnDbgView { font-size: 13px; }
+body.dbg-view #btnDbgView { background: var(--accent-soft); opacity: 1; }
+body.dbg-view #tree, body.dbg-view #linkHead, body.dbg-view #linkList, body.dbg-view .side-all, body.dbg-view #side > .side-head:first-child > span:not(.spacer),
+body.dbg-view #btnNewFile, body.dbg-view #btnNewDir, body.dbg-view #btnRefresh { display: none !important; }
+body.dbg-view #dbgSide { display: block !important; }
+#dbgSide { padding: 0 6px 10px; font-size: 12.5px; }
+.ds-top { display: flex; align-items: center; gap: 8px; padding: 2px 6px 8px; }
+.ds-top b { font-size: 11px; letter-spacing: .06em; color: var(--muted); flex: 1; }
+body.beginner .ds-top b { font-size: 14px; letter-spacing: 0; color: var(--text); }
+.ds { border-top: 1px solid var(--line); }
+.ds-h { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: none; padding: 6px 4px; font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--text); text-align: left; }
+.ds-h small { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); }
+.ds-h > span:first-child { width: 12px; color: var(--muted); font-size: 10px; }
+.ds-plus { padding: 0 6px; border-radius: 6px; font-size: 14px; color: var(--muted); }
+.ds-plus:hover { background: var(--panel-2); color: var(--text); }
+.ds-b { padding: 0 2px 8px; }
+.ds-g { font-size: 11px; color: var(--muted); font-weight: 600; padding: 4px 6px 2px; }
+.ds-empty { color: var(--muted); padding: 4px 8px; font-size: 12px; }
+.dv { display: flex; align-items: baseline; gap: 4px; padding: 2px 6px; border-radius: 6px; font: 12.5px/1.5 var(--mono); cursor: default; min-width: 0; }
+.dv[data-x] { cursor: pointer; }
+.dv:hover { background: var(--panel-2); }
+.dv-tw { width: 10px; flex: none; color: var(--muted); font-size: 9px; }
+.dv-n { color: var(--accent-ink); flex: none; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dv-eq { color: var(--muted); }
+.dv-v { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ed-text); }
+.dv.chg .dv-v { color: var(--warn); font-weight: 700; background: var(--warn-soft); border-radius: 4px; padding: 0 3px; }
+.dv.err .dv-v { color: var(--muted); font-style: italic; }
+.dv-del { width: 18px; height: 18px; font-size: 11px; opacity: 0; }
+.dv:hover .dv-del { opacity: .7; }
+.dv-kids { padding-left: 14px; }
+.dw-add input { width: 100%; box-sizing: border-box; margin: 4px 0 0; border: 1px solid var(--line-2); border-radius: 6px; padding: 3px 8px; font: 12px var(--mono); background: var(--panel); outline: none; }
+.dw-add input:focus { border-color: var(--accent); }
+.dk { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: none; padding: 3px 8px; border-radius: 6px; text-align: left; font-size: 12.5px; }
+.dk small { margin-left: auto; color: var(--muted); }
+.dk.on { background: rgba(255,204,0,.22); font-weight: 600; }
+.dk:hover:not(.on) { background: var(--panel-2); }
+.db-bp { display: flex; align-items: center; gap: 6px; padding: 2px 6px; border-radius: 6px; cursor: pointer; }
+.db-bp:hover { background: var(--panel-2); }
+.db-bp .cm-bp { margin: 0; flex: none; }
+.db-bp small { margin-left: auto; color: var(--muted); }
+.db-bp .ib { width: 18px; height: 18px; font-size: 11px; }
+/* Leiste über dem Editor (wie die schwebende Debug-Leiste in VS Code) */
+#dbgBar { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 2px; padding: 3px 6px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: var(--sh-pop); }
+#dbgBar[hidden] { display: none; }
+.db-grip { padding: 0 4px; font-size: 13px; }
+.db-b { border: 0; background: none; width: 30px; height: 28px; border-radius: 7px; font-size: 16px; color: #1f8f4e; }
+.db-b[data-a="next"], .db-b[data-a="in"], .db-b[data-a="out"] { color: #2f7cf6; font-weight: 700; }
+.db-b[data-a="restart"] { color: #2a9d55; } .db-b[data-a="stop"] { color: var(--danger); }
+.db-b:hover:not(:disabled) { background: var(--panel-2); }
+.db-why { font-size: 12px; color: var(--muted); padding: 0 6px 0 4px; white-space: nowrap; }
+.db-why.e { color: var(--danger); font-weight: 600; }
+body.dark .cm-dbg-line { background: rgba(255,204,0,.16) !important; }

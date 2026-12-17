@@ -184,6 +184,7 @@ $("inForm").onsubmit = e => {
   $("inLine").value = "";
   if (Run.id) { Out.write(v + "\n", "in"); Run.logAdd("in", v + "\n"); HubPy.input(Run.id, v + "\n"); }
   else if (typeof Sim !== "undefined" && Sim.waitingInput) Sim.answer(v);
+  else if (typeof Dbg !== "undefined" && Dbg.active) Dbg.input(v);
 };
 $("btnRun").onclick = () => Run.start();
 $("btnStop").onclick = () => { if (Run.id) Run.stop(); else if (typeof Sim !== "undefined" && Sim.active) Sim.stop(); };

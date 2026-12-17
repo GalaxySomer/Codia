@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Codia",
- "version": "1.5.0",
+ "version": "1.6.0",
  "date": "2026-12-17",
  "repo": "GalaxySomer/Codia",
  "branch": "main",
@@ -218,9 +218,9 @@
    "icon": "⌘",
    "desc": "Code-Editor für Python mit Farben, Vorschlägen und Fehlerprüfung, Dateien im Ordner, Ausführen auf deinem PC ohne Internet (mit input()), verständliche Fehlermeldungen mit genauer Stelle (Zeile und Zeichen) und Vorschlag zum Übernehmen, Live-Bearbeitung von Python-Blöcken aus Skriva inklusive Datei-Blöcken und der PDF, die dort daneben offen ist.",
    "deps": [],
-   "version": "1.0.22",
-   "size": 774119,
-   "hash": "f346df9d4413a0958627401d450d7d9b2f817717f1094a92dfb510f50a83994e"
+   "version": "1.0.23",
+   "size": 775832,
+   "hash": "5796a58147fb066fe35359dfa6475aa476c2fefe6893d8240afcf33f3f9d75d8"
   },
   {
    "id": "simulation",
@@ -232,6 +232,17 @@
    "version": "1.0.5",
    "size": 56259,
    "hash": "27e772977e7761bc75b707787e432115fef0e49df397c7f239cf79cd45762a22"
+  },
+  {
+   "id": "debug",
+   "name": "Debuggen wie in VS Code",
+   "icon": "🐞",
+   "desc": "Programme an Haltepunkten anhalten und Schritt für Schritt weiterlaufen lassen: Fortsetzen (F5), Prozedurschritt / Step Over (F10), Einzelschritt / Step Into (F11) und Rücksprung (Umschalt+F11). Links im Bereich „Ausführen und Debuggen“ stehen Variablen (geänderte hervorgehoben), Überwachen (Watch), Aufrufliste und Haltepunkte. Bei einem Fehler hält es an der Fehlerstelle an.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.1",
+   "size": 27675,
+   "hash": "ec9a24a2584b40145aa2f5c0ab4c68982c3437a1336e8820f9db001629f593be"
   },
   {
    "id": "pakete",
@@ -349,15 +360,15 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 9343,
-   "sha256": "a573e3eaea589eebae824649775a1d1ab32596448189fe8265339f11f83181ff"
+   "size": 10106,
+   "sha256": "655c0876b5b602871b1ae931e693dd703f20fe11c76e373500640cd3931b4e47"
   },
   {
    "path": "core/css/100-codia.css",
    "feature": "core",
    "type": "css",
-   "size": 23980,
-   "sha256": "186ff2646dd3f9ae91de871a45be7db9efffa82ac767d0be0bc3c885463ad722"
+   "size": 24076,
+   "sha256": "2dd9ac80a8b1f22e23564ac8a7f02982bf92559703fe643368eec9c1a135a29e"
   },
   {
    "path": "core/css/150-skriva-texte.css",
@@ -409,6 +420,13 @@
    "sha256": "dc998fd0347462924f6d133c1457ed0846801b4f239be0ac6444b5d384eba08f"
   },
   {
+   "path": "features/debug/css/520-debug.css",
+   "feature": "debug",
+   "type": "css",
+   "size": 4857,
+   "sha256": "7eef3bcde3705b2c4a5ed1793443f10b77364b8b79e364d8c0d8ef22eee9ba83"
+  },
+  {
    "path": "features/pakete/css/600-pakete.css",
    "feature": "pakete",
    "type": "css",
@@ -421,6 +439,14 @@
    "type": "css",
    "size": 6556,
    "sha256": "fc8a6f941d457a65ed4ea0e2859226b87938a503b3a2a10a78a6caecb220ae28"
+  },
+  {
+   "path": "features/debug/data/codia_debug.py",
+   "feature": "debug",
+   "type": "data",
+   "id": "codia_debug",
+   "size": 8515,
+   "sha256": "ee3290b681d7c2d88320220e0d84e1a6e94b4ffd6e4156fb54ef63a62a3e688e"
   },
   {
    "path": "features/format/data/codia_format.py",
@@ -562,8 +588,8 @@
    "path": "core/js/300-editor.js",
    "feature": "core",
    "type": "js",
-   "size": 23550,
-   "sha256": "dab64d6a88e48750a16d351e50889c3f4de6b45e7997fcca45acfcce45de8b6e"
+   "size": 23924,
+   "sha256": "3d4c3b5024adaf8840cc7ad876254e302f916df5eeab876b59458360278395bb"
   },
   {
    "path": "features/avr/js/360-assembler.js",
@@ -583,8 +609,8 @@
    "path": "core/js/400-ausfuehren.js",
    "feature": "core",
    "type": "js",
-   "size": 12470,
-   "sha256": "e6c381b813bcb77190e19ac40419e5d05e9e0b05997078f8ef2016df3ce657d3"
+   "size": 12537,
+   "sha256": "a3784e5827a57fe6b5ac4e41fca7ead0e44c40ccf74e691c1538eb0ec04f3040"
   },
   {
    "path": "features/terminal/js/420-terminal.js",
@@ -643,11 +669,18 @@
    "sha256": "22208aa5363947db56f551f4b942eac60d62b7aae8e99dc6f28826a2ae1e0ecc"
   },
   {
+   "path": "features/debug/js/520-debug.js",
+   "feature": "debug",
+   "type": "js",
+   "size": 14303,
+   "sha256": "f9fc27c47c948089961648bd5e3156dd0d650fb1a4aeffb0136e905b39b57ebd"
+  },
+  {
    "path": "core/js/600-app.js",
    "feature": "core",
    "type": "js",
-   "size": 9168,
-   "sha256": "63d38a9662955357c7ebc047472ff58dd91da6efc0915d79a3e51a8389c09ffe"
+   "size": 9581,
+   "sha256": "68ebf6b59a3775dcf61d4c50f19b3796e1ee2e25e2515d1f5a91244a3e4dda2f"
   },
   {
    "path": "features/pakete/js/600-pakete.js",

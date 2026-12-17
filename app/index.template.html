@@ -15,6 +15,7 @@
   <div class="runbar">
     <button class="rb run" id="btnRun" title="Programm ausführen (F5)"><svg viewBox="0 0 16 16"><path d="M4 2.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L5.2 2.1a.8.8 0 0 0-1.2.7z"/></svg><span>Ausführen</span></button>
     <button class="rb sim" id="btnSim" data-feature="simulation" title="Programm Schritt für Schritt mit Ablaufdiagramm verfolgen (F6)"><svg viewBox="0 0 16 16"><circle cx="3.5" cy="3.5" r="2"/><circle cx="12.5" cy="8" r="2"/><circle cx="3.5" cy="12.5" r="2"/><path d="M5.3 4.4l5.4 2.7M10.7 8.9l-5.4 2.7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span>Simulieren</span></button>
+    <button class="rb dbg" id="btnDbg" data-feature="debug" title="Debuggen: an Haltepunkten anhalten, Schritt für Schritt, Variablen und Überwachen (F5 im Bereich Debuggen)"><svg viewBox="0 0 16 16"><path d="M5.5 3.2a2.5 2.5 0 0 1 5 0V4h-5v-.8zM4 5.5h8v4a4 4 0 0 1-8 0v-4zM1.5 7h2M12.5 7h2M1.5 10.5h2.2M12.3 10.5h2.2M2.5 14l2-1.6M13.5 14l-2-1.6M2.5 3.5l2 1.6M13.5 3.5l-2 1.6" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M8 6v7" stroke="currentColor" stroke-width="1.1"/></svg><span>Debuggen</span></button>
     <button class="rb stop" id="btnStop" title="Anhalten (Umschalt+F5)" disabled><svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.6"/></svg></button>
   </div>
   <span class="spacer"></span>
@@ -46,8 +47,10 @@
     <button class="ib sm" id="btnNewFile" title="Neue Python-Datei">＋</button>
     <button class="ib sm only-pro" id="btnNewDir" title="Neuer Ordner">🗀</button>
     <button class="ib sm only-pro" id="btnRefresh" title="Neu einlesen">↻</button>
+    <button class="ib sm" id="btnDbgView" data-feature="debug" title="Ausführen und Debuggen (Run and Debug)">🐞</button>
     <button class="ib sm side-min" title="Explorer minimieren">«</button></div>
   <div id="tree"></div>
+  <div id="dbgSide" hidden data-feature="debug"></div>
   <div class="side-head" id="linkHead" hidden><span>Aus Skriva</span><span class="live-dot" title="Live verbunden"></span><span class="spacer"></span>
     <button class="ib sm side-min" title="Explorer minimieren">«</button></div>
   <div id="linkList" hidden></div>
@@ -57,6 +60,7 @@
 
 <main id="main">
   <div id="tabs"></div>
+  <div id="dbgBar" hidden data-feature="debug"></div>
   <div id="editorHost"></div>
   <div id="welcome" hidden>
     <div class="wl">
