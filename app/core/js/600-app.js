@@ -77,7 +77,9 @@ $("recent").onclick = e => { const b = e.target.closest(".rc"); if (b) Tabs.open
 /* Tastenkürzel */
 document.addEventListener("keydown", e => {
   const mod = e.ctrlKey || e.metaKey;
-  if (e.key === "F5" && !e.shiftKey) { e.preventDefault(); Run.start(); }
+  if (e.key === "F5" && typeof Dbg !== "undefined" && Dbg.key(e)) { e.preventDefault(); }
+  else if ((e.key === "F10" || e.key === "F11") && typeof Dbg !== "undefined" && !(typeof Sim !== "undefined" && Sim.active) && Dbg.key(e)) { e.preventDefault(); }
+  else if (e.key === "F5" && !e.shiftKey) { e.preventDefault(); Run.start(); }
   else if (e.key === "F5" && e.shiftKey) { e.preventDefault(); $("btnStop").click(); }
   else if (e.key === "F6" && typeof Sim !== "undefined") { e.preventDefault(); Sim.start(); }
   else if (mod && e.shiftKey && e.key.toLowerCase() === "p") { e.preventDefault(); if (Mode.pro) Palette.open(); }
@@ -94,7 +96,11 @@ document.addEventListener("keydown", e => {
   else if (mod && e.key === "Enter") { e.preventDefault(); Run.start(); }
 }, true);
 // F10/F11 schickt der HUB als eigenes Ereignis (in der Simulation: nächster Schritt)
-window.addEventListener("app-fkey", e => { const [k] = String(e.detail).split("|"); if ((k === "F10" || k === "F11") && typeof Sim !== "undefined" && Sim.active) Sim.step(); });
+window.addEventListener("app-fkey", e => {
+  const [k, sh] = String(e.detail).split("|");
+  if ((k === "F10" || k === "F11") && typeof Sim !== "undefined" && Sim.active) Sim.step();
+  else if ((k === "F10" || k === "F11") && typeof Dbg !== "undefined") Dbg.key({ key: k, shiftKey: sh === "1", ctrlKey: false, metaKey: false });
+});
 // Dateien speichern sich von selbst kurz nach dem Tippen (wie „Automatisch speichern“ in VS Code)
 const autosave = debounce(() => { for (const t of Tabs.list) if (t.kind === "file" && t.dirty) Tabs.save(t); }, 1200);
 window.addEventListener("beforeunload", () => autosave.flush());

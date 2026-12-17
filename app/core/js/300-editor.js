@@ -59,7 +59,7 @@ const Ed = (() => {
         const v = e.value;
         if (!v || !v.line || v.line > tr.state.doc.lines) deco = C.Decoration.none;
         else {
-          const l = tr.state.doc.line(v.line), set = [C.Decoration.line({ class: v.kind === "err" ? "cm-err-line" : "cm-sim-line" }).range(l.from)];
+          const l = tr.state.doc.line(v.line), set = [C.Decoration.line({ class: v.kind === "err" ? "cm-err-line" : v.kind === "dbg" ? "cm-dbg-line" : "cm-sim-line" }).range(l.from)];
           // genaue Fehlerstelle in der Zeile (Zeichen von–bis)
           if (v.col != null && l.length) { const a = l.from + Math.min(v.col, l.length - 1), b = l.from + Math.min(Math.max(v.end || v.col + 1, v.col + 1), l.length); set.push(C.Decoration.mark({ class: "cm-err-range" }).range(a, b)); }
           deco = C.Decoration.set(set, true);
@@ -92,7 +92,7 @@ const Ed = (() => {
   /* Syntaxfehler und Laufzeitfehler als Markierungen */
   const lintTheme = C.EditorView.baseTheme({});
   const zoom = new C.Compartment(), ro = new C.Compartment();
-  let onChange = () => {}, onCursor = () => {};
+  let onChange = () => {}, onCursor = () => {}, onBp = () => {};
   // AVR-Assembler (.asm, .s, .inc) mit dem Feature „avr“, sonst Python
   const isAsm = tab => typeof AvrLang !== "undefined" && tab && AvrLang.isAsm(tab.name);
   /* Smarte Klammern: steht direkt hinter dem Cursor schon etwas (Name, Zahl, Text, Aufruf), kommt die schließende
@@ -138,7 +138,7 @@ const Ed = (() => {
       C.lintGutter(), markField, lintTheme, ro.of(C.EditorState.readOnly.of(false)),
       C.keymap.of([...C.closeBracketsKeymap, ...C.defaultKeymap, ...C.searchKeymap, ...C.historyKeymap, ...C.foldKeymap, ...C.completionKeymap, ...C.lintKeymap, C.indentWithTab,
         { key: "Mod-/", run: C.toggleComment }]),
-      C.EditorView.updateListener.of(u => { if (u.docChanged) onChange(tab, u); if (u.selectionSet || u.docChanged) onCursor(u.state); }),
+      C.EditorView.updateListener.of(u => { if (u.docChanged) onChange(tab, u); if (u.selectionSet || u.docChanged) onCursor(u.state); if (u.transactions.some(tr => tr.effects.some(e => e.is(bpEffect)))) onBp(tab, u.state); }),
       C.placeholder(asm ? "; AVR-Assembler für den Arduino – F5 öffnet die Simulation in Assemblix" : lang ? lang.placeholder || "" : py ? "# Hier programmieren – F5 führt aus, F6 simuliert" : "")
     ];
   }
@@ -154,6 +154,9 @@ const Ed = (() => {
     mount,
     state(tab, text) { return C.EditorState.create({ doc: text, extensions: extensions(tab) }); },
     on(change, cursor) { onChange = change; onCursor = cursor; },
+    // Haltepunkt gesetzt oder entfernt (Debugger)
+    onBp(fn) { onBp = fn; },
+    toggleBpLine(line) { if (!view) return; const l = view.state.doc.line(Math.max(1, Math.min(line, view.state.doc.lines))); toggleBp(view, l.from); },
     // ganzen Text ersetzen (z. B. Änderung aus Skriva), Cursor möglichst behalten
     replaceAll(state, text) {
       const old = state.doc.toString();

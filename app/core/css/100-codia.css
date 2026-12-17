@@ -134,6 +134,7 @@ body.dark .ed-banner { background: #262246; color: #c9c2ff; border-color: #36306
 .cm-bp { display: block; width: 10px; height: 10px; border-radius: 50%; background: #e5484d; margin: 6px auto 0; box-shadow: 0 0 0 2px rgba(229,72,77,.2); }
 .cm-bp-gutter .cm-gutterElement:hover:not(:has(.cm-bp))::after { content: ""; display: block; width: 10px; height: 10px; border-radius: 50%; background: rgba(229,72,77,.3); margin: 6px auto 0; }
 .cm-sim-line { background: rgba(109,74,255,.14) !important; box-shadow: inset 3px 0 0 var(--sim); }
+.cm-dbg-line { background: rgba(255,204,0,.28) !important; box-shadow: inset 3px 0 0 #e0a800; }
 .cm-err-line { background: rgba(224,71,91,.12) !important; box-shadow: inset 3px 0 0 var(--danger); }
 .cm-lintRange-error { background-image: none !important; text-decoration: underline wavy var(--danger); text-underline-offset: 3px; }
 

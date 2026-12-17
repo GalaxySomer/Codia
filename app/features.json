@@ -18,6 +18,12 @@
       "desc": "Führt ein Programm Schritt für Schritt aus: Ein Ablaufdiagramm zeigt live, wo das Programm gerade ist, daneben stehen alle Variablen. Mit Tempo-Regler, Haltepunkten und Stopp genau an der Fehlerstelle – ideal zum Verstehen."
     },
     {
+      "id": "debug",
+      "name": "Debuggen wie in VS Code",
+      "icon": "🐞",
+      "desc": "Programme an Haltepunkten anhalten und Schritt für Schritt weiterlaufen lassen: Fortsetzen (F5), Prozedurschritt / Step Over (F10), Einzelschritt / Step Into (F11) und Rücksprung (Umschalt+F11). Links im Bereich „Ausführen und Debuggen“ stehen Variablen (geänderte hervorgehoben), Überwachen (Watch), Aufrufliste und Haltepunkte. Bei einem Fehler hält es an der Fehlerstelle an."
+    },
+    {
       "id": "pakete",
       "name": "Pakete (pip mit Oberfläche)",
       "icon": "📦",
