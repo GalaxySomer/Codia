@@ -24,7 +24,7 @@ const KI = (() => {
   const RANK = { chat: 0, sehen: 1, dokument: 2, ordner: 3 };
   const BROWSER = {   // ohne HUB: Einstellungen im Fenster, Schlüssel nur in diesem Browser
     claude: { name: "Claude (Anthropic)", short: "Claude", url: "https://api.anthropic.com/v1/messages", model: "claude-opus-5-5", keyUrl: "https://console.anthropic.com/settings/keys" },
-    openai: { name: "ChatGPT (OpenAI)", short: "ChatGPT", url: "https://api.openai.com/v1/chat/completions", model: "gpt-5", keyUrl: "https://platform.openai.com/api-keys" }
+    openai: { name: "ChatGPT (OpenAI)", short: "ChatGPT", url: "https://api.openai.com/v1/responses", model: "gpt-5", keyUrl: "https://platform.openai.com/api-keys" }
   };
   const FALLBACK = ["claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"];
   const HUB = window.hubAI || null;
@@ -178,7 +178,32 @@ const KI = (() => {
     history.push({ role: "assistant", content });   // vollständig zurückgeben (auch Denk-Blöcke)
     return { text: content.filter(c => c.type === "text").map(c => c.text).join("\n\n"), calls: content.filter(c => c.type === "tool_use").map(c => ({ id: c.id, name: c.name, input: c.input })), stop: j.stop_reason };
   }
+  /* OpenAI über die Responses-API: Neuere Modelle (GPT-5.6, GPT-6.x) denken standardmäßig nach und lehnen
+     Werkzeuge mit Nachdenken in /v1/chat/completions ab (Fehler 400). Ohne Speicherung bei OpenAI (store: false);
+     die Denk-Schritte kommen verschlüsselt zurück und gehen mit den Werkzeug-Ergebnissen wieder hin. */
+  const responsesApi = () => !HUB || ((HUB.status() || {}).openaiApi === "responses");   // HUBs vor 2.14.0 kennen nur chat/completions
   async function callOpenAI(signal) {
+    if (!responsesApi()) return callOpenAIChat(signal);
+    const body = { instructions: system(), input: history, store: false, include: ["reasoning.encrypted_content"], max_output_tokens: 32000 };
+    const T = tools();
+    if (T.length) body.tools = T.map(t => ({ type: "function", name: t.name, description: t.description, parameters: t.schema, strict: false }));
+    const r = await request("openai", body, signal);
+    const j = r.json || {};
+    if (r.status < 200 || r.status >= 300) throw apiError(r.status, j.error && j.error.message, r.model);
+    const out = j.output || [];
+    // für die nächste Anfrage zurückgeben; ohne store gibt es die IDs bei OpenAI nicht (außer bei Denk-Schritten mit verschlüsseltem Inhalt)
+    out.forEach(o => {
+      if (o.type === "reasoning") history.push({ type: "reasoning", id: o.id, summary: o.summary || [], encrypted_content: o.encrypted_content });
+      else if (o.type === "message") history.push({ type: "message", role: "assistant", content: (o.content || []).filter(c => c.type === "output_text" || c.type === "refusal") });
+      else if (o.type === "function_call") history.push({ type: "function_call", call_id: o.call_id, name: o.name, arguments: o.arguments || "{}" });
+    });
+    const parts = out.filter(o => o.type === "message").flatMap(o => o.content || []);
+    const calls = out.filter(o => o.type === "function_call").map(c => { let input; try { input = JSON.parse(c.arguments || "{}"); } catch (e) { input = { __bad: true }; } return { id: c.call_id, name: c.name, input }; });
+    const why = j.status === "incomplete" && j.incomplete_details ? j.incomplete_details.reason : "";
+    return { text: parts.filter(c => c.type === "output_text").map(c => c.text).join("\n\n"), calls,
+      stop: why === "content_filter" || parts.some(c => c.type === "refusal") ? "refusal" : why === "max_output_tokens" ? "max_tokens" : "" };
+  }
+  async function callOpenAIChat(signal) {
     const body = { messages: [{ role: "system", content: system() }, ...history] };
     const T = tools();
     if (T.length) body.tools = T.map(t => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.schema } }));
@@ -200,6 +225,7 @@ const KI = (() => {
   }
   function addResults(provider, results) {
     if (provider === "claude") history.push({ role: "user", content: results.map(r => ({ type: "tool_result", tool_use_id: r.id, content: r.text, is_error: r.err || undefined })) });
+    else if (responsesApi()) results.forEach(r => history.push({ type: "function_call_output", call_id: r.id, output: (r.err ? "Fehler: " : "") + r.text }));
     else results.forEach(r => history.push({ role: "tool", tool_call_id: r.id, content: (r.err ? "Fehler: " : "") + r.text }));
   }
   async function send() {
@@ -208,9 +234,9 @@ const KI = (() => {
     if (!text) return;
     const st = status();
     if (!st.ready) { openSettings(); return; }
-    const provider = st.provider;
-    if (histProvider && histProvider !== provider) { history = []; lastView = ""; bubble("info", "Neuer Chat, weil der Anbieter gewechselt wurde."); }
-    histProvider = provider;
+    const provider = st.provider, histKey = provider === "openai" && responsesApi() ? "openai-responses" : provider;
+    if (histProvider && histProvider !== histKey) { history = []; lastView = ""; bubble("info", "Neuer Chat, weil der Anbieter gewechselt wurde."); }
+    histProvider = histKey;
     el.input.value = ""; autosize();
     bubble("user", text);
     const before = history.length;
@@ -244,6 +270,10 @@ const KI = (() => {
       else {
         const last = history[history.length - 1];
         if (provider === "claude" && last && last.role === "assistant") history.push({ role: "user", content: (last.content || []).filter(c => c.type === "tool_use").map(c => ({ type: "tool_result", tool_use_id: c.id, content: "abgebrochen", is_error: true })) });
+        if (histKey === "openai-responses") {
+          const done = new Set(history.filter(h => h.type === "function_call_output").map(h => h.call_id));
+          history.filter(h => h.type === "function_call" && !done.has(h.call_id)).forEach(h => history.push({ type: "function_call_output", call_id: h.call_id, output: "abgebrochen" }));
+        }
         if (provider === "openai" && last && last.role === "assistant" && last.tool_calls) last.tool_calls.forEach(c => history.push({ role: "tool", tool_call_id: c.id, content: "abgebrochen" }));
       }
     }
